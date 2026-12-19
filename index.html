@@ -362,10 +362,34 @@
           <div id="menu-arena-perk" class="text-[11px] font-semibold text-amber-300 leading-snug break-words">+5% к скорости стрельбы всех турелей</div>
         </div>
 
+        <div id="menu-perks-box" class="hidden mb-2.5 rounded-xl bg-violet-500/[0.08] border border-violet-400/25 px-3 py-2 text-left">
+          <div class="text-[10px] uppercase tracking-wider text-violet-300 font-semibold mb-1">Усиления забега</div>
+          <div id="menu-perks-list" class="flex flex-wrap gap-1"></div>
+        </div>
+
+        <div id="cloud-status-box" class="mb-3 rounded-xl bg-white/[0.04] border border-white/10 px-3 py-2 flex items-center justify-between gap-2">
+          <div class="min-w-0 text-left">
+            <div class="text-[10px] uppercase tracking-wider text-stone-400 font-semibold flex items-center gap-1.5">
+              <span id="cloud-dot" class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              <span id="cloud-mode-label">Облако</span>
+            </div>
+            <div id="cloud-status-text" class="text-[11px] font-semibold text-stone-200 truncate">Автосохранение активно</div>
+          </div>
+          <button id="btn-cloud-save" type="button"
+            class="btn-tap shrink-0 px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 border border-sky-400/35 transition">
+            Сохранить
+          </button>
+        </div>
+
         <div class="flex flex-col gap-2">
           <button id="btn-resume" type="button"
             class="btn-tap w-full bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-stone-950 font-black py-2.5 rounded-xl shadow-lg shadow-amber-500/20">
             Продолжить
+          </button>
+          <button id="btn-leaderboard" type="button"
+            class="w-full btn-tap steel-pill hover:border-amber-400/60 text-stone-100 font-bold text-xs py-2.5 rounded-xl flex items-center justify-center gap-1.5">
+            <svg class="hud-icon-sm" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            <span>Таблица лидеров</span>
           </button>
           <button id="btn-help" type="button"
             class="w-full btn-tap steel-pill hover:border-sky-400/60 text-stone-100 font-bold text-xs py-2.5 rounded-xl flex items-center justify-center gap-1.5">
@@ -416,6 +440,10 @@
             class="btn-tap w-full bg-gradient-to-r from-rose-500 to-orange-500 hover:from-rose-400 hover:to-orange-400 text-white font-black py-3 rounded-xl shadow-lg shadow-rose-500/25 flex items-center justify-center gap-2 text-sm">
             <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg><span>Возродиться (+3 HP)</span>
           </button>
+          <button id="btn-go-leaderboard" type="button"
+            class="btn-tap w-full rounded-xl py-2.5 text-sm font-bold text-amber-200 bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/35 transition flex items-center justify-center gap-1.5">
+            <span>🏆</span><span>Таблица лидеров</span>
+          </button>
           <button id="btn-restart-go" type="button"
             class="btn-tap w-full rounded-xl py-2.5 text-sm font-bold text-stone-100 bg-white/[0.07] hover:bg-white/[0.13] border border-white/15 transition">
             Начать заново
@@ -431,6 +459,95 @@
         <h3 class="text-lg font-extrabold text-stone-100 mb-2">Получение награды…</h3>
         <p class="text-xs text-stone-400 mb-4">В приложении ВКонтакте здесь откроется видеореклама <code class="text-stone-300">VKWebAppShowNativeAds</code>.</p>
         <div class="text-2xl font-black text-amber-300 tabular-nums" id="vk-ad-timer">3с</div>
+      </div>
+    </div>
+
+    <!-- Roguelike Perk Draft Modal (After Bosses on Wave 20, 25, 30...) -->
+    <div id="modal-perk-draft" class="hidden absolute inset-0 z-30 bg-black/55 backdrop-blur-[5px] flex items-center justify-center p-3 sm:p-4">
+      <div class="steel-panel rounded-2xl p-4 sm:p-5 max-w-md w-full max-h-[90dvh] overflow-y-auto modal-scroll text-center relative" style="border-color:rgba(168,85,247,0.5); box-shadow:0 24px 60px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.16);">
+        <div id="perk-draft-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-violet-500/20 border border-violet-400/45 text-violet-200 text-[10px] font-black uppercase tracking-wider mb-2">
+          🃏 Босс повержен • Награда
+        </div>
+        <h2 class="text-lg sm:text-xl font-black tracking-tight text-white mb-1">Выбери усиление</h2>
+        <p class="text-xs text-stone-300/85 mb-3.5">Действует до конца текущего забега и суммируется</p>
+        <div id="perk-draft-cards" class="flex flex-col gap-2.5 text-left"></div>
+      </div>
+    </div>
+
+    <!-- Ult Evolution Modal (Wave 20) -->
+    <div id="modal-ult-evo" class="hidden absolute inset-0 z-30 bg-black/55 backdrop-blur-[5px] flex items-center justify-center p-3 sm:p-4">
+      <div class="steel-panel rounded-2xl p-4 sm:p-5 max-w-md w-full max-h-[90dvh] overflow-y-auto modal-scroll text-center relative" style="border-color:rgba(251,191,36,0.45); box-shadow:0 24px 60px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.16);">
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-black uppercase tracking-wider mb-2">
+          ⚡ Волна 20 • Эволюция ульты
+        </div>
+        <h2 class="text-lg sm:text-xl font-black tracking-tight text-white mb-1">Выбери ветку ульты</h2>
+        <p class="text-xs text-stone-300/85 mb-3.5">Усиление действует до конца текущего забега</p>
+
+        <div class="flex flex-col gap-2.5 text-left">
+          <button id="btn-evo-cryo" type="button"
+            class="btn-tap w-full rounded-xl p-3 bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/45 transition flex items-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/25 border border-cyan-300/50 flex items-center justify-center text-xl shrink-0">❄️</div>
+            <div class="min-w-0">
+              <div class="text-sm font-black text-cyan-200">Крио-шторм</div>
+              <div class="text-[11px] text-stone-300 leading-snug mt-0.5">Полная заморозка всех роботов на <b>4 сек</b> + ледяной урон по всему полю</div>
+            </div>
+          </button>
+
+          <button id="btn-evo-overdrive" type="button"
+            class="btn-tap w-full rounded-xl p-3 bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/45 transition flex items-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/25 border border-amber-300/50 flex items-center justify-center text-xl shrink-0">⚡</div>
+            <div class="min-w-0">
+              <div class="text-sm font-black text-amber-200">Овердрайв</div>
+              <div class="text-[11px] text-stone-300 leading-snug mt-0.5">Ускоряет стрельбу всех турелей в <b>×2 раза на 6 сек</b> + импульс по полю</div>
+            </div>
+          </button>
+
+          <button id="btn-evo-orbital" type="button"
+            class="btn-tap w-full rounded-xl p-3 bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/45 transition flex items-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-rose-500/25 border border-rose-300/50 flex items-center justify-center text-xl shrink-0">☄️</div>
+            <div class="min-w-0">
+              <div class="text-sm font-black text-rose-200">Орбитальный удар</div>
+              <div class="text-[11px] text-stone-300 leading-snug mt-0.5">Мощнейший луч с орбиты по боссу (<b>×5.5 урона</b>) + взрывная волна вокруг него</div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Online Leaderboard Modal -->
+    <div id="modal-leaderboard" class="hidden absolute inset-0 z-20 bg-black/45 backdrop-blur-[4px] flex items-center justify-center p-3 sm:p-4">
+      <div class="steel-panel rounded-2xl p-4 sm:p-5 max-w-md w-full max-h-[88dvh] modal-scroll flex flex-col">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-lg leading-none">🏆</span>
+            <h2 class="text-lg font-black tracking-tight text-stone-100">Таблица лидеров</h2>
+          </div>
+          <button id="btn-close-leaderboard" type="button" aria-label="Закрыть рейтинг" class="text-stone-400 hover:text-white text-xl font-bold px-1.5 leading-none">×</button>
+        </div>
+
+        <div class="rounded-xl bg-white/[0.05] border border-white/10 p-3 mb-3 flex items-center gap-3">
+          <img id="lb-user-avatar" src="" alt="" class="hidden w-10 h-10 rounded-full object-cover border border-amber-400/50 shrink-0" />
+          <div id="lb-user-avatar-fallback" class="w-10 h-10 rounded-full bg-amber-500/20 border border-amber-400/45 flex items-center justify-center text-base font-black text-amber-300 shrink-0">⚔</div>
+          <div class="min-w-0 flex-1 text-left">
+            <div id="lb-user-name" class="text-sm font-extrabold text-stone-100 truncate">Командир Бастиона</div>
+            <div id="lb-user-sub" class="text-[11px] text-stone-400 truncate">Рекорд: Волна 1 • Макс. турель: Ур. 1</div>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="text-[10px] uppercase tracking-wider text-stone-400 font-semibold">Место</div>
+            <div id="lb-user-rank" class="text-base font-black text-amber-300 tabular-nums">#—</div>
+          </div>
+        </div>
+
+        <button id="btn-vk-friends-lb" type="button"
+          class="btn-tap w-full mb-2.5 bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-extrabold text-xs sm:text-sm py-2.5 px-3 rounded-xl shadow-lg shadow-sky-500/20 flex items-center justify-center gap-2">
+          <span>👥</span>
+          <span>Онлайн-рейтинг друзей ВКонтакте</span>
+        </button>
+        <div id="lb-source-note" class="text-[11px] text-stone-400 mb-2.5 text-center leading-snug">
+          Синхронизировано с облаком • Рейтинг обновляется при новом рекорде
+        </div>
+
+        <div id="lb-rows" class="flex flex-col gap-1.5 overflow-y-auto modal-scroll pr-0.5 max-h-[44dvh]"></div>
       </div>
     </div>
 
@@ -1433,6 +1550,185 @@
           return Number.isFinite(val) && val > 0 ? val : 1;
         } catch (e) { return 1; }
       }
+      // Опциональный внешний REST/Firebase endpoint для глобального рейтинга вне ВК (оставьте пустым для режима без сервера)
+      const LEADERBOARD_API_URL = '';
+
+      const cloudState = {
+        vkReady: false,
+        vkUser: null,
+        lastSavedAt: 0,
+        mode: 'local', // 'vk' | 'local'
+        saveTimer: null,
+        globalRows: null,
+        apiLoading: false
+      };
+
+      function isVkRuntime() {
+        try {
+          if (cloudState.vkReady) return true;
+          const q = window.location.search || '';
+          return q.includes('vk_user_id=') || q.includes('vk_app_id=');
+        } catch (e) { return false; }
+      }
+
+      function formatClock(ts) {
+        if (!ts) return '';
+        const d = new Date(ts);
+        const hh = String(d.getHours()).padStart(2, '0');
+        const mm = String(d.getMinutes()).padStart(2, '0');
+        return `${hh}:${mm}`;
+      }
+
+      function updateCloudStatusUI(customText) {
+        const dot = document.getElementById('cloud-dot');
+        const modeEl = document.getElementById('cloud-mode-label');
+        const textEl = document.getElementById('cloud-status-text');
+        if (!modeEl || !textEl) return;
+        const inVk = isVkRuntime();
+        modeEl.textContent = inVk ? 'Облако VK' : 'Локальное сохранение';
+        if (dot) {
+          dot.className = 'inline-block w-1.5 h-1.5 rounded-full ' + (inVk ? 'bg-sky-400 shadow-[0_0_6px_#38bdf8]' : 'bg-emerald-400');
+        }
+        if (customText) {
+          textEl.textContent = customText;
+        } else if (cloudState.lastSavedAt) {
+          textEl.textContent = `Сохранено в ${formatClock(cloudState.lastSavedAt)}`;
+        } else {
+          textEl.textContent = inVk ? 'Синхронизация с VK активна' : 'Автосохранение в браузере';
+        }
+      }
+
+      function serializeRunState() {
+        if (!state || state.gameOver) return null;
+        const g = state.grid.map((cell) => (cell ? cell.tier : 0));
+        const u = state.unlocked.map((v) => (v ? '1' : '0')).join('');
+        return {
+          v: 1,
+          ts: Date.now(),
+          w: state.wave,
+          c: Math.floor(state.coins),
+          hp: state.hp,
+          mhp: state.maxHp,
+          k: state.kills,
+          mt: state.maxTier,
+          bc: state.buyCount,
+          uc: state.unlockedCount,
+          dmg: state.dmgUpgradeLvl || 0,
+          spd: state.speedMult || 1,
+          th: state.theme || 'bastion',
+          ar: state.adReviveUsed ? 1 : 0,
+          ub: state.ultBranch || '',
+          ue: state.ultEvoOffered ? 1 : 0,
+          pk: state.perks || {},
+          u,
+          g
+        };
+      }
+
+      function applyRunSnapshot(snap) {
+        if (!snap || snap.v !== 1 || !Array.isArray(snap.g) || snap.g.length !== GRID_COLS * GRID_ROWS) return false;
+        const hasProgress = (Number(snap.w) || 1) > 1 || (Number(snap.bc) || 0) > 0 || (Number(snap.uc) || 0) > 0 || (Number(snap.mt) || 1) > 1;
+        if (!hasProgress) return false;
+        state = createInitialState();
+        if (snap.th && THEMES[snap.th] && isArenaUnlocked(snap.th)) {
+          state.theme = snap.th;
+        }
+        const th = THEMES[state.theme] || THEMES.bastion;
+        const maxHp = 5 + (th.bonusHp || 0);
+        state.maxHp = maxHp;
+        state.hp = Math.max(1, Math.min(maxHp, Number(snap.hp) || maxHp));
+        state.wave = Math.max(1, Number(snap.w) || 1);
+        state.bestWave = Math.max(loadBestWave(), state.wave);
+        state.coins = Math.max(0, Number(snap.c) || 0);
+        state.kills = Math.max(0, Number(snap.k) || 0);
+        state.maxTier = Math.max(1, Number(snap.mt) || 1);
+        state.buyCount = Math.max(0, Number(snap.bc) || 0);
+        state.unlockedCount = Math.max(0, Number(snap.uc) || 0);
+        state.dmgUpgradeLvl = Math.max(0, Number(snap.dmg) || 0);
+        state.speedMult = (snap.spd === 2) ? 2 : 1;
+        state.adReviveUsed = !!snap.ar;
+        state.ultBranch = (snap.ub === 'cryo' || snap.ub === 'overdrive' || snap.ub === 'orbital') ? snap.ub : null;
+        state.ultEvoOffered = !!snap.ue || !!state.ultBranch;
+        state.perks = (snap.pk && typeof snap.pk === 'object') ? Object.assign({}, snap.pk) : {};
+        state.ultMaxCooldown = Math.round(22 * (th.ultCdMult || 1));
+        if (typeof snap.u === 'string' && snap.u.length === GRID_COLS * GRID_ROWS) {
+          for (let i = 0; i < GRID_COLS * GRID_ROWS; i++) {
+            state.unlocked[i] = snap.u[i] === '1';
+          }
+        }
+        for (let i = 0; i < GRID_COLS * GRID_ROWS; i++) {
+          const tier = Number(snap.g[i]) || 0;
+          state.grid[i] = tier > 0 ? { tier, cd: 0.15 + (i % 5) * 0.08, angle: -Math.PI / 2, recoil: 0, pulse: 0, muzzle: 0 } : null;
+        }
+        cloudState.lastSavedAt = Number(snap.ts) || Date.now();
+        updateCloudStatusUI();
+        return true;
+      }
+
+      function saveRunProgress(immediate) {
+        const snap = serializeRunState();
+        if (!snap) return;
+        const raw = JSON.stringify(snap);
+        try { localStorage.setItem('md_run_v1', raw); } catch (e) {}
+        cloudState.lastSavedAt = snap.ts;
+        updateCloudStatusUI();
+        const pushCloud = () => {
+          try {
+            if (window.vkBridge && typeof window.vkBridge.send === 'function' && isVkRuntime()) {
+              window.vkBridge.send('VKWebAppStorageSet', { key: 'run_v1', value: raw }).catch(() => {});
+              if (state && state.theme) {
+                window.vkBridge.send('VKWebAppStorageSet', { key: 'theme_v1', value: String(state.theme) }).catch(() => {});
+              }
+            }
+          } catch (e) {}
+        };
+        if (cloudState.saveTimer) { clearTimeout(cloudState.saveTimer); cloudState.saveTimer = null; }
+        if (immediate) pushCloud();
+        else cloudState.saveTimer = setTimeout(pushCloud, 450);
+      }
+
+      function clearSavedRun() {
+        try { localStorage.removeItem('md_run_v1'); } catch (e) {}
+        try {
+          if (window.vkBridge && typeof window.vkBridge.send === 'function' && isVkRuntime()) {
+            window.vkBridge.send('VKWebAppStorageSet', { key: 'run_v1', value: '' }).catch(() => {});
+          }
+        } catch (e) {}
+      }
+
+      function loadLocalRunSnapshot() {
+        try {
+          const raw = localStorage.getItem('md_run_v1');
+          if (!raw) return null;
+          return JSON.parse(raw);
+        } catch (e) { return null; }
+      }
+
+      function submitExternalLeaderboardScore(bestWave) {
+        if (!LEADERBOARD_API_URL) return;
+        try {
+          const playerName = cloudState.vkUser
+            ? `${cloudState.vkUser.first_name || ''} ${cloudState.vkUser.last_name || ''}`.trim()
+            : 'Командир';
+          const playerId = cloudState.vkUser ? `vk_${cloudState.vkUser.id}` : (localStorage.getItem('md_uid_v1') || (() => {
+            const id = 'web_' + Math.random().toString(36).slice(2, 10);
+            try { localStorage.setItem('md_uid_v1', id); } catch (e) {}
+            return id;
+          })());
+          fetch(LEADERBOARD_API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              id: playerId,
+              name: playerName || 'Командир',
+              wave: bestWave,
+              maxTier: Math.max(state ? state.maxTier : 1, missionProgress.maxTier || 1),
+              ts: Date.now()
+            })
+          }).catch(() => {});
+        } catch (e) {}
+      }
+
       function saveBestWave(w) {
         try { localStorage.setItem('merge_steel_hc_best', String(w)); } catch (e) {}
         try {
@@ -1440,6 +1736,7 @@
             window.vkBridge.send('VKWebAppStorageSet', { key: 'best_wave_hc', value: String(w) }).catch(() => {});
           }
         } catch (e) {}
+        submitExternalLeaderboardScore(w);
       }
 
       // --- DOM ---
@@ -1726,6 +2023,12 @@
           ultCooldown: 0,
           ultMaxCooldown: initUltCd,
           ultTimer: 0,
+          ultBranch: null,
+          ultEvoOffered: false,
+          ultFlashColor: '56,189,248',
+          perks: {},
+          hitCounter: 0,
+          pendingNextWave: 0,
           empFlash: 0,
           dangerPulse: 0,
           shake: 0,
@@ -1749,7 +2052,7 @@
         const base = 24 + state.buyCount * 8.5 + Math.pow(state.buyCount, 1.32) * 1.65;
         return Math.max(10, Math.floor(base * (getActiveTheme().buyCostMult || 1)));
       }
-      function getSpawnTier() { return 1 + Math.floor((state.wave - 1) / 5); }
+      function getSpawnTier() { return 1 + Math.floor((state.wave - 1) / 5) + getPerkRank("spawn_tier"); }
       function getSlotDamageBonusPct(idx) {
         const col = idx % GRID_COLS;
         const dist = Math.abs(col - 4);
@@ -1767,6 +2070,191 @@
         return total;
       }
       function getTotalDamageBonusPct() { return getTotalSlotDamageBonusPct() + (getActiveTheme().dmgBonusPct || 0); }
+
+      // --- Deck Positioning Synergies (Front Row +5% DMG, Back Row +5% Rate, Same-Tier Resonance +5% Rate, Prestige 13+ Aura) ---
+      function isFrontRowSlot(idx) {
+        const col = idx % GRID_COLS;
+        const row = Math.floor(idx / GRID_COLS);
+        if (layout.isMobilePortrait) {
+          return row === 0 && col >= 2 && col <= 6;
+        }
+        return row === 0;
+      }
+
+      function isBackRowSlot(idx) {
+        const col = idx % GRID_COLS;
+        const row = Math.floor(idx / GRID_COLS);
+        if (layout.isMobilePortrait) {
+          return col === 0 || col === 8;
+        }
+        return row === GRID_ROWS - 1;
+      }
+
+      function getVisualNeighbors(idx) {
+        const res = [];
+        const r0 = getCellRect(idx);
+        const cx0 = r0.x + layout.cellSize * 0.5;
+        const cy0 = r0.y + layout.cellSize * 0.5;
+        const pitch = layout.cellSize + layout.cellGap;
+        const maxOrtho = pitch * 1.32;
+        const maxAlign = pitch * 0.62;
+        const total = GRID_COLS * GRID_ROWS;
+        for (let j = 0; j < total; j++) {
+          if (j === idx || !state.unlocked[j]) continue;
+          const rj = getCellRect(j);
+          const dx = Math.abs((rj.x + layout.cellSize * 0.5) - cx0);
+          const dy = Math.abs((rj.y + layout.cellSize * 0.5) - cy0);
+          const horiz = dx <= maxOrtho && dy <= maxAlign;
+          const vert = dy <= maxOrtho && dx <= maxAlign;
+          if (horiz || vert) res.push(j);
+        }
+        return res;
+      }
+
+      function getSlotSynergies(idx) {
+        const u = state && state.grid[idx];
+        const frontRow = isFrontRowSlot(idx);
+        const backRow = isBackRowSlot(idx);
+        let resonance = false;
+        let prestigeAura = 0;
+        if (u && state && state.unlocked[idx]) {
+          const neighbors = getVisualNeighbors(idx);
+          for (let k = 0; k < neighbors.length; k++) {
+            const nu = state.grid[neighbors[k]];
+            if (!nu) continue;
+            if (nu.tier === u.tier) resonance = true;
+            if (nu.tier >= 13) prestigeAura++;
+          }
+        }
+        const cappedAura = Math.min(2, prestigeAura);
+        const dmgMult = (frontRow ? 1.05 : 1.0) * (1 + cappedAura * 0.20);
+        const rateMult = (backRow ? 1.05 : 1.0) * (resonance ? 1.05 : 1.0) * (1 + cappedAura * 0.10);
+        return { frontRow, backRow, resonance, prestigeAura: cappedAura, dmgMult, rateMult };
+      }
+
+      const ULT_BRANCHES = {
+        cryo:      { name: 'Крио-шторм',       short: '❄️ Крио',   banner: '❄️ КРИО-ШТОРМ — ЗАМОРОЗКА 4С!', flash: '103,232,249', duration: 4.0 },
+        overdrive: { name: 'Овердрайв',        short: '⚡ Овер',   banner: '⚡ ОВЕРДРАЙВ — ×2 СКОРОСТЬ 6С!', flash: '251,191,36',  duration: 6.0 },
+        orbital:   { name: 'Орбитальный удар', short: '☄️ Орбита', banner: '☄️ ОРБИТАЛЬНЫЙ УДАР!',           flash: '244,63,94',   duration: 2.2 }
+      };
+
+      function openUltEvoModal() {
+        const m = document.getElementById('modal-ult-evo');
+        if (!m || !state || state.gameOver) return;
+        state.paused = true;
+        m.classList.remove('hidden');
+        syncUI();
+      }
+
+      function selectUltBranch(branch) {
+        if (!state || !ULT_BRANCHES[branch]) return;
+        state.ultBranch = branch;
+        state.ultEvoOffered = true;
+        state.ultCooldown = 0;
+        const m = document.getElementById('modal-ult-evo');
+        if (m) m.classList.add('hidden');
+        if (!state.gameOver && modalMenu.classList.contains('hidden') && modalHelp.classList.contains('hidden') && modalMissions.classList.contains('hidden')) {
+          state.paused = false;
+          lastTime = performance.now();
+        }
+        spawnFloatText(layout.w / 2, layout.wallY * 0.42, `${ULT_BRANCHES[branch].short} активирован!`, '#fde047', 16);
+        saveRunProgress(false);
+        updateUltButton();
+        syncUI();
+      }
+
+      // --- Roguelike Boss Perks (Wave 20, 25, 30...) ---
+      const ROGUELIKE_PERKS = [
+        { id: 'merge_ult',    icon: '⚡', title: 'Слияние → Ульта',    color: 'sky',     max: 3, desc: (lvl) => `Каждое слияние заряжает ульту на +${(lvl + 1) * 20}%` },
+        { id: 'chain_hit',    icon: '🌩️', title: 'Цепная молния',      color: 'cyan',    max: 3, desc: (lvl) => `Каждое 5-е попадание бьёт молнией по ${2 + lvl} целям (${65 + lvl * 15}% урона)` },
+        { id: 'wall_regen',   icon: '🛡️', title: 'Ремонт стены',       color: 'emerald', max: 3, desc: (lvl) => `Стена восстанавливает +1 HP каждые ${Math.max(2, 4 - lvl)} волны` },
+        { id: 'spawn_tier',   icon: '⬆️', title: 'Продвинутый найм',   color: 'amber',   max: 3, desc: (lvl) => `Новый боец спавнится сразу на +${lvl + 1} ур. выше` },
+        { id: 'boss_slayer',  icon: '🎯', title: 'Охотник на боссов',  color: 'rose',    max: 4, desc: (lvl) => `+${(lvl + 1) * 25}% урона по всем боссам` },
+        { id: 'crit_caliber', icon: '💥', title: 'Критический калибр', color: 'orange',  max: 4, desc: (lvl) => `${15 + lvl * 10}% шанс нанести ×2 критический урон` },
+        { id: 'gold_bounty',  icon: '🪙', title: 'Золотой трофей',     color: 'yellow',  max: 4, desc: (lvl) => `+${(lvl + 1) * 20}% монет с уничтоженных роботов` },
+        { id: 'cryo_rounds',  icon: '❄️', title: 'Крио-патроны',       color: 'indigo',  max: 3, desc: (lvl) => `Выстрелы замедляют врагов на ${18 + lvl * 10}% (1.5с)` }
+      ];
+
+      const BOSS_ARCHETYPES = {
+        aegis:   { name: 'Эгида-Титан', ability: 'Реген щита',    color: '#38bdf8', aura: 'rgba(56,189,248,0.72)' },
+        phantom: { name: 'Фантом',      ability: 'Телепорт',      color: '#c084fc', aura: 'rgba(192,132,252,0.72)' },
+        brood:   { name: 'Матка-Рой',   ability: 'Призыв дронов', color: '#4ade80', aura: 'rgba(74,222,128,0.70)' },
+        berserk: { name: 'Берсерк',     ability: 'Ярость <50% HP',color: '#fb923c', aura: 'rgba(249,115,22,0.76)' }
+      };
+      const BOSS_ARCHETYPE_KEYS = ['aegis', 'phantom', 'brood', 'berserk'];
+
+      function getBossArchetypeForWave(waveNum) {
+        if (waveNum < 20) return null;
+        const idx = Math.floor((waveNum - 20) / 3) % BOSS_ARCHETYPE_KEYS.length;
+        return BOSS_ARCHETYPE_KEYS[idx];
+      }
+
+      function getPerkRank(id) {
+        return (state && state.perks && state.perks[id]) ? state.perks[id] : 0;
+      }
+
+      function renderMenuPerks() {
+        const box = document.getElementById('menu-perks-box');
+        const list = document.getElementById('menu-perks-list');
+        if (!box || !list || !state || !state.perks) return;
+        const active = ROGUELIKE_PERKS.filter((p) => getPerkRank(p.id) > 0);
+        if (active.length === 0) { box.classList.add('hidden'); return; }
+        box.classList.remove('hidden');
+        list.innerHTML = active.map((p) => {
+          const r = getPerkRank(p.id);
+          return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white/[0.07] border border-white/10 text-[10px] font-bold text-stone-100">${p.icon} ${p.title}${r > 1 ? ` ×${r}` : ''}</span>`;
+        }).join('');
+      }
+
+      function openPerkDraftModal(clearedWave, nextWave) {
+        const modal = document.getElementById('modal-perk-draft');
+        const cardsEl = document.getElementById('perk-draft-cards');
+        const badgeEl = document.getElementById('perk-draft-badge');
+        if (!modal || !cardsEl || !state) { startWave(nextWave); return; }
+        const pool = ROGUELIKE_PERKS.filter((p) => getPerkRank(p.id) < p.max);
+        if (pool.length === 0) { startWave(nextWave); return; }
+        const shuffled = pool.slice().sort(() => Math.random() - 0.5).slice(0, 3);
+        state.paused = true;
+        state.pendingNextWave = nextWave;
+        if (badgeEl) badgeEl.textContent = `🃏 Волна ${clearedWave} пройдена • Награда`;
+        cardsEl.innerHTML = shuffled.map((p) => {
+          const cur = getPerkRank(p.id);
+          const lvlBadge = cur > 0 ? `<span class="ml-1.5 px-1.5 py-0.5 rounded bg-violet-500/30 text-violet-200 text-[10px] font-black">Ур. ${cur + 1}</span>` : '';
+          return `<button type="button" data-perk-id="${p.id}"
+            class="perk-choice-btn btn-tap w-full rounded-xl p-3 bg-white/[0.06] hover:bg-violet-500/20 border border-white/15 hover:border-violet-400/55 transition flex items-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-violet-500/20 border border-violet-300/40 flex items-center justify-center text-xl shrink-0">${p.icon}</div>
+            <div class="min-w-0">
+              <div class="text-sm font-black text-stone-100 flex items-center flex-wrap">${p.title}${lvlBadge}</div>
+              <div class="text-[11px] text-stone-300 leading-snug mt-0.5">${p.desc(cur)}</div>
+            </div>
+          </button>`;
+        }).join('');
+        cardsEl.querySelectorAll('.perk-choice-btn').forEach((btn) => {
+          btn.addEventListener('click', () => selectRoguelikePerk(btn.getAttribute('data-perk-id')));
+        });
+        modal.classList.remove('hidden');
+        syncUI();
+      }
+
+      function selectRoguelikePerk(perkId) {
+        if (!state || !perkId) return;
+        const perk = ROGUELIKE_PERKS.find((p) => p.id === perkId);
+        if (!perk) return;
+        if (!state.perks) state.perks = {};
+        state.perks[perkId] = Math.min(perk.max, (state.perks[perkId] || 0) + 1);
+        const modal = document.getElementById('modal-perk-draft');
+        if (modal) modal.classList.add('hidden');
+        const nextW = state.pendingNextWave || (state.wave + 1);
+        state.pendingNextWave = 0;
+        if (!state.gameOver && modalMenu.classList.contains('hidden') && modalHelp.classList.contains('hidden') && modalMissions.classList.contains('hidden')) {
+          state.paused = false;
+          lastTime = performance.now();
+        }
+        spawnFloatText(layout.w / 2, layout.wallY * 0.42, `${perk.icon} ${perk.title}!`, '#d8b4fe', 16);
+        saveRunProgress(false);
+        startWave(nextW);
+        syncUI();
+      }
       function getDmgMultiplier() { return 1 + getTotalDamageBonusPct() / 100; }
       function getSellRefund(tier) { return Math.max(8, Math.floor(getBuyCost() * 0.45 * Math.pow(1.55, Math.min(18, Math.max(0, tier - getSpawnTier()))))); }
       function getSlotUnlockCost(idx) {
@@ -1802,7 +2290,7 @@
       // Balanced escalating wave generator: smooth wave-by-wave HP, speed, density, shield & boss growth
       function buildWaveQueue(waveNum) {
         const queue = [];
-        const isBoss = waveNum % 3 === 0;
+        const isBoss = (waveNum % 3 === 0) || (waveNum >= 20 && waveNum % 5 === 0);
         const count = Math.min(48, 8 + Math.floor(waveNum * 2.1));
         const lateMult = 1 + Math.max(0, waveNum - 24) * 0.03;
         const baseHp = 66 * Math.pow(1.305, waveNum - 1) * lateMult;
@@ -1837,11 +2325,16 @@
         }
         if (isBoss) {
           const isMegaBoss = waveNum % 15 === 0;
+          const bType = getBossArchetypeForWave(waveNum);
+          const hpArch = bType === 'berserk' ? 1.15 : (bType === 'phantom' ? 0.88 : (bType === 'aegis' ? 0.90 : 1.0));
+          const shArch = bType === 'aegis' ? 1.65 : (bType === 'berserk' ? 0.75 : 1.0);
+          const spdArch = bType === 'phantom' ? 1.12 : (bType === 'aegis' ? 0.92 : 1.0);
           queue.push({
             kind: 'boss',
-            hp: Math.round(baseHp * (13.5 + Math.min(6.5, waveNum * 0.15)) * (isMegaBoss ? 1.35 : 1)),
-            shield: Math.round(baseHp * (3.5 + Math.min(3.0, waveNum * 0.06)) * (isMegaBoss ? 1.3 : 1)),
-            speed: 28 + Math.min(20, waveNum * 0.65),
+            bossType: bType,
+            hp: Math.round(baseHp * (13.5 + Math.min(6.5, waveNum * 0.15)) * (isMegaBoss ? 1.35 : 1) * hpArch),
+            shield: Math.round(baseHp * (3.5 + Math.min(3.0, waveNum * 0.06)) * (isMegaBoss ? 1.3 : 1) * shArch),
+            speed: (28 + Math.min(20, waveNum * 0.65)) * spdArch,
             reward: Math.floor((60 + waveNum * 18 + Math.pow(waveNum, 1.35) * 2.5) * (isMegaBoss ? 1.5 : 1)),
             radius: isMegaBoss ? 32 : 28,
             delay: 1.1
@@ -1859,14 +2352,34 @@
         }
         state.waveSpawnQueue = buildWaveQueue(waveNum);
         state.spawnTimer = 0.45;
-        if (waveNum % 3 === 0) {
+        const wallRegenRank = getPerkRank('wall_regen');
+        if (wallRegenRank > 0 && waveNum > 1) {
+          const every = Math.max(2, 5 - wallRegenRank);
+          if (waveNum % every === 0 && state.hp < state.maxHp) {
+            state.hp = Math.min(state.maxHp, state.hp + 1);
+            spawnFloatText(layout.w / 2, layout.wallY - 14, '🛡️ Ремонт стены: +1 HP!', '#34d399', 14);
+          }
+        }
+        const isBossWave = (waveNum % 3 === 0) || (waveNum >= 20 && waveNum % 5 === 0);
+        if (isBossWave) {
+          const bType = getBossArchetypeForWave(waveNum);
+          const bInfo = bType ? BOSS_ARCHETYPES[bType] : null;
+          bossBanner.textContent = bInfo
+            ? `⚠️ БОСС: ${bInfo.name.toUpperCase()} • ${bInfo.ability}!`
+            : '⚠️ Бронебосс на подходе!';
           bossBanner.classList.remove('hidden');
-          setTimeout(() => bossBanner.classList.add('hidden'), 2600);
+          setTimeout(() => bossBanner.classList.add('hidden'), 3000);
+        }
+        if (waveNum > 1) saveRunProgress(false);
+        if (waveNum >= 20 && !state.ultBranch && !state.ultEvoOffered) {
+          state.ultEvoOffered = true;
+          openUltEvoModal();
         }
         syncUI();
       }
 
-      function resetGame() {
+      function resetGame(clearCloud) {
+        if (clearCloud) clearSavedRun();
         const keepTheme = state ? state.theme : 'bastion';
         state = createInitialState();
         state.theme = keepTheme;
@@ -1874,6 +2387,12 @@
         modalMissions.classList.add('hidden');
         modalGameOver.classList.add('hidden');
         modalHelp.classList.add('hidden');
+        const lbModal = document.getElementById('modal-leaderboard');
+        if (lbModal) lbModal.classList.add('hidden');
+        const evoModal = document.getElementById('modal-ult-evo');
+        if (evoModal) evoModal.classList.add('hidden');
+        const perkModal = document.getElementById('modal-perk-draft');
+        if (perkModal) perkModal.classList.add('hidden');
         bossBanner.classList.add('hidden');
         ultBanner.classList.add('hidden');
 
@@ -2154,15 +2673,24 @@
       function openMenu() {
         if (state.gameOver) return;
         state.paused = true;
+        saveRunProgress(false);
         menuWave.textContent = String(state.wave);
         menuBest.textContent = String(state.bestWave);
         renderMenuThemes();
+        renderMenuPerks();
+        updateCloudStatusUI();
         modalMenu.classList.remove('hidden');
         syncUI();
       }
       function closeMenu() {
         modalMenu.classList.add('hidden');
-        if (!state.gameOver && modalHelp.classList.contains('hidden') && modalMissions.classList.contains('hidden')) {
+        const lbModal = document.getElementById('modal-leaderboard');
+        const lbHidden = !lbModal || lbModal.classList.contains('hidden');
+        const evoModal = document.getElementById('modal-ult-evo');
+        const evoHidden = !evoModal || evoModal.classList.contains('hidden');
+        const perkModal = document.getElementById('modal-perk-draft');
+        const perkHidden = !perkModal || perkModal.classList.contains('hidden');
+        if (!state.gameOver && modalHelp.classList.contains('hidden') && modalMissions.classList.contains('hidden') && lbHidden && evoHidden && perkHidden) {
           state.paused = false;
           lastTime = performance.now();
         }
@@ -2220,22 +2748,96 @@
       function triggerUlt() {
         if (state.paused || state.gameOver || state.ultCooldown > 0) return;
         Sound.init();
-        state.ultCooldown = state.ultMaxCooldown;
-        state.ultTimer = 4.5;
         updateMissionStat('ults', 1);
-        state.empFlash = 0.6;
-        state.shake = 10;
         Sound.ult();
-        ultBanner.classList.remove('hidden');
+        const baseDmg = Math.round((72 + 54 * Math.pow(1.30, state.wave - 1)) * getDmgMultiplier());
+        const branch = state.ultBranch;
 
-        const dmg = Math.round((72 + 54 * Math.pow(1.30, state.wave - 1)) * getDmgMultiplier());
-        for (let i = state.enemies.length - 1; i >= 0; i--) {
-          const e = state.enemies[i];
-          e.slowTimer = Math.max(e.slowTimer, 3.8);
-          e.slowFactor = Math.max(e.slowFactor, 0.58);
-          damageEnemy(e, dmg, '#38bdf8');
+        if (branch === 'cryo') {
+          state.ultCooldown = state.ultMaxCooldown;
+          state.ultTimer = 4.0;
+          state.ultFlashColor = '103,232,249';
+          state.empFlash = 0.72;
+          state.shake = 9;
+          ultBanner.textContent = ULT_BRANCHES.cryo.banner;
+          ultBanner.classList.remove('hidden');
+          const cryoDmg = Math.round(baseDmg * 1.15);
+          for (let i = state.enemies.length - 1; i >= 0; i--) {
+            const e = state.enemies[i];
+            e.slowTimer = Math.max(e.slowTimer, 4.0);
+            e.slowFactor = 1.0;
+            spawnParticles(e.x, e.y, '#67e8f9', 8, 95);
+            damageEnemy(e, cryoDmg, '#67e8f9');
+          }
+          spawnFloatText(layout.w / 2, layout.wallY * 0.45, '❄️ КРИО-ШТОРМ 4с!', '#67e8f9', 18);
+        } else if (branch === 'overdrive') {
+          state.ultCooldown = state.ultMaxCooldown;
+          state.ultTimer = 6.0;
+          state.ultFlashColor = '251,191,36';
+          state.empFlash = 0.65;
+          state.shake = 8;
+          ultBanner.textContent = ULT_BRANCHES.overdrive.banner;
+          ultBanner.classList.remove('hidden');
+          for (let idx = 0; idx < state.grid.length; idx++) {
+            if (state.grid[idx]) {
+              const p = cellCenter(idx % GRID_COLS, Math.floor(idx / GRID_COLS));
+              spawnParticles(p.x, p.y, '#fbbf24', 5, 80);
+            }
+          }
+          const pulseDmg = Math.round(baseDmg * 0.65);
+          for (let i = state.enemies.length - 1; i >= 0; i--) {
+            damageEnemy(state.enemies[i], pulseDmg, '#fbbf24');
+          }
+          spawnFloatText(layout.w / 2, layout.wallY * 0.45, '⚡ ОВЕРДРАЙВ ×2 (6с)!', '#fde047', 18);
+        } else if (branch === 'orbital') {
+          state.ultCooldown = Math.round(state.ultMaxCooldown * 0.9);
+          state.ultTimer = 2.2;
+          state.ultFlashColor = '244,63,94';
+          state.empFlash = 0.85;
+          state.shake = 16;
+          ultBanner.textContent = ULT_BRANCHES.orbital.banner;
+          ultBanner.classList.remove('hidden');
+          let target = null;
+          let bestScore = -1;
+          for (const e of state.enemies) {
+            if (e.dead) continue;
+            const sc = (e.kind === 'boss' ? 1e12 : 0) + e.hp;
+            if (sc > bestScore) { bestScore = sc; target = e; }
+          }
+          const tx = target ? target.x : layout.w * 0.5;
+          const ty = target ? target.y : layout.wallY * 0.45;
+          state.beams.push({ x1: tx, y1: 0, x2: tx, y2: ty, color: '#f43f5e', width: 28, life: 0.45, jagged: false });
+          state.beams.push({ x1: tx, y1: 0, x2: tx, y2: ty, color: '#fde047', width: 10, life: 0.42, jagged: false });
+          state.scorchMarks.push({ x: tx, y: ty, radius: 52, life: 4.5, maxLife: 4.5 });
+          spawnParticles(tx, ty, '#f43f5e', 24, 210);
+          spawnParticles(tx, ty, '#fde047', 16, 160);
+          const directDmg = Math.round(baseDmg * 5.5);
+          const splashDmg = Math.round(baseDmg * 2.2);
+          for (let i = state.enemies.length - 1; i >= 0; i--) {
+            const e = state.enemies[i];
+            if (e === target) {
+              damageEnemy(e, directDmg, '#f43f5e');
+            } else if (Math.hypot(e.x - tx, e.y - ty) <= 145) {
+              damageEnemy(e, splashDmg, '#fb923c');
+            }
+          }
+          spawnFloatText(tx, Math.max(60, ty - 26), `☄️ -${fmtNum(directDmg)}`, '#fda4af', 19);
+        } else {
+          state.ultCooldown = state.ultMaxCooldown;
+          state.ultTimer = 4.5;
+          state.ultFlashColor = '56,189,248';
+          state.empFlash = 0.6;
+          state.shake = 10;
+          ultBanner.textContent = '⚡ ЭМИ + Овердрайв x2!';
+          ultBanner.classList.remove('hidden');
+          for (let i = state.enemies.length - 1; i >= 0; i--) {
+            const e = state.enemies[i];
+            e.slowTimer = Math.max(e.slowTimer, 3.8);
+            e.slowFactor = Math.max(e.slowFactor, 0.58);
+            damageEnemy(e, baseDmg, '#38bdf8');
+          }
+          spawnFloatText(layout.w / 2, layout.wallY * 0.45, '⚡ ЭМИ + x2!', '#38bdf8', 18);
         }
-        spawnFloatText(layout.w / 2, layout.wallY * 0.45, '⚡ ЭМИ + x2!', '#38bdf8', 18);
         syncUI();
       }
 
@@ -2247,6 +2849,13 @@
         const pos = cellCenter(toIdx % GRID_COLS, Math.floor(toIdx / GRID_COLS));
         if (!dst) {
           state.grid[toIdx] = src; state.grid[fromIdx] = null; src.pulse = 0.5;
+          const syn = getSlotSynergies(toIdx);
+          const tags = [];
+          if (syn.frontRow) tags.push('В упор +5% урон');
+          if (syn.backRow) tags.push('Дальний +5% скор.');
+          if (syn.resonance) tags.push('Резонанс +5%');
+          if (syn.prestigeAura > 0) tags.push('Аура Престижа');
+          if (tags.length > 0) spawnFloatText(pos.x, pos.y - 16, tags.join(' • '), '#fde047', 11.5);
         } else if (dst.tier === src.tier && src.tier < MAX_TIER) {
           const nextTier = src.tier + 1;
           state.grid[toIdx] = { tier: nextTier, cd: 0.1, angle: -Math.PI / 2, recoil: 0, pulse: 1.25, muzzle: 0 };
@@ -2254,6 +2863,13 @@
           if (nextTier > state.maxTier) state.maxTier = nextTier;
           updateMissionStat('merges', 1);
           updateMissionStat('maxTier', nextTier, true);
+          const mUltRank = getPerkRank('merge_ult');
+          if (mUltRank > 0 && state.ultCooldown > 0) {
+            const pct = mUltRank * 0.20;
+            state.ultCooldown = Math.max(0, state.ultCooldown - state.ultMaxCooldown * pct);
+            updateUltButton();
+            spawnFloatText(pos.x, pos.y + 14, `⚡ Ульта +${Math.round(pct * 100)}%`, '#38bdf8', 11.5);
+          }
           state.hasMergedOnce = true;
           spawnParticles(pos.x, pos.y, getTierDef(nextTier).color, 24, 190);
           const nd = getTierDef(nextTier); spawnFloatText(pos.x, pos.y - 18, `Ур.${nextTier} ${nd.name} • ${fmtNum(Math.round(nd.dmg * getDmgMultiplier()))} урон!`, nd.color, 13);
@@ -2279,9 +2895,44 @@
       }
 
       // --- Combat ---
-      function damageEnemy(enemy, dmg, color) {
+      function damageEnemy(enemy, dmg, color, isChain) {
         if (enemy.dead) return;
         enemy.hitFlash = 0.11;
+        if (!isChain) {
+          const bossRank = getPerkRank('boss_slayer');
+          if (bossRank > 0 && enemy.kind === 'boss') {
+            dmg = Math.round(dmg * (1 + bossRank * 0.25));
+          }
+          const critRank = getPerkRank('crit_caliber');
+          if (critRank > 0 && Math.random() < (0.15 + (critRank - 1) * 0.10)) {
+            dmg = Math.round(dmg * 2);
+            spawnFloatText(enemy.x, enemy.y - enemy.radius - 8, `💥 ${fmtNum(dmg)}`, '#fb923c', 12);
+          }
+          const cryoRank = getPerkRank('cryo_rounds');
+          if (cryoRank > 0) {
+            enemy.slowTimer = Math.max(enemy.slowTimer, 1.5);
+            enemy.slowFactor = Math.max(enemy.slowFactor, Math.min(0.50, 0.18 + (cryoRank - 1) * 0.10));
+          }
+          const chainRank = getPerkRank('chain_hit');
+          if (chainRank > 0) {
+            state.hitCounter = (state.hitCounter || 0) + 1;
+            if (state.hitCounter >= 5) {
+              state.hitCounter = 0;
+              const maxTargets = 1 + chainRank;
+              const chainDmg = Math.round(dmg * (0.65 + (chainRank - 1) * 0.15));
+              const others = state.enemies
+                .filter((o) => !o.dead && o !== enemy && Math.hypot(o.x - enemy.x, o.y - enemy.y) <= 170)
+                .sort((a, b) => Math.hypot(a.x - enemy.x, a.y - enemy.y) - Math.hypot(b.x - enemy.x, b.y - enemy.y))
+                .slice(0, maxTargets);
+              let prev = enemy;
+              for (const t of others) {
+                state.beams.push({ x1: prev.x, y1: prev.y, x2: t.x, y2: t.y, color: '#22d3ee', width: 2.6, life: 0.16, jagged: true });
+                damageEnemy(t, chainDmg, '#22d3ee', true);
+                prev = t;
+              }
+            }
+          }
+        }
 
         // Absorb with energy shield first
         if (enemy.shield > 0) {
@@ -2307,7 +2958,8 @@
           state.streak += 1;
           state.streakTimer = 2.4;
           const streakBonus = state.streak >= 9 ? 1.25 : (state.streak >= 4 ? 1.15 : 1.0);
-          const reward = Math.max(1, Math.round(enemy.reward * streakBonus * (getActiveTheme().coinMult || 1)));
+          const goldMult = 1 + getPerkRank('gold_bounty') * 0.20;
+          const reward = Math.max(1, Math.round(enemy.reward * streakBonus * (getActiveTheme().coinMult || 1) * goldMult));
           state.coins += reward;
           state.kills += 1;
           updateMissionStat('kills', 1);
@@ -2333,9 +2985,9 @@
         return best;
       }
 
-      function fireUnit(unit, ux, uy, target) {
+      function fireUnit(unit, ux, uy, target, synDmgMult) {
         const def = getTierDef(unit.tier);
-        const dmg = Math.round(def.dmg * getDmgMultiplier());
+        const dmg = Math.round(def.dmg * getDmgMultiplier() * (synDmgMult || 1));
         // Predictive lead aiming so turrets hit fast & distant running robots accurately
         const dist = Math.hypot(target.x - ux, target.y - uy);
         const flightTime = Math.min(1.0, dist / Math.max(200, def.speed));
@@ -2483,7 +3135,11 @@
               id: Math.random(), kind: spec.kind, x: sx, y: -spec.radius - 6,
               hp: spec.hp, maxHp: spec.hp, shield: spec.shield, maxShield: spec.shield,
               speed: spec.speed, reward: spec.reward, radius: spec.radius,
-              color: colors[spec.kind], wobblePhase: Math.random() * Math.PI * 2, rot: 0,
+              color: (spec.bossType && BOSS_ARCHETYPES[spec.bossType]) ? BOSS_ARCHETYPES[spec.bossType].color : colors[spec.kind],
+              bossType: spec.bossType || null,
+              abilityCd: spec.bossType === 'aegis' ? 5.5 : (spec.bossType === 'phantom' ? 5.2 : 0),
+              enraged: false,
+              wobblePhase: Math.random() * Math.PI * 2, rot: 0,
               summonCd: spec.kind === 'boss' ? 3.2 : 0,
               slowTimer: 0, slowFactor: 0, hitFlash: 0, dead: false
             });
@@ -2497,7 +3153,11 @@
             state.coins += bonus;
             spawnFloatText(layout.w / 2, layout.wallY * 0.45, `Волна ${state.wave} пройдена! +${bonus}`, '#34d399', 15, true);
             Sound.waveClear();
-            startWave(state.wave + 1);
+            if (state.wave >= 20 && state.wave % 5 === 0) {
+              openPerkDraftModal(state.wave, state.wave + 1);
+            } else {
+              startWave(state.wave + 1);
+            }
           }
         }
 
@@ -2516,22 +3176,61 @@
             e.x = Math.max(22, Math.min(layout.w - 22, e.x + Math.sin(e.wobblePhase) * 58 * step));
           }
 
-          // Hardcore Boss summons fast mini-scouts!
+          // Boss abilities (classic summon + Wave 20+ unique archetypes: Aegis, Phantom, Brood, Berserk)
           if (e.kind === 'boss' && e.y > 30 && e.y < layout.wallY - 70) {
-            e.summonCd -= step;
-            if (e.summonCd <= 0) {
-              e.summonCd = 3.4;
-              for (const side of [-1, 1]) {
-                const mx = Math.max(24, Math.min(layout.w - 24, e.x + side * 34));
-                const mhp = Math.round(40 * Math.pow(1.25, state.wave - 1));
-                state.enemies.push({
-                  id: Math.random(), kind: 'scout', x: mx, y: e.y + 12,
-                  hp: mhp, maxHp: mhp, shield: 0, maxShield: 0, speed: 68 + state.wave * 1.4,
-                  reward: 4, radius: 11, color: '#fb7185',
-                  wobblePhase: 0, rot: 0, summonCd: 0, slowTimer: 0, slowFactor: 0, hitFlash: 0, dead: false
-                });
+            const frozen = e.slowFactor >= 0.99;
+            if (e.bossType === 'aegis') {
+              e.abilityCd -= step;
+              if (e.abilityCd <= 0 && !frozen) {
+                e.abilityCd = 5.5;
+                if (e.maxShield > 0 && e.shield < e.maxShield) {
+                  const addSh = Math.round(e.maxShield * 0.28);
+                  e.shield = Math.min(e.maxShield, e.shield + addSh);
+                  spawnParticles(e.x, e.y, '#38bdf8', 14, 120);
+                  spawnFloatText(e.x, e.y - e.radius - 10, `🛡️ +${fmtNum(addSh)}`, '#38bdf8', 12);
+                }
               }
-              spawnParticles(e.x, e.y + 10, '#f43f5e', 10, 95);
+            } else if (e.bossType === 'phantom') {
+              e.abilityCd -= step;
+              if (e.abilityCd <= 0 && !frozen) {
+                e.abilityCd = 5.2;
+                const oldY = e.y;
+                const jump = Math.min(95, Math.max(36, (layout.wallY - e.y) * 0.17));
+                e.y = Math.min(layout.wallY - 64, e.y + jump);
+                e.x = Math.max(36, Math.min(layout.w - 36, e.x + (Math.random() - 0.5) * 80));
+                state.beams.push({ x1: e.x, y1: oldY, x2: e.x, y2: e.y, color: '#c084fc', width: 8, life: 0.28, jagged: true });
+                spawnParticles(e.x, e.y, '#c084fc', 16, 140);
+                spawnFloatText(e.x, e.y - e.radius - 8, '⚡ ТЕЛЕПОРТ!', '#d8b4fe', 12);
+              }
+            } else if (e.bossType === 'berserk') {
+              if (!e.enraged && e.hp <= e.maxHp * 0.5) {
+                e.enraged = true;
+                e.speed *= 1.45;
+                spawnParticles(e.x, e.y, '#f97316', 22, 170);
+                spawnFloatText(e.x, e.y - e.radius - 10, '🔥 ЯРОСТЬ!', '#fb923c', 14);
+              }
+              if (e.enraged && !frozen) {
+                e.hp = Math.min(e.maxHp, e.hp + e.maxHp * 0.016 * step);
+              }
+            }
+            if (!e.bossType || e.bossType === 'brood') {
+              e.summonCd -= step;
+              if (e.summonCd <= 0 && !frozen) {
+                e.summonCd = e.bossType === 'brood' ? 3.6 : 3.4;
+                const offsets = e.bossType === 'brood' ? [-38, 0, 38] : [-34, 34];
+                const dColor = e.bossType === 'brood' ? '#4ade80' : '#fb7185';
+                for (const ox of offsets) {
+                  const mx = Math.max(24, Math.min(layout.w - 24, e.x + ox));
+                  const mhp = Math.round((e.bossType === 'brood' ? 52 : 40) * Math.pow(1.25, state.wave - 1));
+                  state.enemies.push({
+                    id: Math.random(), kind: 'scout', x: mx, y: e.y + 14,
+                    hp: mhp, maxHp: mhp, shield: 0, maxShield: 0, speed: 70 + state.wave * 1.45,
+                    reward: 5, radius: 11, color: dColor,
+                    wobblePhase: 0, rot: 0, summonCd: 0, slowTimer: 0, slowFactor: 0, hitFlash: 0, dead: false
+                  });
+                }
+                spawnParticles(e.x, e.y + 10, dColor, 12, 100);
+              }
             }
           }
 
@@ -2551,7 +3250,8 @@
         }
         state.dangerPulse = closestToWall > 0.72 ? (closestToWall - 0.72) / 0.28 : 0;
 
-        const fireBoost = (state.ultTimer > 0 ? 2.0 : 1.0) * (getActiveTheme().rateMult || 1.0);
+        const ultRateBoost = (state.ultTimer > 0 && (state.ultBranch === null || state.ultBranch === 'overdrive')) ? 2.0 : 1.0;
+        const fireBoost = ultRateBoost * (getActiveTheme().rateMult || 1.0);
         for (let i = 0; i < state.grid.length; i++) {
           const u = state.grid[i];
           if (!u) continue;
@@ -2559,11 +3259,12 @@
           if (u.pulse > 0) u.pulse = Math.max(0, u.pulse - dt * 3.5);
           if (u.muzzle > 0) u.muzzle = Math.max(0, u.muzzle - dt);
           if (state.drag && state.drag.index === i && state.drag.moved) continue;
-          u.cd -= step * fireBoost;
+          const syn = getSlotSynergies(i);
+          u.cd -= step * fireBoost * syn.rateMult;
           if (u.cd <= 0) {
             const pos = cellCenter(i % GRID_COLS, Math.floor(i / GRID_COLS));
             const target = findNearestEnemy(pos.x, pos.y);
-            if (target) { fireUnit(u, pos.x, pos.y, target); u.cd = 1 / getTierDef(u.tier).rate; }
+            if (target) { fireUnit(u, pos.x, pos.y, target, syn.dmgMult); u.cd = 1 / getTierDef(u.tier).rate; }
             else u.cd = 0.08;
           }
         }
@@ -2634,6 +3335,7 @@
 
       function triggerGameOver() {
         state.gameOver = true;
+        clearSavedRun();
         state.drag = null; state.selectedIndex = -1;
         canvas.classList.remove('dragging');
         modalMenu.classList.add('hidden');
@@ -2884,7 +3586,8 @@
         ctx.save();
         const isDistant = e.y < layout.wallY * 0.55;
         const auraR = e.radius * (isDistant ? 1.65 : 1.35);
-        const auraColor = isBoss ? 'rgba(244,63,94,0.68)' : (e.kind === 'brute' ? 'rgba(251,146,60,0.54)' : (e.kind === 'shielder' ? 'rgba(192,132,252,0.54)' : (e.kind === 'sprinter' ? 'rgba(163,230,53,0.52)' : 'rgba(239,68,68,0.50)')));
+        const bArch = (isBoss && e.bossType && BOSS_ARCHETYPES[e.bossType]) ? BOSS_ARCHETYPES[e.bossType] : null;
+        const auraColor = isBoss ? (bArch ? bArch.aura : 'rgba(244,63,94,0.68)') : (e.kind === 'brute' ? 'rgba(251,146,60,0.54)' : (e.kind === 'shielder' ? 'rgba(192,132,252,0.54)' : (e.kind === 'sprinter' ? 'rgba(163,230,53,0.52)' : 'rgba(239,68,68,0.50)')));
         const ag = ctx.createRadialGradient(0, 0, e.radius * 0.18, 0, 0, auraR);
         ag.addColorStop(0, auraColor); ag.addColorStop(1, 'rgba(0,0,0,0)');
         ctx.fillStyle = ag;
@@ -2943,8 +3646,17 @@
         ctx.fillStyle = isBoss ? '#fb7185' : '#34d399';
         ctx.fillRect(bx, by, bw * Math.max(0, Math.min(1, e.hp / e.maxHp)), bh);
         if (e.shield > 0 && e.maxShield > 0) {
-          ctx.fillStyle = '#c084fc';
+          ctx.fillStyle = (bArch && e.bossType === 'aegis') ? '#38bdf8' : '#c084fc';
           ctx.fillRect(bx, by - 3.5, bw * Math.max(0, Math.min(1, e.shield / e.maxShield)), 2.5);
+        }
+        if (bArch) {
+          ctx.font = '800 9.5px Inter, sans-serif';
+          ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+          ctx.fillStyle = 'rgba(0,0,0,0.85)';
+          const bLabel = e.enraged ? `🔥 ${bArch.name}` : bArch.name;
+          ctx.fillText(bLabel, 0.8, by - (e.shield > 0 ? 5.5 : 2) + 0.8);
+          ctx.fillStyle = bArch.color;
+          ctx.fillText(bLabel, 0, by - (e.shield > 0 ? 5.5 : 2));
         }
         ctx.restore();
       }
@@ -2977,7 +3689,7 @@
           ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(sc.x, sc.y, sc.radius, 0, Math.PI * 2); ctx.fill(); ctx.restore();
         }
 
-        if (state.empFlash > 0) { ctx.fillStyle = `rgba(56,189,248,${state.empFlash * 0.3})`; ctx.fillRect(0, 0, layout.w, layout.wallY); }
+        if (state.empFlash > 0) { ctx.fillStyle = `rgba(${state.ultFlashColor || '56,189,248'},${state.empFlash * 0.32})`; ctx.fillRect(0, 0, layout.w, layout.wallY); }
 
         drawDefenseWall(theme);
 
@@ -3106,12 +3818,63 @@
             const dragDropIdx = (state.drag && state.drag.moved) ? hitTestCell(state.drag.curX, state.drag.curY - (state.drag.touchLift || 0)) : -1;
             const isDropHover = dragDropIdx === idx && idx !== activeIdx;
 
+            const syn = getSlotSynergies(idx);
             // Sleek translucent glass pad with subtle top specular reflection
             drawRoundedRect(x, y, layout.cellSize, layout.cellSize, layout.cellSize < 46 ? 8 : 11);
             ctx.fillStyle = isDropHover
               ? (isMerge ? 'rgba(251,191,36,0.52)' : 'rgba(56,189,248,0.42)')
               : (isMerge ? 'rgba(245,158,11,0.36)' : (isSel ? 'rgba(56,189,248,0.28)' : theme.cellBg));
             ctx.fill();
+            // Front-row "В упор +5% урон" top accent strip
+            if (syn.frontRow) {
+              ctx.save();
+              ctx.fillStyle = unit ? 'rgba(251,146,60,0.78)' : 'rgba(251,146,60,0.40)';
+              ctx.fillRect(x + 8, y + 1.5, layout.cellSize - 16, 2.2);
+              if (!unit && layout.cellSize >= 44) {
+                ctx.font = `700 ${Math.max(7.5, Math.round(layout.cellSize * 0.145))}px Inter, sans-serif`;
+                ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+                ctx.fillStyle = 'rgba(253,186,116,0.78)';
+                ctx.fillText('+5%', cxPad, y + 4.5);
+              }
+              ctx.restore();
+            }
+            // Back-row "Дальний ряд +5% скор." bottom accent strip
+            if (syn.backRow) {
+              ctx.save();
+              ctx.fillStyle = unit ? 'rgba(52,211,153,0.78)' : 'rgba(52,211,153,0.40)';
+              ctx.fillRect(x + 8, y + layout.cellSize - 3.7, layout.cellSize - 16, 2.2);
+              if (!unit && layout.cellSize >= 44) {
+                ctx.font = `700 ${Math.max(7.5, Math.round(layout.cellSize * 0.14))}px Inter, sans-serif`;
+                ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+                ctx.fillStyle = 'rgba(110,231,183,0.82)';
+                ctx.fillText('+5%⚡', cxPad, y + layout.cellSize - 5);
+              }
+              ctx.restore();
+            }
+            if (unit && syn.prestigeAura > 0) {
+              ctx.save();
+              drawRoundedRect(x + 1, y + 1, layout.cellSize - 2, layout.cellSize - 2, layout.cellSize < 46 ? 7 : 10);
+              ctx.strokeStyle = 'rgba(232,121,249,0.75)';
+              ctx.lineWidth = 1.6;
+              ctx.stroke();
+              ctx.restore();
+            }
+            if (unit) {
+              if (syn.resonance) {
+                ctx.save();
+                ctx.fillStyle = '#38bdf8';
+                ctx.shadowColor = '#38bdf8'; ctx.shadowBlur = 5;
+                ctx.beginPath(); ctx.arc(x + 7, y + 7, 2.4, 0, Math.PI * 2); ctx.fill();
+                ctx.restore();
+              }
+              if (syn.prestigeAura > 0) {
+                ctx.save();
+                ctx.fillStyle = '#e879f9';
+                ctx.shadowColor = '#e879f9'; ctx.shadowBlur = 5;
+                ctx.beginPath(); ctx.arc(x + layout.cellSize - 7, y + 7, 2.4, 0, Math.PI * 2); ctx.fill();
+                ctx.restore();
+              }
+            }
             if (isDropHover) {
               ctx.save();
               ctx.strokeStyle = isMerge ? '#fde047' : '#38bdf8';
@@ -3160,6 +3923,40 @@
             if (unit && !(state.drag && state.drag.index === idx && state.drag.moved)) {
               drawUnit(x + layout.cellSize / 2, y + layout.cellSize / 2, unit.tier, unit.angle, unit.recoil, unit.muzzle, 1 + unit.pulse * 0.14, 1);
             }
+          }
+        }
+
+        // Draw glowing Resonance links (same-tier neighbors) & Prestige 13+ Aura rings
+        const nowPulse = performance.now() * 0.004;
+        for (let idx = 0; idx < totalSlots; idx++) {
+          const u = state.grid[idx];
+          if (!u || !state.unlocked[idx] || (state.drag && state.drag.index === idx && state.drag.moved)) continue;
+          const r1 = getCellRect(idx);
+          const cx1 = r1.x + layout.cellSize * 0.5, cy1 = r1.y + layout.cellSize * 0.5;
+          if (u.tier >= 13) {
+            ctx.save();
+            ctx.strokeStyle = `rgba(232,121,249,${0.32 + Math.sin(nowPulse) * 0.14})`;
+            ctx.lineWidth = 2;
+            ctx.setLineDash([5, 4]);
+            ctx.beginPath();
+            ctx.arc(cx1, cy1, layout.cellSize * 0.72, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+          const neighbors = getVisualNeighbors(idx);
+          for (let k = 0; k < neighbors.length; k++) {
+            const j = neighbors[k];
+            if (j <= idx) continue;
+            const nu = state.grid[j];
+            if (!nu || nu.tier !== u.tier || (state.drag && state.drag.index === j && state.drag.moved)) continue;
+            const r2 = getCellRect(j);
+            const cx2 = r2.x + layout.cellSize * 0.5, cy2 = r2.y + layout.cellSize * 0.5;
+            ctx.save();
+            ctx.strokeStyle = `rgba(56,189,248,${0.42 + Math.sin(nowPulse + idx) * 0.16})`;
+            ctx.lineWidth = 2.2;
+            ctx.shadowColor = '#38bdf8'; ctx.shadowBlur = 7;
+            ctx.beginPath(); ctx.moveTo(cx1, cy1); ctx.lineTo(cx2, cy2); ctx.stroke();
+            ctx.restore();
           }
         }
 
@@ -3301,17 +4098,21 @@
       // --- UI Sync ---
       function updateUltButton() {
         if (!state) return;
+        const bInfo = state.ultBranch ? ULT_BRANCHES[state.ultBranch] : null;
+        const maxDur = bInfo ? bInfo.duration : 4.5;
         const ratio = state.ultTimer > 0
-          ? Math.max(0, state.ultTimer / 4.5)
+          ? Math.max(0, state.ultTimer / maxDur)
           : (state.ultCooldown <= 0 ? 1 : Math.max(0, 1 - state.ultCooldown / state.ultMaxCooldown));
         ultBarEl.style.transform = `scaleX(${ratio.toFixed(3)})`;
 
         let labelText = '';
         let isReady = false;
         if (state.ultTimer > 0) {
-          labelText = `x2·${Math.ceil(state.ultTimer)}с`;
+          if (state.ultBranch === 'cryo') labelText = `❄️·${Math.ceil(state.ultTimer)}с`;
+          else if (state.ultBranch === 'orbital') labelText = `☄️·${Math.ceil(state.ultTimer)}с`;
+          else labelText = `x2·${Math.ceil(state.ultTimer)}с`;
         } else if (state.ultCooldown <= 0) {
-          labelText = 'Ульта';
+          labelText = bInfo ? bInfo.short : 'Ульта';
           isReady = true;
         } else {
           labelText = `${Math.ceil(state.ultCooldown)}с`;
@@ -3528,8 +4329,174 @@
       btnMenu.addEventListener('click', () => { if (modalMenu.classList.contains('hidden')) openMenu(); else closeMenu(); });
       btnResume.addEventListener('click', closeMenu);
       if (btnCloseMenu) btnCloseMenu.addEventListener('click', closeMenu);
-      btnRestartMenu.addEventListener('click', resetGame);
-      btnRestartGo.addEventListener('click', resetGame);
+      btnRestartMenu.addEventListener('click', () => resetGame(true));
+      btnRestartGo.addEventListener('click', () => resetGame(true));
+
+      // --- Cloud Save Manual Button & Online Leaderboard Modal ---
+      const modalLeaderboard = document.getElementById('modal-leaderboard');
+      const btnLeaderboard = document.getElementById('btn-leaderboard');
+      const btnGoLeaderboard = document.getElementById('btn-go-leaderboard');
+      const btnCloseLeaderboard = document.getElementById('btn-close-leaderboard');
+      const btnVkFriendsLb = document.getElementById('btn-vk-friends-lb');
+      const btnCloudSave = document.getElementById('btn-cloud-save');
+      const lbRows = document.getElementById('lb-rows');
+      const lbUserName = document.getElementById('lb-user-name');
+      const lbUserSub = document.getElementById('lb-user-sub');
+      const lbUserRank = document.getElementById('lb-user-rank');
+      const lbUserAvatar = document.getElementById('lb-user-avatar');
+      const lbUserAvatarFallback = document.getElementById('lb-user-avatar-fallback');
+      const lbSourceNote = document.getElementById('lb-source-note');
+      let lbReturnTarget = 'menu';
+
+      const SEASON_BENCHMARKS = [
+        { id: 'b1', name: 'Алексей «Титан»', wave: 42, maxTier: 14 },
+        { id: 'b2', name: 'Мария К.', wave: 34, maxTier: 13 },
+        { id: 'b3', name: 'Дмитрий В.', wave: 27, maxTier: 12 },
+        { id: 'b4', name: 'Стальной Волк', wave: 21, maxTier: 10 },
+        { id: 'b5', name: 'Елена С.', wave: 16, maxTier: 9 },
+        { id: 'b6', name: 'КиберСтраж', wave: 12, maxTier: 8 },
+        { id: 'b7', name: 'Артём Н.', wave: 9, maxTier: 7 },
+        { id: 'b8', name: 'Нова-7', wave: 6, maxTier: 5 },
+        { id: 'b9', name: 'Рекрут Бастиона', wave: 3, maxTier: 3 }
+      ];
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      }
+
+      function renderLeaderboard() {
+        if (!lbRows) return;
+        const myBest = Math.max(state ? state.bestWave : 1, loadBestWave());
+        const myMaxTier = Math.max(state ? state.maxTier : 1, missionProgress.maxTier || 1);
+        const myName = cloudState.vkUser
+          ? (`${cloudState.vkUser.first_name || ''} ${cloudState.vkUser.last_name || ''}`.trim() || 'Вы')
+          : 'Вы (Командир)';
+
+        if (lbUserName) lbUserName.textContent = myName;
+        if (lbUserSub) lbUserSub.textContent = `Рекорд: Волна ${myBest} • Макс. турель: Ур. ${myMaxTier}`;
+        if (cloudState.vkUser && cloudState.vkUser.photo_100 && lbUserAvatar && lbUserAvatarFallback) {
+          lbUserAvatar.src = cloudState.vkUser.photo_100;
+          lbUserAvatar.classList.remove('hidden');
+          lbUserAvatarFallback.classList.add('hidden');
+        }
+
+        const baseList = Array.isArray(cloudState.globalRows) && cloudState.globalRows.length
+          ? cloudState.globalRows.map((r) => ({ ...r, isMe: !!r.isMe }))
+          : SEASON_BENCHMARKS.map((r) => ({ ...r, isMe: false }));
+
+        const hasMe = baseList.some((r) => r.isMe);
+        if (!hasMe) {
+          baseList.push({ id: 'me', name: myName, wave: myBest, maxTier: myMaxTier, isMe: true });
+        }
+        baseList.sort((a, b) => (b.wave - a.wave) || (b.maxTier - a.maxTier) || (b.isMe ? 1 : -1));
+
+        const myIdx = baseList.findIndex((r) => r.isMe);
+        if (lbUserRank) lbUserRank.textContent = myIdx >= 0 ? `#${myIdx + 1}` : '#—';
+
+        if (lbSourceNote) {
+          if (LEADERBOARD_API_URL && cloudState.globalRows) {
+            lbSourceNote.textContent = 'Глобальный онлайн-рейтинг • Обновляется автоматически';
+          } else if (isVkRuntime()) {
+            lbSourceNote.textContent = 'Нажмите кнопку выше для онлайн-рейтинга друзей ВКонтакте';
+          } else {
+            lbSourceNote.textContent = 'Сезонная таблица • Онлайн-рейтинг друзей работает внутри VK Игр';
+          }
+        }
+
+        const top = baseList.slice(0, 12);
+        lbRows.innerHTML = top.map((row, idx) => {
+          const rank = idx + 1;
+          const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : `#${rank}`;
+          const rowCls = row.isMe
+            ? 'bg-amber-500/20 border-amber-400/55 shadow-[0_0_16px_rgba(251,191,36,0.18)]'
+            : 'bg-white/[0.04] border-white/10';
+          return `<div class="rounded-xl border px-3 py-2 flex items-center justify-between gap-2 ${rowCls}">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-7 text-center text-xs font-black ${rank <= 3 ? 'text-base' : 'text-stone-400'} tabular-nums shrink-0">${medal}</span>
+              <div class="min-w-0 text-left">
+                <div class="text-xs sm:text-sm font-bold ${row.isMe ? 'text-amber-200' : 'text-stone-100'} truncate">${escapeHtml(row.name)}</div>
+                <div class="text-[10px] text-stone-400">Макс. турель: Ур. ${row.maxTier || 1}</div>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="text-xs sm:text-sm font-black ${row.isMe ? 'text-amber-300' : 'text-emerald-300'} tabular-nums">Волна ${row.wave}</div>
+            </div>
+          </div>`;
+        }).join('');
+      }
+
+      function fetchExternalLeaderboard() {
+        if (!LEADERBOARD_API_URL || cloudState.apiLoading) return;
+        cloudState.apiLoading = true;
+        fetch(LEADERBOARD_API_URL)
+          .then((r) => r.ok ? r.json() : null)
+          .then((data) => {
+            if (Array.isArray(data)) {
+              cloudState.globalRows = data.map((x) => ({
+                id: String(x.id || ''),
+                name: String(x.name || 'Игрок'),
+                wave: Number(x.wave) || 1,
+                maxTier: Number(x.maxTier) || 1,
+                isMe: false
+              }));
+              renderLeaderboard();
+            }
+          })
+          .catch(() => {})
+          .finally(() => { cloudState.apiLoading = false; });
+      }
+
+      function openLeaderboard(from) {
+        lbReturnTarget = from || 'menu';
+        if (state && !state.gameOver) state.paused = true;
+        modalMenu.classList.add('hidden');
+        if (from === 'gameover') modalGameOver.classList.add('hidden');
+        renderLeaderboard();
+        fetchExternalLeaderboard();
+        if (modalLeaderboard) modalLeaderboard.classList.remove('hidden');
+      }
+
+      function closeLeaderboard() {
+        if (modalLeaderboard) modalLeaderboard.classList.add('hidden');
+        if (lbReturnTarget === 'gameover' && state && state.gameOver) {
+          modalGameOver.classList.remove('hidden');
+        } else if (lbReturnTarget === 'menu' && state && !state.gameOver) {
+          modalMenu.classList.remove('hidden');
+        } else if (state && !state.gameOver) {
+          state.paused = false;
+          lastTime = performance.now();
+        }
+      }
+
+      if (btnLeaderboard) btnLeaderboard.addEventListener('click', () => openLeaderboard('menu'));
+      if (btnGoLeaderboard) btnGoLeaderboard.addEventListener('click', () => openLeaderboard('gameover'));
+      if (btnCloseLeaderboard) btnCloseLeaderboard.addEventListener('click', closeLeaderboard);
+      const btnEvoCryo = document.getElementById('btn-evo-cryo');
+      const btnEvoOverdrive = document.getElementById('btn-evo-overdrive');
+      const btnEvoOrbital = document.getElementById('btn-evo-orbital');
+      if (btnEvoCryo) btnEvoCryo.addEventListener('click', () => selectUltBranch('cryo'));
+      if (btnEvoOverdrive) btnEvoOverdrive.addEventListener('click', () => selectUltBranch('overdrive'));
+      if (btnEvoOrbital) btnEvoOrbital.addEventListener('click', () => selectUltBranch('orbital'));
+      if (btnCloudSave) {
+        btnCloudSave.addEventListener('click', () => {
+          saveRunProgress(true);
+          if (state) saveBestWave(state.bestWave);
+          updateCloudStatusUI(isVkRuntime() ? '✓ Сохранено в облако VK' : '✓ Сохранено локально');
+          setTimeout(() => updateCloudStatusUI(), 2200);
+        });
+      }
+      if (btnVkFriendsLb) {
+        btnVkFriendsLb.addEventListener('click', () => {
+          const score = Math.max(state ? state.bestWave : 1, loadBestWave());
+          if (window.vkBridge && typeof window.vkBridge.send === 'function' && isVkRuntime()) {
+            window.vkBridge.send('VKWebAppShowLeaderBoardBox', { user_result: score }).catch(() => {
+              if (lbSourceNote) lbSourceNote.textContent = 'Рейтинг друзей VK откроется после публикации в каталоге VK Игр';
+            });
+          } else if (lbSourceNote) {
+            lbSourceNote.textContent = 'Откройте игру внутри ВКонтакте, чтобы увидеть онлайн-рейтинг друзей';
+          }
+        });
+      }
 
       btnSound.addEventListener('click', () => { Sound.init(); Sound.muted = !Sound.muted; renderMenuThemes(); });
 
@@ -3930,7 +4897,16 @@
                 }
               });
             }
-            window.vkBridge.send('VKWebAppStorageGet', { keys: ['best_wave_hc', 'missions_v1', 'skins_v1', 'arenas_v1'] }).then((res) => {
+            cloudState.vkReady = true;
+            cloudState.mode = 'vk';
+            updateCloudStatusUI();
+            window.vkBridge.send('VKWebAppGetUserInfo').then((u) => {
+              if (u && u.id) {
+                cloudState.vkUser = u;
+                if (modalLeaderboard && !modalLeaderboard.classList.contains('hidden')) renderLeaderboard();
+              }
+            }).catch(() => {});
+            window.vkBridge.send('VKWebAppStorageGet', { keys: ['best_wave_hc', 'missions_v1', 'skins_v1', 'arenas_v1', 'theme_v1', 'run_v1'] }).then((res) => {
               if (!res || !res.keys) return;
               const entry = res.keys.find((k) => k.key === 'best_wave_hc');
               const val = entry ? parseInt(entry.value, 10) : 0;
@@ -3973,6 +4949,31 @@
                   }
                 } catch (e) {}
               }
+              const tEntry = res.keys.find((k) => k.key === 'theme_v1');
+              if (tEntry && tEntry.value && THEMES[tEntry.value] && isArenaUnlocked(tEntry.value)) {
+                try { localStorage.setItem('md_theme_v1', tEntry.value); } catch (e) {}
+                if (state && state.wave <= 1 && state.buyCount === 0) {
+                  setTheme(tEntry.value);
+                }
+              }
+              const rEntry = res.keys.find((k) => k.key === 'run_v1');
+              if (rEntry && rEntry.value) {
+                try {
+                  const cloudRun = JSON.parse(rEntry.value);
+                  const localSnap = loadLocalRunSnapshot();
+                  const localTs = localSnap ? (Number(localSnap.ts) || 0) : 0;
+                  const cloudTs = Number(cloudRun && cloudRun.ts) || 0;
+                  const cloudWave = Number(cloudRun && cloudRun.w) || 1;
+                  const curWave = state ? state.wave : 1;
+                  if (cloudRun && (cloudTs > localTs || cloudWave > curWave) && curWave <= 1 && (!state || state.buyCount <= 1)) {
+                    if (applyRunSnapshot(cloudRun)) {
+                      try { localStorage.setItem('md_run_v1', rEntry.value); } catch (e) {}
+                      startWave(state.wave);
+                      updateCloudStatusUI('☁ Загружено из облака VK');
+                    }
+                  }
+                } catch (e) {}
+              }
             }).catch(() => {});
           }
         } catch (e) {}
@@ -3997,7 +4998,14 @@
         initVkBridge();
         if (rafId !== null) cancelAnimationFrame(rafId);
         buildMetalPattern();
-        resetGame();
+        const savedRun = loadLocalRunSnapshot();
+        if (savedRun && applyRunSnapshot(savedRun)) {
+          startWave(state.wave);
+          syncUI();
+        } else {
+          resetGame(false);
+        }
+        window.addEventListener('pagehide', () => { if (state && !state.gameOver) saveRunProgress(true); });
         resizeCanvas();
         lastTime = performance.now();
         rafId = requestAnimationFrame(loop);
