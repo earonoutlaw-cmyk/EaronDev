@@ -1,0 +1,216 @@
+name: Build Release APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Create Android Project & Keystore
+        run: |
+          mkdir -p android_build/app/src/main/java/ru/sliyaniestali/bastion
+          mkdir -p android_build/app/src/main/res/values
+          mkdir -p android_build/app/src/main/res/mipmap-xxxhdpi
+          mkdir -p android_build/app/src/main/assets/www
+
+          cp index.html android_build/app/src/main/assets/www/index.html
+
+          keytool -genkeypair -v -storetype PKCS12 \
+            -keystore android_build/app/release.keystore \
+            -storepass BastionRelease2026 -keypass BastionRelease2026 \
+            -alias bastion -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=SliyanieStali, O=Bastion, C=RU"
+
+          cat << 'EOF' > android_build/settings.gradle
+          pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+          dependencyResolutionManagement {
+            repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+            repositories { google(); mavenCentral() }
+          }
+          rootProject.name = "SliyanieStali"
+          include(":app")
+          EOF
+
+          cat << 'EOF' > android_build/build.gradle
+          plugins { id 'com.android.application' version '8.4.2' apply false }
+          EOF
+
+          cat << 'EOF' > android_build/gradle.properties
+          org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
+          android.useAndroidX=true
+          android.nonTransitiveRClass=true
+          EOF
+
+          cat << 'EOF' > android_build/app/build.gradle
+          plugins { id 'com.android.application' }
+          android {
+            namespace 'ru.sliyaniestali.bastion'
+            compileSdk 34
+            defaultConfig {
+              applicationId "ru.sliyaniestali.bastion"
+              minSdk 24
+              targetSdk 34
+              versionCode 1
+              versionName "1.0"
+            }
+            lint {
+              checkReleaseBuilds false
+              abortOnError false
+            }
+            signingConfigs {
+              release {
+                storeFile file("release.keystore")
+                storePassword "BastionRelease2026"
+                keyAlias "bastion"
+                keyPassword "BastionRelease2026"
+              }
+            }
+            buildTypes {
+              release {
+                debuggable false
+                minifyEnabled false
+                signingConfig signingConfigs.release
+              }
+            }
+            compileOptions {
+              sourceCompatibility JavaVersion.VERSION_17
+              targetCompatibility JavaVersion.VERSION_17
+            }
+          }
+          EOF
+
+          cat << 'EOF' > android_build/app/src/main/AndroidManifest.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+            <uses-permission android:name="android.permission.INTERNET" />
+            <application android:allowBackup="true" android:hardwareAccelerated="true" android:icon="@mipmap/ic_launcher" android:label="@string/app_name" android:theme="@style/AppTheme" android:usesCleartextTraffic="true">
+              <activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize|uiMode" android:launchMode="singleTask">
+                <intent-filter>
+                  <action android:name="android.intent.action.MAIN" />
+                  <category android:name="android.intent.category.LAUNCHER" />
+                </intent-filter>
+              </activity>
+            </application>
+          </manifest>
+          EOF
+
+          cat << 'EOF' > android_build/app/src/main/res/values/strings.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources><string name="app_name">Слияние Стали</string></resources>
+          EOF
+
+          cat << 'EOF' > android_build/app/src/main/res/values/styles.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+            <style name="AppTheme" parent="android:Theme.DeviceDefault.NoActionBar">
+              <item name="android:windowBackground">@android:color/black</item>
+              <item name="android:windowFullscreen">true</item>
+            </style>
+          </resources>
+          EOF
+
+          cat << 'EOF' > android_build/app/src/main/java/ru/sliyaniestali/bastion/MainActivity.java
+          package ru.sliyaniestali.bastion;
+          import android.annotation.SuppressLint;
+          import android.app.Activity;
+          import android.graphics.Color;
+          import android.os.Build;
+          import android.os.Bundle;
+          import android.view.View;
+          import android.view.WindowManager;
+          import android.webkit.*;
+          import android.widget.Toast;
+
+          public class MainActivity extends Activity {
+            private WebView wv;
+            private long backMs = 0L;
+
+            @SuppressLint("SetJavaScriptEnabled")
+            @Override protected void onCreate(Bundle b) {
+              super.onCreate(b);
+              getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+              if (Build.VERSION.SDK_INT >= 28) {
+                WindowManager.LayoutParams lp = getWindow().getAttributes();
+                lp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+                getWindow().setAttributes(lp);
+              }
+              wv = new WebView(this);
+              wv.setBackgroundColor(Color.parseColor("#0c0b0a"));
+              wv.setOverScrollMode(View.OVER_SCROLL_NEVER);
+              wv.setLayerType(View.LAYER_TYPE_HARDWARE, null);
+              WebSettings s = wv.getSettings();
+              s.setJavaScriptEnabled(true);
+              s.setDomStorageEnabled(true);
+              s.setDatabaseEnabled(true);
+              s.setAllowFileAccess(true);
+              s.setAllowFileAccessFromFileURLs(true);
+              s.setAllowUniversalAccessFromFileURLs(true);
+              s.setMediaPlaybackRequiresUserGesture(false);
+              s.setUseWideViewPort(true);
+              s.setLoadWithOverviewMode(true);
+              s.setSupportZoom(false);
+              wv.setWebViewClient(new WebViewClient());
+              wv.setWebChromeClient(new WebChromeClient());
+              setContentView(wv);
+              hideUI();
+              wv.loadUrl("file:///android_asset/www/index.html");
+            }
+
+            private void hideUI() {
+              getWindow().getDecorView().setSystemUiVisibility(
+                View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_LAYOUT_STABLE |
+                View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN |
+                View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_FULLSCREEN
+              );
+            }
+            @Override public void onWindowFocusChanged(boolean f) { super.onWindowFocusChanged(f); if (f) hideUI(); }
+            @Override protected void onPause() { if (wv != null) wv.onPause(); super.onPause(); }
+            @Override protected void onResume() { super.onResume(); if (wv != null) wv.onResume(); hideUI(); }
+            @Override public void onBackPressed() {
+              long n = System.currentTimeMillis();
+              if (n - backMs < 2000L) finish();
+              else { backMs = n; Toast.makeText(this, "Нажмите «Назад» ещё раз для выхода", Toast.LENGTH_SHORT).show(); }
+            }
+            @Override protected void onDestroy() { if (wv != null) wv.destroy(); super.onDestroy(); }
+          }
+          EOF
+
+          python3 -c "import struct,zlib; sz=192; c=sz/2.0; raw=bytearray(); [raw.append(0) or [raw.extend((245,158,11,255) if sz*0.39<((x-c)**2+(y-c)**2)**0.5<sz*0.45 else ((251,191,36,255) if ((x-c)**2+(y-c)**2)**0.5<sz*0.22 else ((28,25,23,255) if ((x-c)**2+(y-c)**2)**0.5<sz*0.45 else (12,11,10,255)))) for x in range(sz)] for y in range(sz)]; ck=lambda t,d: struct.pack('>I',len(d))+t+d+struct.pack('>I',zlib.crc32(t+d)&0xffffffff); open('android_build/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png','wb').write(b'\x89PNG\r\n\x1a\n'+ck(b'IHDR',struct.pack('>IIBBBBB',sz,sz,8,6,0,0,0))+ck(b'IDAT',zlib.compress(bytes(raw),9))+ck(b'IEND',b''))"
+
+          if curl -fsSL "https://cdn.tailwindcss.com/3.4.17" -o android_build/app/src/main/assets/www/tailwind.js; then
+            python3 -c "p='android_build/app/src/main/assets/www/index.html'; open(p,'w',encoding='utf-8').write(open(p,encoding='utf-8').read().replace('https://cdn.tailwindcss.com/3.4.17','./tailwind.js'))"
+          fi
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build Release APK
+        run: gradle -p android_build assembleRelease --no-daemon
+
+      - name: Upload Release APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: SliyanieStali-Bastion-Release-APK
+          path: android_build/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+
+      - name: Upload Release Keystore
+        uses: actions/upload-artifact@v4
+        with:
+          name: Release-Keystore-BACKUP
+          path: android_build/app/release.keystore
+          if-no-files-found: error
