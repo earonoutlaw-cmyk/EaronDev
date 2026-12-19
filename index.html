@@ -110,6 +110,14 @@
       display: inline-block;
       vertical-align: middle;
     }
+    button, [role="button"] {
+      touch-action: manipulation;
+    }
+    .modal-scroll {
+      touch-action: pan-y;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
     #game-canvas {
       display: block;
       width: 100%;
@@ -203,22 +211,8 @@
         style="border-color: rgba(251,191,36,0.38); box-shadow: 0 28px 72px rgba(0,0,0,0.72), inset 0 1px 0 rgba(255,255,255,0.16);">
         <div class="pointer-events-none absolute -top-16 left-1/2 -translate-x-1/2 w-72 h-28 rounded-full bg-amber-500/22 blur-2xl"></div>
 
-        <div class="relative inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-[11px] font-black uppercase tracking-[0.2em] mb-2.5">
-          ⚔ Оборона и Слияние
-        </div>
         <h1 class="relative text-3xl sm:text-4xl font-black tracking-tight text-white leading-tight">СЛИЯНИЕ СТАЛИ</h1>
-        <div class="relative text-xs sm:text-sm font-extrabold uppercase tracking-[0.28em] text-stone-400 mb-5">Бастион</div>
-
-        <div class="relative grid grid-cols-2 gap-2.5 mb-4 text-left">
-          <div class="rounded-2xl bg-white/[0.05] border border-white/10 px-4 py-3">
-            <div class="text-[11px] uppercase tracking-wider text-stone-400 font-semibold">Ваш рекорд</div>
-            <div id="start-best-wave" class="text-xl font-black text-emerald-300 tabular-nums">Волна 1</div>
-          </div>
-          <div class="rounded-2xl bg-white/[0.05] border border-white/10 px-4 py-3">
-            <div class="text-[11px] uppercase tracking-wider text-stone-400 font-semibold">Открыто арен</div>
-            <div id="start-arenas-count" class="text-xl font-black text-amber-300 tabular-nums">1 / 9</div>
-          </div>
-        </div>
+        <div class="relative text-xs sm:text-sm font-extrabold uppercase tracking-[0.28em] text-amber-300/80 mb-5">Бастион</div>
 
         <!-- Inline Quick Arena Switcher -->
         <div class="relative rounded-2xl bg-white/[0.05] border border-white/12 p-3.5 mb-5 text-left">
@@ -228,7 +222,7 @@
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5">
                   <span id="start-arena-name" class="text-sm sm:text-base font-black text-white truncate">Бастион</span>
-                  <span id="start-arena-tier" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-white/10 text-stone-200">Базовая</span>
+                  <span id="start-arena-tier" class="text-[10px] font-black px-2 py-0.5 rounded-full border bg-stone-500/25 text-stone-200 border-stone-400/35">Обычная</span>
                 </div>
                 <div id="start-arena-perk" class="text-xs font-semibold text-amber-300 leading-snug">+5% к скорости стрельбы всех турелей</div>
               </div>
@@ -243,6 +237,28 @@
           <div id="start-arena-challenge" class="hidden text-[11px] font-semibold text-orange-300/90 mt-1"></div>
         </div>
 
+        <!-- Difficulty Mode Selector (3 Modes) -->
+        <div class="relative rounded-2xl bg-white/[0.04] border border-white/10 p-3 mb-4 text-left">
+          <div class="text-[10px] uppercase tracking-wider text-stone-400 font-semibold mb-2 text-center">Режим сложности</div>
+          <div class="grid grid-cols-3 gap-1.5 mb-2">
+            <button id="btn-diff-normal" type="button" data-diff="normal"
+              class="btn-tap py-2 px-1.5 rounded-xl text-xs font-extrabold border transition flex items-center justify-center gap-1">
+              <span>🟢</span><span>Стандарт</span>
+            </button>
+            <button id="btn-diff-hard" type="button" data-diff="hard"
+              class="btn-tap py-2 px-1.5 rounded-xl text-xs font-extrabold border transition flex items-center justify-center gap-1">
+              <span>🟠</span><span>Сложный</span>
+            </button>
+            <button id="btn-diff-nightmare" type="button" data-diff="nightmare"
+              class="btn-tap py-2 px-1.5 rounded-xl text-xs font-extrabold border transition flex items-center justify-center gap-1">
+              <span>🔴</span><span>Кошмар</span>
+            </button>
+          </div>
+          <div id="start-diff-desc" class="text-[11px] font-semibold text-stone-300 text-center leading-snug">
+            Классический баланс • ОЗ врагов ×1.0 • Стена 5 ОЗ
+          </div>
+        </div>
+
         <div class="relative flex flex-col gap-2.5 mb-4">
           <button id="btn-start-play" type="button"
             class="btn-tap w-full bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-stone-950 font-black text-lg py-4 rounded-2xl shadow-xl shadow-amber-500/25 flex items-center justify-center gap-2.5">
@@ -255,14 +271,10 @@
           </button>
         </div>
 
-        <div class="relative grid grid-cols-2 gap-2.5 mb-4">
+        <div class="relative grid grid-cols-2 gap-2.5">
           <button id="btn-start-arenas" type="button"
-            class="btn-tap steel-pill hover:border-amber-400/60 text-stone-100 font-bold text-sm py-3.5 px-3 rounded-2xl flex items-center justify-center gap-2">
+            class="col-span-2 btn-tap steel-pill hover:border-amber-400/60 text-stone-100 font-bold text-sm py-3.5 px-3 rounded-2xl flex items-center justify-center gap-2">
             <span>🗺️</span><span>Арены и миссии</span>
-          </button>
-          <button id="btn-start-leaderboard" type="button"
-            class="btn-tap steel-pill hover:border-amber-400/60 text-stone-100 font-bold text-sm py-3.5 px-3 rounded-2xl flex items-center justify-center gap-2">
-            <span>🏆</span><span>Лидеры</span>
           </button>
           <button id="btn-start-help" type="button"
             class="btn-tap steel-pill hover:border-sky-400/60 text-stone-100 font-bold text-sm py-3.5 px-3 rounded-2xl flex items-center justify-center gap-2">
@@ -272,11 +284,6 @@
             class="btn-tap steel-pill hover:border-amber-400/60 text-stone-100 font-bold text-sm py-3.5 px-3 rounded-2xl flex items-center justify-center gap-2">
             <span id="start-sound-label">🔊 Звук: Вкл</span>
           </button>
-        </div>
-
-        <div id="start-cloud-note" class="relative text-xs font-semibold text-stone-400 flex items-center justify-center gap-2">
-          <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span>Автосохранение готово</span>
         </div>
       </div>
     </div>
@@ -442,6 +449,7 @@
           <div class="flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24]"></span>
             <h2 class="text-lg font-black tracking-tight text-stone-100">Пауза</h2>
+            <span id="menu-diff-badge" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200">Стандарт</span>
           </div>
           <button id="btn-close-menu" type="button" aria-label="Закрыть меню" class="text-stone-400 hover:text-white text-xl font-bold px-1.5 leading-none">×</button>
         </div>
@@ -488,11 +496,6 @@
           <button id="btn-resume" type="button"
             class="btn-tap w-full bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-stone-950 font-black py-2.5 rounded-xl shadow-lg shadow-amber-500/20">
             Продолжить
-          </button>
-          <button id="btn-leaderboard" type="button"
-            class="w-full btn-tap steel-pill hover:border-amber-400/60 text-stone-100 font-bold text-xs py-2.5 rounded-xl flex items-center justify-center gap-1.5">
-            <svg class="hud-icon-sm" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
-            <span>Таблица лидеров</span>
           </button>
           <button id="btn-help" type="button"
             class="w-full btn-tap steel-pill hover:border-sky-400/60 text-stone-100 font-bold text-xs py-2.5 rounded-xl flex items-center justify-center gap-1.5">
@@ -547,13 +550,13 @@
             class="btn-tap w-full bg-gradient-to-r from-rose-500 to-orange-500 hover:from-rose-400 hover:to-orange-400 text-white font-black py-3 rounded-xl shadow-lg shadow-rose-500/25 flex items-center justify-center gap-2 text-sm">
             <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg><span>Возродиться (+3 ОЗ)</span>
           </button>
-          <button id="btn-go-leaderboard" type="button"
-            class="btn-tap w-full rounded-xl py-2.5 text-sm font-bold text-amber-200 bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/35 transition flex items-center justify-center gap-1.5">
-            <span>🏆</span><span>Таблица лидеров</span>
-          </button>
           <button id="btn-restart-go" type="button"
             class="btn-tap w-full rounded-xl py-2.5 text-sm font-bold text-stone-100 bg-white/[0.07] hover:bg-white/[0.13] border border-white/15 transition">
             Начать заново
+          </button>
+          <button id="btn-go-mainmenu" type="button"
+            class="btn-tap w-full rounded-xl py-2.5 text-sm font-bold text-stone-300 hover:text-white bg-white/[0.04] hover:bg-white/[0.10] border border-white/10 transition">
+            🏠 Главное меню
           </button>
         </div>
       </div>
@@ -621,43 +624,6 @@
       </div>
     </div>
 
-    <!-- Online Leaderboard Modal -->
-    <div id="modal-leaderboard" class="hidden absolute inset-0 z-20 bg-black/45 backdrop-blur-[4px] flex items-center justify-center p-3 sm:p-4">
-      <div class="steel-panel rounded-2xl p-4 sm:p-5 max-w-md w-full max-h-[88dvh] modal-scroll flex flex-col">
-        <div class="flex items-center justify-between mb-3">
-          <div class="flex items-center gap-2">
-            <span class="text-lg leading-none">🏆</span>
-            <h2 class="text-lg font-black tracking-tight text-stone-100">Таблица лидеров</h2>
-          </div>
-          <button id="btn-close-leaderboard" type="button" aria-label="Закрыть рейтинг" class="text-stone-400 hover:text-white text-xl font-bold px-1.5 leading-none">×</button>
-        </div>
-
-        <div class="rounded-xl bg-white/[0.05] border border-white/10 p-3 mb-3 flex items-center gap-3">
-          <img id="lb-user-avatar" src="" alt="" class="hidden w-10 h-10 rounded-full object-cover border border-amber-400/50 shrink-0" />
-          <div id="lb-user-avatar-fallback" class="w-10 h-10 rounded-full bg-amber-500/20 border border-amber-400/45 flex items-center justify-center text-base font-black text-amber-300 shrink-0">⚔</div>
-          <div class="min-w-0 flex-1 text-left">
-            <div id="lb-user-name" class="text-sm font-extrabold text-stone-100 truncate">Командир Бастиона</div>
-            <div id="lb-user-sub" class="text-[11px] text-stone-400 truncate">Рекорд: Волна 1 • Макс. турель: Ур. 1</div>
-          </div>
-          <div class="text-right shrink-0">
-            <div class="text-[10px] uppercase tracking-wider text-stone-400 font-semibold">Место</div>
-            <div id="lb-user-rank" class="text-base font-black text-amber-300 tabular-nums">#—</div>
-          </div>
-        </div>
-
-        <button id="btn-vk-friends-lb" type="button"
-          class="btn-tap w-full mb-2.5 bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-extrabold text-xs sm:text-sm py-2.5 px-3 rounded-xl shadow-lg shadow-sky-500/20 flex items-center justify-center gap-2">
-          <span>👥</span>
-          <span>Онлайн-рейтинг друзей ВКонтакте</span>
-        </button>
-        <div id="lb-source-note" class="text-[11px] text-stone-400 mb-2.5 text-center leading-snug">
-          Синхронизировано с облаком • Рейтинг обновляется при новом рекорде
-        </div>
-
-        <div id="lb-rows" class="flex flex-col gap-1.5 overflow-y-auto modal-scroll pr-0.5 max-h-[44dvh]"></div>
-      </div>
-    </div>
-
     <!-- Help & Turret Guide Modal -->
     <div id="modal-help" class="hidden absolute inset-0 z-20 bg-black/45 backdrop-blur-[3px] flex items-center justify-center p-3 sm:p-4">
       <div class="steel-panel rounded-2xl p-4 sm:p-5 max-w-lg w-full max-h-[88dvh] modal-scroll flex flex-col">
@@ -711,18 +677,18 @@
 
       const TIERS = [
         null,
-        { name: 'Стрелок',    info: '22% шанс крит-урона x1.8',       color: '#38bdf8', trim: '#bae6fd', glow: 'rgba(56,189,248,0.5)',   dmg: 16,    rate: 1.40, speed: 840,  type: 'single',   splash: 0,   slow: 0 },
-        { name: 'Сдвоенный',  info: 'Двойной залп',                     color: '#34d399', trim: '#a7f3d0', glow: 'rgba(52,211,153,0.5)',   dmg: 20,    rate: 1.50, speed: 860,  type: 'double',   splash: 0,   slow: 0 },
-        { name: 'Крио-пушка', info: 'Замедление -45% и ледяной взрыв',  color: '#22d3ee', trim: '#cffafe', glow: 'rgba(34,211,238,0.55)',  dmg: 88,    rate: 1.52, speed: 780,  type: 'frost',    splash: 44,  slow: 0.45 },
-        { name: 'Плазма',     info: 'Взрыв R 74 и +35% по щитам',       color: '#a78bfa', trim: '#ddd6fe', glow: 'rgba(167,139,250,0.55)', dmg: 215,   rate: 1.40, speed: 720,  type: 'splash',   splash: 74,  slow: 0 },
-        { name: 'Лазер',      info: 'Пробивает до 4 врагов насквозь',   color: '#fbbf24', trim: '#fef08a', glow: 'rgba(251,191,36,0.6)',   dmg: 410,   rate: 1.68, speed: 1180, type: 'pierce',   splash: 0,   slow: 0 },
-        { name: 'Ракетница',  info: '2 самонаводящиеся ракеты (R 86)',  color: '#fb7185', trim: '#fecdd3', glow: 'rgba(251,113,133,0.6)',  dmg: 550,   rate: 1.42, speed: 700,  type: 'missile',  splash: 86,  slow: 0 },
-        { name: 'Тесла',      info: 'Цепная молния по 4 целям',         color: '#818cf8', trim: '#c7d2fe', glow: 'rgba(129,140,248,0.65)', dmg: 1880,  rate: 1.88, speed: 960,  type: 'chain',    splash: 0,   slow: 0.30 },
-        { name: 'Титан',      info: 'Пробивная гипер-плазма (R 98)',    color: '#f472b6', trim: '#fbcfe8', glow: 'rgba(244,114,182,0.75)', dmg: 3550,  rate: 2.25, speed: 1050, type: 'titan',    splash: 98,  slow: 0.35 },
-        { name: 'Валькирия',  info: 'Тройной веерный залп по 3 целям',  color: '#fb923c', trim: '#fed7aa', glow: 'rgba(251,146,60,0.78)',  dmg: 2950,  rate: 2.05, speed: 920,  type: 'valkyrie', splash: 62,  slow: 0 },
-        { name: 'Гравитон',   info: 'Отталкивает врагов и замедляет',   color: '#c084fc', trim: '#f3e8ff', glow: 'rgba(192,132,252,0.82)', dmg: 24800, rate: 1.68, speed: 760,  type: 'gravity',  splash: 110, slow: 0.55 },
-        { name: 'Гелиос',     info: 'Сквозной солнечный луч (x1.6 босс)',color: '#facc15', trim: '#fef9c3', glow: 'rgba(250,204,21,0.85)',  dmg: 46000, rate: 2.10, speed: 1400, type: 'solar',    splash: 0,   slow: 0 },
-        { name: 'Омега',      info: '2 сингулярных снаряда + молния',   color: '#2dd4bf', trim: '#ccfbf1', glow: 'rgba(45,212,191,0.90)',  dmg: 49500, rate: 2.30, speed: 1120, type: 'omega',    splash: 120, slow: 0.45 }
+        { name: 'Стрелок',    info: '22% шанс крит-урона ×1.8',        color: '#38bdf8', trim: '#bae6fd', glow: 'rgba(56,189,248,0.5)',   dmg: 16,    rate: 1.40, speed: 840,  type: 'single',   splash: 0,   slow: 0 },
+        { name: 'Сдвоенный',  info: 'Двойной залп',                      color: '#34d399', trim: '#a7f3d0', glow: 'rgba(52,211,153,0.5)',   dmg: 19,    rate: 1.50, speed: 860,  type: 'double',   splash: 0,   slow: 0 },
+        { name: 'Крио-пушка', info: 'Замедление -40% и ледяной взрыв',   color: '#22d3ee', trim: '#cffafe', glow: 'rgba(34,211,238,0.55)',  dmg: 82,    rate: 1.50, speed: 780,  type: 'frost',    splash: 44,  slow: 0.40 },
+        { name: 'Плазма',     info: 'Взрыв R 74 и +35% по щитам',        color: '#a78bfa', trim: '#ddd6fe', glow: 'rgba(167,139,250,0.55)', dmg: 195,   rate: 1.38, speed: 720,  type: 'splash',   splash: 74,  slow: 0 },
+        { name: 'Лазер',      info: 'Пробивает до 4 врагов насквозь',    color: '#fbbf24', trim: '#fef08a', glow: 'rgba(251,191,36,0.6)',   dmg: 360,   rate: 1.65, speed: 1180, type: 'pierce',   splash: 0,   slow: 0 },
+        { name: 'Ракетница',  info: '2 самонаводящиеся ракеты (R 86)',   color: '#fb7185', trim: '#fecdd3', glow: 'rgba(251,113,133,0.6)',  dmg: 465,   rate: 1.40, speed: 700,  type: 'missile',  splash: 86,  slow: 0 },
+        { name: 'Тесла',      info: 'Цепная молния по 4 целям',          color: '#818cf8', trim: '#c7d2fe', glow: 'rgba(129,140,248,0.65)', dmg: 1550,  rate: 1.84, speed: 960,  type: 'chain',    splash: 0,   slow: 0.30 },
+        { name: 'Титан',      info: 'Пробивная гипер-плазма (R 98)',     color: '#f472b6', trim: '#fbcfe8', glow: 'rgba(244,114,182,0.75)', dmg: 2880,  rate: 2.16, speed: 1050, type: 'titan',    splash: 98,  slow: 0.35 },
+        { name: 'Валькирия',  info: 'Тройной веерный залп по 3 целям',   color: '#fb923c', trim: '#fed7aa', glow: 'rgba(251,146,60,0.78)',  dmg: 2450,  rate: 2.00, speed: 920,  type: 'valkyrie', splash: 64,  slow: 0 },
+        { name: 'Гравитон',   info: 'Отталкивает врагов и замедляет',    color: '#c084fc', trim: '#f3e8ff', glow: 'rgba(192,132,252,0.82)', dmg: 18500, rate: 1.64, speed: 760,  type: 'gravity',  splash: 110, slow: 0.50 },
+        { name: 'Гелиос',     info: 'Сквозной солнечный луч (×1.3 босс)',color: '#facc15', trim: '#fef9c3', glow: 'rgba(250,204,21,0.85)',  dmg: 32500, rate: 2.04, speed: 1400, type: 'solar',    splash: 0,   slow: 0 },
+        { name: 'Омега',      info: '2 сингулярных снаряда + молния',    color: '#2dd4bf', trim: '#ccfbf1', glow: 'rgba(45,212,191,0.90)',  dmg: 34500, rate: 2.20, speed: 1120, type: 'omega',    splash: 120, slow: 0.42 }
       ];
 
       function fmtNum(n) {
@@ -757,8 +723,8 @@
           color: pal.color,
           trim: pal.trim,
           glow: pal.glow,
-          dmg: Math.round(49500 * Math.pow(2.28, extra)),
-          rate: Math.min(3.4, +(2.30 + extra * 0.05).toFixed(2)),
+          dmg: Math.round(34500 * Math.pow(2.16, extra)),
+          rate: Math.min(3.1, +(2.20 + extra * 0.04).toFixed(2)),
           speed: 1180,
           type: 'omega',
           splash: Math.min(165, 120 + extra * 4),
@@ -768,30 +734,105 @@
         return def;
       }
 
+      const DIFFICULTIES = {
+        normal: {
+          id: 'normal', name: 'Стандарт', badge: '🟢 Стандарт',
+          hpMult: 1.0, bossHpMult: 1.0, speedMult: 1.0, coinMult: 1.0, hpDelta: 0, bossCdMult: 1.0,
+          desc: 'Классический баланс • ОЗ врагов ×1.0 • Стандартные награды',
+          badgeCls: 'bg-emerald-500/20 border-emerald-400/40 text-emerald-200'
+        },
+        hard: {
+          id: 'hard', name: 'Сложный', badge: '🟠 Сложный',
+          hpMult: 1.38, bossHpMult: 1.48, speedMult: 1.12, coinMult: 0.90, hpDelta: -1, bossCdMult: 0.90,
+          desc: 'ОЗ врагов ×1.38 • Скорость +12% • Монеты -10% • Стена -1 ОЗ',
+          badgeCls: 'bg-amber-500/20 border-amber-400/45 text-amber-200'
+        },
+        nightmare: {
+          id: 'nightmare', name: 'Кошмар', badge: '🔴 Кошмар',
+          hpMult: 1.90, bossHpMult: 2.15, speedMult: 1.24, coinMult: 0.82, hpDelta: -2, bossCdMult: 0.80,
+          desc: 'ОЗ врагов ×1.9 • Боссы ×2.15 • Скорость +24% • Монеты -18% • Стена -2 ОЗ',
+          badgeCls: 'bg-rose-500/25 border-rose-400/50 text-rose-200'
+        }
+      };
+
+      let selectedMenuTheme = 'bastion';
+      let selectedDifficulty = (function () {
+        try {
+          const d = localStorage.getItem('md_diff_v1');
+          return DIFFICULTIES[d] ? d : 'normal';
+        } catch (e) { return 'normal'; }
+      })();
+
+      function getDifficultyDef() {
+        const key = (state && state.difficulty && DIFFICULTIES[state.difficulty]) ? state.difficulty : selectedDifficulty;
+        return DIFFICULTIES[key] || DIFFICULTIES.normal;
+      }
+
+      const ARENA_RARITIES = {
+        common: {
+          name: 'Обычная',
+          groupTitle: 'Обычные арены',
+          badgeCls: 'bg-stone-500/25 text-stone-200 border-stone-400/35',
+          headerCls: 'text-stone-300',
+          cardCls: 'bg-white/[0.04] border-stone-400/25',
+          lockedCls: 'bg-white/[0.02] border-stone-500/20 opacity-90',
+          dot: '#a8a29e'
+        },
+        rare: {
+          name: 'Редкая',
+          groupTitle: 'Редкие арены',
+          badgeCls: 'bg-sky-500/20 text-sky-200 border-sky-400/45',
+          headerCls: 'text-sky-300',
+          cardCls: 'bg-sky-500/[0.06] border-sky-400/35',
+          lockedCls: 'bg-sky-500/[0.03] border-sky-500/20 opacity-90',
+          dot: '#38bdf8'
+        },
+        epic: {
+          name: 'Эпическая',
+          groupTitle: 'Эпические арены',
+          badgeCls: 'bg-fuchsia-500/20 text-fuchsia-200 border-fuchsia-400/50',
+          headerCls: 'text-fuchsia-300',
+          cardCls: 'bg-fuchsia-500/[0.07] border-fuchsia-400/40',
+          lockedCls: 'bg-fuchsia-500/[0.03] border-fuchsia-500/25 opacity-90',
+          dot: '#e879f9'
+        },
+        legendary: {
+          name: 'Легендарная',
+          groupTitle: 'Легендарные арены',
+          badgeCls: 'bg-amber-500/25 text-amber-200 border-amber-400/60 shadow-[0_0_8px_rgba(251,191,36,0.28)]',
+          headerCls: 'text-amber-300',
+          cardCls: 'bg-amber-500/[0.08] border-amber-400/45 shadow-[0_0_12px_rgba(251,191,36,0.12)]',
+          lockedCls: 'bg-amber-500/[0.03] border-amber-500/25 opacity-90',
+          dot: '#fbbf24'
+        }
+      };
+
       const THEMES = {
-        // Уровень 1 — Базовые арены (изначально открыт только Бастион)
-        bastion: { name: 'Бастион',     tier: 1, tierName: 'Стартовая',   tex: 'bastion', tint: 'rgba(16, 13, 10, 0.14)', vignette: 'rgba(8, 6, 5, 0.68)',    wallGlow: '#f59e0b', deckBorder: 'rgba(214, 178, 124, 0.62)', cellBg: 'rgba(18, 16, 14, 0.30)', cellBorder: 'rgba(214, 186, 148, 0.42)', weather: null,
+        // Обычные арены (изначально открыт только Бастион)
+        bastion: { name: 'Бастион',     rarity: 'common',    tier: 1, tierName: 'Обычная',     tex: 'bastion', tint: 'rgba(16, 13, 10, 0.14)', vignette: 'rgba(8, 6, 5, 0.68)',    wallGlow: '#f59e0b', deckBorder: 'rgba(214, 178, 124, 0.62)', cellBg: 'rgba(18, 16, 14, 0.30)', cellBorder: 'rgba(214, 186, 148, 0.42)', weather: null,
           perk: '+5% к скорости стрельбы всех турелей', challenge: '', desc: 'Сбалансированный стальной бастион без штрафов', rateMult: 1.05, preview: 'linear-gradient(135deg,#57534e,#d97706)' },
-        desert:  { name: 'Пустыня',     tier: 1, tierName: 'Базовая',     tex: 'desert',  tint: 'rgba(38, 22, 6, 0.14)',  vignette: 'rgba(24, 14, 4, 0.52)',  wallGlow: '#fbbf24', deckBorder: 'rgba(251, 191, 36, 0.65)',  cellBg: 'rgba(34, 22, 10, 0.28)', cellBorder: 'rgba(251, 191, 36, 0.48)', weather: 'sand',
+        desert:  { name: 'Пустыня',     rarity: 'common',    tier: 1, tierName: 'Обычная',     tex: 'desert',  tint: 'rgba(38, 22, 6, 0.14)',  vignette: 'rgba(24, 14, 4, 0.52)',  wallGlow: '#fbbf24', deckBorder: 'rgba(251, 191, 36, 0.65)',  cellBg: 'rgba(34, 22, 10, 0.28)', cellBorder: 'rgba(251, 191, 36, 0.48)', weather: 'sand',
           perk: '+15% монет с уничтоженных роботов', challenge: 'Особенность: враги на 5% быстрее', desc: 'Богатые золотом барханы для быстрого разгона экономики', coinMult: 1.15, enemySpeedMult: 1.05, unlockStat: 'maxWave', unlockTarget: 8, unlockLabel: 'Дойди до 8 волны', preview: 'linear-gradient(135deg,#92400e,#fbbf24)' },
-        winter:  { name: 'Зимние горы', tier: 1, tierName: 'Базовая',     tex: 'winter',  tint: 'rgba(10, 28, 48, 0.16)', vignette: 'rgba(6, 18, 34, 0.54)',  wallGlow: '#38bdf8', deckBorder: 'rgba(125, 211, 252, 0.68)', cellBg: 'rgba(10, 24, 42, 0.30)', cellBorder: 'rgba(125, 211, 252, 0.50)', weather: 'snow',
+        winter:  { name: 'Зимние горы', rarity: 'common',    tier: 1, tierName: 'Обычная',     tex: 'winter',  tint: 'rgba(10, 28, 48, 0.16)', vignette: 'rgba(6, 18, 34, 0.54)',  wallGlow: '#38bdf8', deckBorder: 'rgba(125, 211, 252, 0.68)', cellBg: 'rgba(10, 24, 42, 0.30)', cellBorder: 'rgba(125, 211, 252, 0.50)', weather: 'snow',
           perk: 'Враги движутся на 12% медленнее', challenge: 'Особенность: -5% монет с роботов', desc: 'Ледяной перевал даёт больше времени на слияния', enemySpeedMult: 0.88, coinMult: 0.95, unlockStat: 'kills', unlockTarget: 150, unlockLabel: 'Уничтожь 150 роботов', preview: 'linear-gradient(135deg,#0369a1,#bae6fd)' },
 
-        // Уровень 2 — Продвинутые арены
-        summer:  { name: 'Лето',        tier: 2, tierName: 'Продвинутая', tex: 'summer',  tint: 'rgba(12, 26, 10, 0.12)', vignette: 'rgba(8, 20, 8, 0.50)',   wallGlow: '#84cc16', deckBorder: 'rgba(163, 230, 53, 0.65)',  cellBg: 'rgba(14, 28, 12, 0.28)', cellBorder: 'rgba(163, 230, 53, 0.48)', weather: 'pollen',
+        // Редкие арены
+        summer:  { name: 'Лето',        rarity: 'rare',      tier: 2, tierName: 'Редкая',      tex: 'summer',  tint: 'rgba(12, 26, 10, 0.12)', vignette: 'rgba(8, 20, 8, 0.50)',   wallGlow: '#84cc16', deckBorder: 'rgba(163, 230, 53, 0.65)',  cellBg: 'rgba(14, 28, 12, 0.28)', cellBorder: 'rgba(163, 230, 53, 0.48)', weather: 'pollen',
           perk: '+2 к макс. прочности стены (7/7 ОЗ)', challenge: '', desc: 'Укреплённая солнечная долина прощает ошибки в обороне', bonusHp: 2, unlockStat: 'maxWave', unlockTarget: 14, unlockLabel: 'Дойди до 14 волны', preview: 'linear-gradient(135deg,#3f6212,#a3e635)' },
-        cyber:   { name: 'Кибер',       tier: 2, tierName: 'Продвинутая', tex: 'bastion', tint: 'rgba(8, 22, 46, 0.22)',  vignette: 'rgba(4, 10, 22, 0.72)',  wallGlow: '#38bdf8', deckBorder: 'rgba(56, 189, 248, 0.68)',  cellBg: 'rgba(10, 20, 38, 0.32)', cellBorder: 'rgba(56, 189, 248, 0.48)', weather: null,
+        cyber:   { name: 'Кибер',       rarity: 'rare',      tier: 2, tierName: 'Редкая',      tex: 'bastion', tint: 'rgba(8, 22, 46, 0.22)',  vignette: 'rgba(4, 10, 22, 0.72)',  wallGlow: '#38bdf8', deckBorder: 'rgba(56, 189, 248, 0.68)',  cellBg: 'rgba(10, 20, 38, 0.32)', cellBorder: 'rgba(56, 189, 248, 0.48)', weather: null,
           perk: '+10% скорострельность • -10% откат ульты', challenge: '', desc: 'Неоновый полигон с разогнанной боевой электроникой', rateMult: 1.10, ultCdMult: 0.90, unlockStat: 'merges', unlockTarget: 80, unlockLabel: 'Сделай 80 слияний', preview: 'linear-gradient(135deg,#0f172a,#38bdf8)' },
-        sakura:  { name: 'Сакура',      tier: 2, tierName: 'Продвинутая', tex: 'sakura',  tint: 'rgba(30, 12, 22, 0.12)', vignette: 'rgba(18, 8, 16, 0.52)',  wallGlow: '#f472b6', deckBorder: 'rgba(249, 168, 212, 0.72)', cellBg: 'rgba(28, 12, 22, 0.28)', cellBorder: 'rgba(249, 168, 212, 0.52)', weather: 'petals',
-          perk: 'Покупка бойцов на 15% дешевле', challenge: '', desc: 'Храмовый сад ускоряет сборку высоких уровней турелей', buyCostMult: 0.85, unlockStat: 'kills', unlockTarget: 450, unlockLabel: 'Уничтожь 450 роботов', preview: 'linear-gradient(135deg,#9d174d,#f9a8d4)' },
 
-        // Уровень 3 — Элитные арены (для высоких волн и рекордов)
-        newyear: { name: 'Новый год',   tier: 3, tierName: 'Элитная',     tex: 'winter',  tint: 'rgba(8, 22, 52, 0.36)',  vignette: 'rgba(4, 12, 28, 0.68)',  wallGlow: '#38bdf8', deckBorder: 'rgba(186, 230, 253, 0.72)', cellBg: 'rgba(10, 24, 48, 0.32)', cellBorder: 'rgba(186, 230, 253, 0.52)', festive: true, weather: 'snow',
+        // Эпические арены
+        sakura:  { name: 'Сакура',      rarity: 'epic',      tier: 3, tierName: 'Эпическая',   tex: 'sakura',  tint: 'rgba(30, 12, 22, 0.12)', vignette: 'rgba(18, 8, 16, 0.52)',  wallGlow: '#f472b6', deckBorder: 'rgba(249, 168, 212, 0.72)', cellBg: 'rgba(28, 12, 22, 0.28)', cellBorder: 'rgba(249, 168, 212, 0.52)', weather: 'petals',
+          perk: 'Покупка бойцов на 15% дешевле', challenge: '', desc: 'Храмовый сад ускоряет сборку высоких уровней турелей', buyCostMult: 0.85, unlockStat: 'kills', unlockTarget: 450, unlockLabel: 'Уничтожь 450 роботов', preview: 'linear-gradient(135deg,#9d174d,#f9a8d4)' },
+        newyear: { name: 'Новый год',   rarity: 'epic',      tier: 3, tierName: 'Эпическая',   tex: 'winter',  tint: 'rgba(8, 22, 52, 0.36)',  vignette: 'rgba(4, 12, 28, 0.68)',  wallGlow: '#38bdf8', deckBorder: 'rgba(186, 230, 253, 0.72)', cellBg: 'rgba(10, 24, 48, 0.32)', cellBorder: 'rgba(186, 230, 253, 0.52)', festive: true, weather: 'snow',
           perk: '+12% к урону • +10% монет + гирлянда', challenge: '', desc: 'Праздничная зимняя крепость с двойным усилением', dmgBonusPct: 12, coinMult: 1.10, unlockStat: 'bosses', unlockTarget: 10, unlockLabel: 'Победи 10 боссов', preview: 'linear-gradient(135deg,#1d4ed8,#34d399)' },
-        volcano: { name: 'Вулкан',      tier: 3, tierName: 'Элитная',     tex: 'volcano', tint: 'rgba(36, 10, 4, 0.14)',  vignette: 'rgba(22, 6, 3, 0.56)',   wallGlow: '#f97316', deckBorder: 'rgba(251, 146, 60, 0.72)',  cellBg: 'rgba(30, 10, 6, 0.30)',  cellBorder: 'rgba(251, 146, 60, 0.52)', weather: 'embers',
-          perk: '+20% к урону турелей • +15% монет', challenge: 'Особенность: враги на 8% быстрее', desc: 'Лавовый кратер с максимальной огневой мощью и риском', dmgBonusPct: 20, coinMult: 1.15, enemySpeedMult: 1.08, unlockStat: 'maxWave', unlockTarget: 25, unlockLabel: 'Дойди до 25 волны', preview: 'linear-gradient(135deg,#7c2d12,#f97316)' },
-        space:   { name: 'Космос',      tier: 3, tierName: 'Элитная',     tex: 'space',   tint: 'rgba(14, 10, 36, 0.14)', vignette: 'rgba(6, 4, 22, 0.58)',   wallGlow: '#c084fc', deckBorder: 'rgba(192, 132, 252, 0.70)', cellBg: 'rgba(14, 10, 34, 0.30)', cellBorder: 'rgba(192, 132, 252, 0.50)', weather: 'stars',
-          perk: 'Ульта быстрее на 30% • +10% к урону', challenge: '', desc: 'Орбитальная станция для покорения бесконечных волн', ultCdMult: 0.70, dmgBonusPct: 10, unlockStat: 'maxWave', unlockTarget: 35, unlockLabel: 'Дойди до 35 волны', preview: 'linear-gradient(135deg,#312e81,#c084fc)' }
+
+        // Легендарные арены (для высоких волн и рекордов)
+        volcano: { name: 'Вулкан',      rarity: 'legendary', tier: 4, tierName: 'Легендарная', tex: 'volcano', tint: 'rgba(36, 10, 4, 0.14)',  vignette: 'rgba(22, 6, 3, 0.56)',   wallGlow: '#f97316', deckBorder: 'rgba(251, 146, 60, 0.72)',  cellBg: 'rgba(30, 10, 6, 0.30)',  cellBorder: 'rgba(251, 146, 60, 0.52)', weather: 'embers',
+          perk: '+16% к урону турелей • +12% монет', challenge: 'Особенность: враги на 10% быстрее', desc: 'Лавовый кратер с высокой огневой мощью и риском', dmgBonusPct: 16, coinMult: 1.12, enemySpeedMult: 1.10, unlockStat: 'maxWave', unlockTarget: 25, unlockLabel: 'Дойди до 25 волны', preview: 'linear-gradient(135deg,#7c2d12,#f97316)' },
+        space:   { name: 'Космос',      rarity: 'legendary', tier: 4, tierName: 'Легендарная', tex: 'space',   tint: 'rgba(14, 10, 36, 0.14)', vignette: 'rgba(6, 4, 22, 0.58)',   wallGlow: '#c084fc', deckBorder: 'rgba(192, 132, 252, 0.70)', cellBg: 'rgba(14, 10, 34, 0.30)', cellBorder: 'rgba(192, 132, 252, 0.50)', weather: 'stars',
+          perk: 'Ульта быстрее на 30% • +15% урон • +8% скор.', challenge: '', desc: 'Легендарная орбитальная станция для рекордов в бесконечном режиме', ultCdMult: 0.70, dmgBonusPct: 15, rateMult: 1.08, unlockStat: 'maxWave', unlockTarget: 35, unlockLabel: 'Дойди до 35 волны', preview: 'linear-gradient(135deg,#312e81,#c084fc)' }
       };
       const SNOWFLAKES = Array.from({ length: 48 }, (_, i) => ({
         xSeed: ((i * 73 + 19) % 100) / 100,
@@ -1661,9 +1702,6 @@
           return Number.isFinite(val) && val > 0 ? val : 1;
         } catch (e) { return 1; }
       }
-      // Опциональный внешний REST/Firebase endpoint для глобального рейтинга вне ВК (оставьте пустым для режима без сервера)
-      const LEADERBOARD_API_URL = '';
-
       const cloudState = {
         vkReady: false,
         vkUser: null,
@@ -1731,6 +1769,7 @@
           ub: state.ultBranch || '',
           ue: state.ultEvoOffered ? 1 : 0,
           pk: state.perks || {},
+          df: state.difficulty || "normal",
           u,
           g
         };
@@ -1744,8 +1783,13 @@
         if (snap.th && THEMES[snap.th] && isArenaUnlocked(snap.th)) {
           state.theme = snap.th;
         }
+        if (snap.df && DIFFICULTIES[snap.df]) {
+          state.difficulty = snap.df;
+          selectedDifficulty = snap.df;
+        }
         const th = THEMES[state.theme] || THEMES.bastion;
-        const maxHp = 5 + (th.bonusHp || 0);
+        const diffDef = getDifficultyDef();
+        const maxHp = Math.max(3, 5 + (th.bonusHp || 0) + (diffDef.hpDelta || 0));
         state.maxHp = maxHp;
         state.hp = Math.max(1, Math.min(maxHp, Number(snap.hp) || maxHp));
         state.wave = Math.max(1, Number(snap.w) || 1);
@@ -1815,44 +1859,6 @@
         } catch (e) { return null; }
       }
 
-      function getRealPlayerId() {
-        if (cloudState.vkUser && cloudState.vkUser.id) return `vk_${cloudState.vkUser.id}`;
-        try {
-          let id = localStorage.getItem('md_uid_v1');
-          if (!id) {
-            id = 'web_' + Math.random().toString(36).slice(2, 10);
-            localStorage.setItem('md_uid_v1', id);
-          }
-          return id;
-        } catch (e) { return 'web_local'; }
-      }
-
-      function submitExternalLeaderboardScore(bestWave) {
-        if (!LEADERBOARD_API_URL) return;
-        try {
-          const playerName = cloudState.vkUser
-            ? `${cloudState.vkUser.first_name || ''} ${cloudState.vkUser.last_name || ''}`.trim()
-            : 'Игрок';
-          const playerId = getRealPlayerId();
-          const payload = {
-            id: playerId,
-            name: playerName || 'Игрок',
-            wave: bestWave,
-            maxTier: Math.max(state ? state.maxTier : 1, missionProgress.maxTier || 1),
-            ts: Date.now()
-          };
-          const isFirebase = LEADERBOARD_API_URL.endsWith('.json');
-          const targetUrl = isFirebase
-            ? LEADERBOARD_API_URL.replace(/\.json$/, `/${encodeURIComponent(playerId)}.json`)
-            : LEADERBOARD_API_URL;
-          fetch(targetUrl, {
-            method: isFirebase ? 'PUT' : 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          }).catch(() => {});
-        } catch (e) {}
-      }
-
       function saveBestWave(w) {
         try { localStorage.setItem('merge_steel_hc_best', String(w)); } catch (e) {}
         try {
@@ -1860,7 +1866,6 @@
             window.vkBridge.send('VKWebAppStorageSet', { key: 'best_wave_hc', value: String(w) }).catch(() => {});
           }
         } catch (e) {}
-        submitExternalLeaderboardScore(w);
       }
 
       // --- DOM ---
@@ -2092,16 +2097,29 @@
 
       function hitTestCell(px, py) {
         const total = GRID_COLS * GRID_ROWS;
+        let bestIdx = -1;
+        let bestDist = Infinity;
+        const maxSnap = layout.cellSize * 0.68;
         for (let idx = 0; idx < total; idx++) {
           const r = getCellRect(idx);
           if (px >= r.x && px <= r.x + r.w && py >= r.y && py <= r.y + r.h) return idx;
+          const dist = Math.hypot(px - r.cx, py - r.cy);
+          if (dist <= maxSnap && dist < bestDist) {
+            bestDist = dist;
+            bestIdx = idx;
+          }
         }
-        return -1;
+        return bestIdx;
       }
 
       function hitTestSell(px, py) {
         const s = layout.sellRect;
-        return px >= s.x - 8 && px <= s.x + s.w + 8 && py >= s.y - 8 && py <= s.y + s.h + 8;
+        const pad = layout.isMobilePortrait ? 14 : 10;
+        return px >= s.x - pad && px <= s.x + s.w + pad && py >= s.y - pad && py <= s.y + s.h + pad;
+      }
+
+      function getDragDropY(drag, rawY) {
+        return rawY - Math.round((drag.touchLift || 0) * 0.45);
       }
 
       // --- State (Hardcore Balance) ---
@@ -2122,7 +2140,8 @@
           try { const t = localStorage.getItem('md_theme_v1'); return (THEMES[t] && isArenaUnlocked(t)) ? t : 'bastion'; } catch (e) { return 'bastion'; }
         })();
         const initTheme = THEMES[initThemeKey] || THEMES.bastion;
-        const initMaxHp = 5 + (initTheme.bonusHp || 0);
+        const initDiff = DIFFICULTIES[selectedDifficulty] || DIFFICULTIES.normal;
+        const initMaxHp = Math.max(3, 5 + (initTheme.bonusHp || 0) + (initDiff.hpDelta || 0));
         const initUltCd = Math.round(22 * (initTheme.ultCdMult || 1));
         return {
           wave: 1,
@@ -2139,6 +2158,7 @@
           dmgUpgradeLvl: 0,
           speedMult: 1,
           theme: initThemeKey,
+          difficulty: initDiff.id,
           paused: false,
           gameOver: false,
           adReviveUsed: false,
@@ -2251,8 +2271,8 @@
           }
         }
         const cappedAura = Math.min(2, prestigeAura);
-        const dmgMult = (frontRow ? 1.05 : 1.0) * (1 + cappedAura * 0.20);
-        const rateMult = (backRow ? 1.05 : 1.0) * (resonance ? 1.05 : 1.0) * (1 + cappedAura * 0.10);
+        const dmgMult = (frontRow ? 1.05 : 1.0) * (1 + cappedAura * 0.12);
+        const rateMult = (backRow ? 1.05 : 1.0) * (resonance ? 1.05 : 1.0) * (1 + cappedAura * 0.06);
         return { frontRow, backRow, resonance, prestigeAura: cappedAura, dmgMult, rateMult };
       }
 
@@ -2289,14 +2309,14 @@
 
       // --- Roguelike Boss Perks (Wave 20, 25, 30...) ---
       const ROGUELIKE_PERKS = [
-        { id: 'merge_ult',    icon: '⚡', title: 'Слияние → Ульта',    color: 'sky',     max: 3, desc: (lvl) => `Слияние ускоряет заряд ульты на +${(lvl + 1) * 8}%` },
-        { id: 'chain_hit',    icon: '🌩️', title: 'Цепная молния',      color: 'cyan',    max: 3, desc: (lvl) => `Каждое 8-е попадание бьёт молнией по ${1 + lvl} целям (${35 + lvl * 10}% урона)` },
-        { id: 'wall_regen',   icon: '🛡️', title: 'Ремонт стены',       color: 'emerald', max: 2, desc: (lvl) => `Стена восстанавливает +1 ОЗ каждые ${6 - lvl} волн` },
-        { id: 'spawn_tier',   icon: '⬆️', title: 'Удачный найм',       color: 'amber',   max: 3, desc: (lvl) => `${15 + lvl * 10}% шанс, что боец выйдет сразу на +1 ур. выше` },
-        { id: 'boss_slayer',  icon: '🎯', title: 'Охотник на боссов',  color: 'rose',    max: 3, desc: (lvl) => `+${(lvl + 1) * 10}% урона по всем боссам` },
-        { id: 'crit_caliber', icon: '💥', title: 'Критический калибр', color: 'orange',  max: 3, desc: (lvl) => `${8 + lvl * 6}% шанс нанести ×1.6 критический урон` },
-        { id: 'gold_bounty',  icon: '🪙', title: 'Золотой трофей',     color: 'yellow',  max: 3, desc: (lvl) => `+${(lvl + 1) * 8}% монет с уничтоженных роботов` },
-        { id: 'cryo_rounds',  icon: '❄️', title: 'Крио-патроны',       color: 'indigo',  max: 3, desc: (lvl) => `Выстрелы замедляют врагов на ${10 + lvl * 6}% (1.0с)` }
+        { id: 'merge_ult',    icon: '⚡', title: 'Слияние → Ульта',    color: 'sky',     max: 3, desc: (lvl) => `Слияние ускоряет заряд ульты на +${(lvl + 1) * 4}%` },
+        { id: 'chain_hit',    icon: '🌩️', title: 'Цепная молния',      color: 'cyan',    max: 3, desc: (lvl) => `Каждое 12-е попадание бьёт молнией по ${lvl >= 2 ? 2 : 1} целям (${20 + lvl * 5}% урона)` },
+        { id: 'wall_regen',   icon: '🛡️', title: 'Ремонт стены',       color: 'emerald', max: 2, desc: (lvl) => `Каждые ${8 - lvl} волн: 30% шанс восстановить +1 ОЗ стены` },
+        { id: 'spawn_tier',   icon: '⬆️', title: 'Удачный найм',       color: 'amber',   max: 3, desc: (lvl) => `${(lvl + 1) * 3}% шанс, что боец выйдет сразу на +1 ур. выше` },
+        { id: 'boss_slayer',  icon: '🎯', title: 'Охотник на боссов',  color: 'rose',    max: 3, desc: (lvl) => `+${(lvl + 1) * 5}% урона по всем боссам` },
+        { id: 'crit_caliber', icon: '💥', title: 'Критический калибр', color: 'orange',  max: 3, desc: (lvl) => `${5 + lvl * 4}% шанс нанести ×1.35 критический урон` },
+        { id: 'gold_bounty',  icon: '🪙', title: 'Золотой трофей',     color: 'yellow',  max: 3, desc: (lvl) => `+${(lvl + 1) * 4}% монет с уничтоженных роботов` },
+        { id: 'cryo_rounds',  icon: '❄️', title: 'Крио-патроны',       color: 'indigo',  max: 3, desc: (lvl) => `Выстрелы замедляют врагов на ${5 + lvl * 4}% (0.7с)` }
       ];
 
       const BOSS_ARCHETYPES = {
@@ -2389,9 +2409,9 @@
         const dist = Math.abs(col - 4); // 2 = inner flanks (cols 2,6), 3 = mid flanks (cols 1,7), 4 = outer wings (cols 0,8)
         if (dist <= 1) return 0;
         const n = state ? state.unlockedCount : 0;
-        if (dist === 2) return 90 + n * 35;
-        if (dist === 3) return 200 + n * 45;
-        return 360 + n * 60;
+        if (dist === 2) return 80 + n * 28;
+        if (dist === 3) return 170 + n * 38;
+        return 300 + n * 50;
       }
       function unlockSlot(idx) {
         if (!state || state.paused || state.gameOver || idx < 0 || state.unlocked[idx]) return;
@@ -2419,11 +2439,13 @@
         const queue = [];
         const isBoss = (waveNum % 3 === 0) || (waveNum >= 20 && waveNum % 5 === 0);
         const count = Math.min(48, 8 + Math.floor(waveNum * 2.1));
-        // Smooth 3-stage endless HP curve: crisp early ramp -> fair tactical midgame -> escalating endless
+        // Smooth 3-stage endless HP curve scaled by selected difficulty mode
+        const diff = getDifficultyDef();
         const baseHp = 66
           * Math.pow(1.285, Math.min(waveNum - 1, 14))
           * Math.pow(1.215, Math.min(Math.max(0, waveNum - 15), 17))
-          * Math.pow(1.202, Math.max(0, waveNum - 32));
+          * Math.pow(1.202, Math.max(0, waveNum - 32))
+          * (diff.hpMult || 1);
         const shieldP = waveNum >= 3 ? Math.min(0.30, 0.16 + Math.max(0, waveNum - 3) * 0.008) : 0;
         const bruteP = waveNum >= 2 ? Math.min(0.32, 0.20 + Math.max(0, waveNum - 2) * 0.007) : 0;
         const sprintP = waveNum >= 2 ? 0.24 : 0;
@@ -2462,8 +2484,8 @@
           queue.push({
             kind: 'boss',
             bossType: bType,
-            hp: Math.round(baseHp * (12.5 + Math.min(4.5, waveNum * 0.10) + Math.max(0, waveNum - 30) * 0.14) * (isMegaBoss ? 1.28 : 1) * hpArch),
-            shield: Math.round(baseHp * (3.0 + Math.min(2.2, waveNum * 0.045) + Math.max(0, waveNum - 30) * 0.04) * (isMegaBoss ? 1.22 : 1) * shArch),
+            hp: Math.round(baseHp * (diff.bossHpMult / (diff.hpMult || 1)) * (12.5 + Math.min(4.5, waveNum * 0.10) + Math.max(0, waveNum - 30) * 0.14) * (isMegaBoss ? 1.28 : 1) * hpArch),
+            shield: Math.round(baseHp * (diff.bossHpMult / (diff.hpMult || 1)) * (3.0 + Math.min(2.2, waveNum * 0.045) + Math.max(0, waveNum - 30) * 0.04) * (isMegaBoss ? 1.22 : 1) * shArch),
             speed: (26 + Math.min(12, waveNum * 0.45)) * spdArch,
             reward: Math.floor((65 + waveNum * 22 + Math.pow(waveNum, 1.42) * 3.2) * (isMegaBoss ? 1.5 : 1)),
             radius: isMegaBoss ? 32 : 28,
@@ -2484,8 +2506,8 @@
         state.spawnTimer = 0.45;
         const wallRegenRank = getPerkRank('wall_regen');
         if (wallRegenRank > 0 && waveNum > 1) {
-          const every = Math.max(4, 7 - wallRegenRank);
-          if (waveNum % every === 0 && state.hp < state.maxHp) {
+          const every = Math.max(6, 9 - wallRegenRank);
+          if (waveNum % every === 0 && state.hp < state.maxHp && Math.random() < 0.30) {
             state.hp = Math.min(state.maxHp, state.hp + 1);
             spawnFloatText(layout.w / 2, layout.wallY - 14, '🛡️ Ремонт стены: +1 ОЗ!', '#34d399', 14);
           }
@@ -2510,15 +2532,21 @@
 
       function resetGame(clearCloud) {
         if (clearCloud) clearSavedRun();
-        const keepTheme = state ? state.theme : 'bastion';
+        const keepTheme = (typeof selectedMenuTheme === 'string' && THEMES[selectedMenuTheme] && isArenaUnlocked(selectedMenuTheme))
+          ? selectedMenuTheme
+          : (state ? state.theme : 'bastion');
         state = createInitialState();
         state.theme = keepTheme;
+        const thReset = THEMES[keepTheme] || THEMES.bastion;
+        const dReset = getDifficultyDef();
+        state.maxHp = Math.max(3, 5 + (thReset.bonusHp || 0) + (dReset.hpDelta || 0));
+        state.hp = state.maxHp;
+        state.ultMaxCooldown = Math.round(22 * (thReset.ultCdMult || 1));
+        arenaBgCanvas = null;
         modalMenu.classList.add('hidden');
         modalMissions.classList.add('hidden');
         modalGameOver.classList.add('hidden');
         modalHelp.classList.add('hidden');
-        const lbModal = document.getElementById('modal-leaderboard');
-        if (lbModal) lbModal.classList.add('hidden');
         const evoModal = document.getElementById('modal-ult-evo');
         if (evoModal) evoModal.classList.add('hidden');
         const perkModal = document.getElementById('modal-perk-draft');
@@ -2694,31 +2722,47 @@
         if (isArenas) renderArenasList();
       }
 
+      function isArenaChangeLocked() {
+        return !!(state && !state.gameOver && !startMenuActive);
+      }
+
       function renderArenasList() {
         if (!arenasList || !state) return;
+        const lockedInBattle = isArenaChangeLocked();
+        const displayTheme = (!lockedInBattle && hasActiveSavedRun() && selectedMenuTheme && THEMES[selectedMenuTheme])
+          ? selectedMenuTheme
+          : state.theme;
+        const lockBanner = lockedInBattle
+          ? `<div class="mb-2.5 rounded-xl border border-amber-400/35 bg-amber-500/10 px-3 py-2 text-[11px] font-semibold text-amber-200 flex items-center gap-2"><span>🔒</span><span>Во время боя сменить арену нельзя — выберите арену в главном меню до начала забега.</span></div>`
+          : '';
         const groups = [
-          { tier: 1, title: 'Уровень 1 • Базовые арены', badgeCls: 'bg-stone-500/30 text-stone-200 border-stone-400/30', keys: ['bastion', 'desert', 'winter'] },
-          { tier: 2, title: 'Уровень 2 • Продвинутые арены', badgeCls: 'bg-sky-500/25 text-sky-200 border-sky-400/40', keys: ['summer', 'cyber', 'sakura'] },
-          { tier: 3, title: 'Уровень 3 • Элитные арены', badgeCls: 'bg-amber-500/25 text-amber-200 border-amber-400/45', keys: ['newyear', 'volcano', 'space'] }
+          { rarity: 'common',    keys: ['bastion', 'desert', 'winter'] },
+          { rarity: 'rare',      keys: ['summer', 'cyber'] },
+          { rarity: 'epic',      keys: ['sakura', 'newyear'] },
+          { rarity: 'legendary', keys: ['volcano', 'space'] }
         ];
-        arenasList.innerHTML = groups.map((grp) => {
+        arenasList.innerHTML = lockBanner + groups.map((grp) => {
+          const rar = ARENA_RARITIES[grp.rarity] || ARENA_RARITIES.common;
+          const unlockedInGrp = grp.keys.filter((k) => isArenaUnlocked(k)).length;
           const cards = grp.keys.map((key) => {
             const th = THEMES[key];
             const unlocked = isArenaUnlocked(key);
-            const active = state.theme === key;
+            const active = displayTheme === key;
             const cur = th.unlockStat ? Math.min(th.unlockTarget, missionProgress[th.unlockStat] || 0) : 1;
             const pct = th.unlockStat ? Math.round((cur / th.unlockTarget) * 100) : 100;
             let btnHtml = '';
             if (active) {
               btnHtml = `<span class="shrink-0 text-[11px] font-extrabold text-emerald-300 bg-emerald-500/15 border border-emerald-400/35 px-2.5 py-1.5 rounded-lg">Активна</span>`;
             } else if (unlocked) {
-              btnHtml = `<button type="button" data-select-arena="${key}" class="btn-tap shrink-0 bg-sky-400 hover:bg-sky-300 text-stone-950 font-black text-xs px-3 py-1.5 rounded-lg">Выбрать</button>`;
+              btnHtml = lockedInBattle
+                ? `<span class="shrink-0 text-[10px] font-bold text-stone-400 bg-white/[0.05] border border-white/10 px-2.5 py-1.5 rounded-lg">В бою нельзя</span>`
+                : `<button type="button" data-select-arena="${key}" class="btn-tap shrink-0 bg-sky-400 hover:bg-sky-300 text-stone-950 font-black text-xs px-3 py-1.5 rounded-lg">Выбрать</button>`;
             } else {
               btnHtml = `<button type="button" data-watch-arena-ad="${key}" class="btn-tap shrink-0 bg-amber-400 hover:bg-amber-300 text-stone-950 font-black text-[11px] px-2.5 py-1.5 rounded-lg flex items-center gap-1"><svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg><span>Реклама</span></button>`;
             }
             const cardCls = active
-              ? 'bg-amber-500/12 border-amber-400/50 shadow-[0_0_14px_rgba(251,191,36,0.14)]'
-              : (unlocked ? 'bg-white/[0.05] border-white/15' : 'bg-white/[0.02] border-white/10 opacity-90');
+              ? 'bg-emerald-500/12 border-emerald-400/55 shadow-[0_0_14px_rgba(52,211,153,0.18)]'
+              : (unlocked ? rar.cardCls : rar.lockedCls);
             const challengeHtml = th.challenge
               ? `<div class="text-[10px] font-semibold text-orange-300/90 leading-snug">▲ ${th.challenge}</div>`
               : '';
@@ -2737,7 +2781,7 @@
               <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <span class="text-xs sm:text-sm font-extrabold text-stone-100 truncate">${th.name}</span>
-                  <span class="text-[9px] font-black px-1.5 py-0.5 rounded-full border ${grp.badgeCls}">${th.tierName}</span>
+                  <span class="text-[9px] font-black px-1.5 py-0.5 rounded-full border ${rar.badgeCls}">${rar.name}</span>
                 </div>
                 <div class="text-[11px] font-semibold text-emerald-300 leading-snug mt-0.5">★ ${th.perk}</div>
                 ${challengeHtml}
@@ -2747,8 +2791,14 @@
               ${btnHtml}
             </div>`;
           }).join('');
-          return `<div class="mb-2.5">
-            <div class="text-[10px] font-black uppercase tracking-wider text-stone-400 px-1 mb-1.5">${grp.title}</div>
+          return `<div class="mb-3">
+            <div class="flex items-center justify-between px-1 mb-1.5">
+              <div class="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider ${rar.headerCls}">
+                <span class="inline-block w-2 h-2 rounded-full" style="background:${rar.dot}; box-shadow:0 0 6px ${rar.dot};"></span>
+                <span>${rar.groupTitle}</span>
+              </div>
+              <span class="text-[10px] font-bold text-stone-500 tabular-nums">${unlockedInGrp}/${grp.keys.length}</span>
+            </div>
             <div class="flex flex-col gap-2">${cards}</div>
           </div>`;
         }).join('');
@@ -2808,7 +2858,7 @@
       function closeMissions() {
         modalMissions.classList.add('hidden');
         if (startMenuActive) {
-          refreshStartMenuUI();
+          if (typeof refreshStartMenuUI === 'function') refreshStartMenuUI();
           const sm = document.getElementById('screen-start-menu');
           if (sm) sm.classList.remove('hidden');
           return;
@@ -2828,14 +2878,19 @@
         menuBest.textContent = String(state.bestWave);
         renderMenuThemes();
         renderMenuPerks();
+        const mDiff = document.getElementById('menu-diff-badge');
+        if (mDiff) {
+          const dd = getDifficultyDef();
+          mDiff.textContent = dd.badge;
+          mDiff.className = `text-[10px] font-black px-2 py-0.5 rounded-full border ${dd.badgeCls}`;
+        }
         updateCloudStatusUI();
         modalMenu.classList.remove('hidden');
         syncUI();
       }
       function closeMenu() {
         modalMenu.classList.add('hidden');
-        const lbModal = document.getElementById('modal-leaderboard');
-        const lbHidden = !lbModal || lbModal.classList.contains('hidden');
+        const lbHidden = true;
         const evoModal = document.getElementById('modal-ult-evo');
         const evoHidden = !evoModal || evoModal.classList.contains('hidden');
         const perkModal = document.getElementById('modal-perk-draft');
@@ -2846,26 +2901,36 @@
         }
         syncUI();
       }
-      function setTheme(k) {
+      function setTheme(k, forceApply) {
         if (!THEMES[k]) return;
         if (!isArenaUnlocked(k)) {
           openMissions('arenas');
           return;
         }
+        if (isArenaChangeLocked() && !forceApply) return;
+        selectedMenuTheme = k;
+        try { localStorage.setItem('md_theme_v1', k); } catch (e) {}
+        // If a saved run is already in progress while in Main Menu, keep its arena locked for "Продолжить"
+        if (startMenuActive && hasActiveSavedRun() && !forceApply) {
+          if (missionsActiveTab === 'arenas' && !modalMissions.classList.contains('hidden')) renderArenasList();
+          refreshStartMenuUI();
+          return;
+        }
         const prevTh = getActiveTheme();
         const nextTh = THEMES[k];
         state.theme = k;
-        const prevMaxHp = 5 + (prevTh.bonusHp || 0);
-        const nextMaxHp = 5 + (nextTh.bonusHp || 0);
+        const dDelta = (getDifficultyDef().hpDelta || 0);
+        const prevMaxHp = Math.max(3, 5 + (prevTh.bonusHp || 0) + dDelta);
+        const nextMaxHp = Math.max(3, 5 + (nextTh.bonusHp || 0) + dDelta);
         state.maxHp = nextMaxHp;
         if (nextMaxHp > prevMaxHp) state.hp = Math.min(nextMaxHp, state.hp + (nextMaxHp - prevMaxHp));
         else state.hp = Math.min(nextMaxHp, state.hp);
         state.ultMaxCooldown = Math.round(22 * (nextTh.ultCdMult || 1));
         if (state.ultCooldown > state.ultMaxCooldown) state.ultCooldown = state.ultMaxCooldown;
         arenaBgCanvas = null;
-        try { localStorage.setItem('md_theme_v1', k); } catch (e) {}
         renderMenuThemes();
         if (missionsActiveTab === 'arenas' && !modalMissions.classList.contains('hidden')) renderArenasList();
+        refreshStartMenuUI();
         syncUI();
         render();
       }
@@ -2885,7 +2950,7 @@
         }
         const slot = empty[Math.floor(Math.random() * empty.length)];
         const luckyRank = getPerkRank('spawn_tier');
-        const luckyChance = luckyRank > 0 ? (0.15 + (luckyRank - 1) * 0.10) : 0;
+        const luckyChance = luckyRank > 0 ? (luckyRank * 0.03) : 0;
         const luckyBonus = (luckyChance > 0 && Math.random() < luckyChance) ? 1 : 0;
         const tier = getSpawnTier() + luckyBonus;
         state.coins -= cost;
@@ -3022,7 +3087,7 @@
           updateMissionStat('maxTier', nextTier, true);
           const mUltRank = getPerkRank('merge_ult');
           if (mUltRank > 0 && state.ultCooldown > 0) {
-            const pct = mUltRank * 0.08;
+            const pct = mUltRank * 0.04;
             state.ultCooldown = Math.max(0, state.ultCooldown - state.ultMaxCooldown * pct);
             updateUltButton();
             spawnFloatText(pos.x, pos.y + 14, `⚡ Ульта +${Math.round(pct * 100)}%`, '#38bdf8', 11.5);
@@ -3058,25 +3123,25 @@
         if (!isChain) {
           const bossRank = getPerkRank('boss_slayer');
           if (bossRank > 0 && enemy.kind === 'boss') {
-            dmg = Math.round(dmg * (1 + bossRank * 0.10));
+            dmg = Math.round(dmg * (1 + bossRank * 0.05));
           }
           const critRank = getPerkRank('crit_caliber');
-          if (critRank > 0 && Math.random() < (0.08 + (critRank - 1) * 0.06)) {
-            dmg = Math.round(dmg * 1.6);
+          if (critRank > 0 && Math.random() < (0.05 + (critRank - 1) * 0.04)) {
+            dmg = Math.round(dmg * 1.35);
             spawnFloatText(enemy.x, enemy.y - enemy.radius - 8, `💥 ${fmtNum(dmg)}`, '#fb923c', 12);
           }
           const cryoRank = getPerkRank('cryo_rounds');
           if (cryoRank > 0) {
-            enemy.slowTimer = Math.max(enemy.slowTimer, 1.0);
-            enemy.slowFactor = Math.max(enemy.slowFactor, Math.min(0.25, 0.10 + (cryoRank - 1) * 0.06));
+            enemy.slowTimer = Math.max(enemy.slowTimer, 0.7);
+            enemy.slowFactor = Math.max(enemy.slowFactor, Math.min(0.15, 0.05 + (cryoRank - 1) * 0.04));
           }
           const chainRank = getPerkRank('chain_hit');
           if (chainRank > 0) {
             state.hitCounter = (state.hitCounter || 0) + 1;
-            if (state.hitCounter >= 8) {
+            if (state.hitCounter >= 12) {
               state.hitCounter = 0;
-              const maxTargets = chainRank;
-              const chainDmg = Math.round(dmg * (0.35 + (chainRank - 1) * 0.10));
+              const maxTargets = chainRank >= 3 ? 2 : 1;
+              const chainDmg = Math.round(dmg * (0.20 + (chainRank - 1) * 0.05));
               const others = state.enemies
                 .filter((o) => !o.dead && o !== enemy && Math.hypot(o.x - enemy.x, o.y - enemy.y) <= 170)
                 .sort((a, b) => Math.hypot(a.x - enemy.x, a.y - enemy.y) - Math.hypot(b.x - enemy.x, b.y - enemy.y))
@@ -3115,8 +3180,8 @@
           state.streak += 1;
           state.streakTimer = 2.4;
           const streakBonus = state.streak >= 9 ? 1.25 : (state.streak >= 4 ? 1.15 : 1.0);
-          const goldMult = 1 + getPerkRank('gold_bounty') * 0.08;
-          const reward = Math.max(1, Math.round(enemy.reward * streakBonus * (getActiveTheme().coinMult || 1) * goldMult));
+          const goldMult = 1 + getPerkRank('gold_bounty') * 0.04;
+          const reward = Math.max(1, Math.round(enemy.reward * streakBonus * (getActiveTheme().coinMult || 1) * (getDifficultyDef().coinMult || 1) * goldMult));
           state.coins += reward;
           state.kills += 1;
           updateMissionStat('kills', 1);
@@ -3148,7 +3213,7 @@
         // Predictive lead aiming so turrets hit fast & distant running robots accurately
         const dist = Math.hypot(target.x - ux, target.y - uy);
         const flightTime = Math.min(1.0, dist / Math.max(200, def.speed));
-        const evy = target.speed * Math.max(0.75, Math.min(1.25, layout.wallY / 440)) * (getActiveTheme().enemySpeedMult || 1) * (1 - target.slowFactor);
+        const evy = target.speed * Math.max(0.75, Math.min(1.25, layout.wallY / 440)) * (getActiveTheme().enemySpeedMult || 1) * (getDifficultyDef().speedMult || 1) * (1 - target.slowFactor);
         const evx = target.kind === 'sprinter' ? Math.sin(target.wobblePhase) * 58 : 0;
         const aimX = Math.max(18, Math.min(layout.w - 18, target.x + evx * flightTime * 0.75));
         const aimY = Math.min(layout.wallY, target.y + evy * flightTime);
@@ -3194,7 +3259,7 @@
             if (proj < 0) continue;
             const perp = Math.abs((e.x - ux) * (-dy) + (e.y - uy) * dx);
             if (perp <= e.radius + 16) {
-              const bonusMult = (e.shield > 0 || e.kind === 'boss') ? 1.6 : 1.0;
+              const bonusMult = (e.shield > 0 || e.kind === 'boss') ? 1.30 : 1.0;
               damageEnemy(e, Math.round(dmg * bonusMult), shotColor);
             }
           }
@@ -3306,7 +3371,7 @@
           state.waveDelay += step;
           if (state.waveDelay >= 1.15) {
             state.waveDelay = 0;
-            const bonus = 22 + state.wave * 11 + Math.floor(Math.pow(state.wave, 1.42) * 1.6);
+            const bonus = Math.max(10, Math.round((22 + state.wave * 11 + Math.floor(Math.pow(state.wave, 1.42) * 1.6)) * (getDifficultyDef().coinMult || 1)));
             state.coins += bonus;
             spawnFloatText(layout.w / 2, layout.wallY * 0.45, `Волна ${state.wave} пройдена! +${bonus}`, '#34d399', 15, true);
             Sound.waveClear();
@@ -3326,7 +3391,7 @@
           if (e.slowTimer > 0) { e.slowTimer -= step; if (e.slowTimer <= 0) e.slowFactor = 0; }
           e.rot += step * (e.kind === 'boss' ? 0.7 : 1.6);
           const fieldScale = Math.max(0.75, Math.min(1.25, layout.wallY / 440));
-          e.y += e.speed * fieldScale * (getActiveTheme().enemySpeedMult || 1) * (1 - e.slowFactor) * step;
+          e.y += e.speed * fieldScale * (getActiveTheme().enemySpeedMult || 1) * (getDifficultyDef().speedMult || 1) * (1 - e.slowFactor) * step;
 
           if (e.kind === 'sprinter') {
             e.wobblePhase += step * 5.8;
@@ -3339,7 +3404,7 @@
             if (e.bossType === 'aegis') {
               e.abilityCd -= step;
               if (e.abilityCd <= 0 && !frozen) {
-                e.abilityCd = 5.5;
+                e.abilityCd = 5.5 * (getDifficultyDef().bossCdMult || 1);
                 if (e.maxShield > 0 && e.shield < e.maxShield) {
                   const addSh = Math.round(e.maxShield * 0.22);
                   e.shield = Math.min(e.maxShield, e.shield + addSh);
@@ -3350,7 +3415,7 @@
             } else if (e.bossType === 'phantom') {
               e.abilityCd -= step;
               if (e.abilityCd <= 0 && !frozen && e.y < layout.wallY - 105) {
-                e.abilityCd = 6.0;
+                e.abilityCd = 6.0 * (getDifficultyDef().bossCdMult || 1);
                 const oldY = e.y;
                 const jump = Math.min(78, Math.max(32, (layout.wallY - e.y) * 0.14));
                 e.y = Math.min(layout.wallY - 95, e.y + jump);
@@ -3373,7 +3438,7 @@
             if (!e.bossType || e.bossType === 'brood') {
               e.summonCd -= step;
               if (e.summonCd <= 0 && !frozen) {
-                e.summonCd = e.bossType === 'brood' ? 3.6 : 3.4;
+                e.summonCd = (e.bossType === 'brood' ? 3.6 : 3.4) * (getDifficultyDef().bossCdMult || 1);
                 const offsets = e.bossType === 'brood' ? [-38, 0, 38] : [-34, 34];
                 const dColor = e.bossType === 'brood' ? '#4ade80' : '#fb7185';
                 for (const ox of offsets) {
@@ -3398,7 +3463,7 @@
             state.hp = Math.max(0, state.hp - baseDmg);
             state.shake = 12;
             spawnParticles(e.x, layout.wallY, '#f43f5e', 20, 180);
-            spawnFloatText(e.x, layout.wallY - 12, `-${baseDmg} HP`, '#fb7185', 16);
+            spawnFloatText(e.x, layout.wallY - 12, `-${baseDmg} ОЗ`, '#fb7185', 16);
             Sound.hitBase();
             state.enemies.splice(i, 1);
             syncUI();
@@ -3972,7 +4037,7 @@
             const unit = state.grid[idx];
             const isMerge = activeTier > 0 && activeTier < MAX_TIER && idx !== activeIdx && unit && unit.tier === activeTier;
             const isSel = idx === state.selectedIndex;
-            const dragDropIdx = (state.drag && state.drag.moved) ? hitTestCell(state.drag.curX, state.drag.curY - (state.drag.touchLift || 0)) : -1;
+            const dragDropIdx = (state.drag && state.drag.moved) ? hitTestCell(state.drag.curX, getDragDropY(state.drag, state.drag.curY)) : -1;
             const isDropHover = dragDropIdx === idx && idx !== activeIdx;
 
             const syn = getSlotSynergies(idx);
@@ -4118,7 +4183,7 @@
         }
 
         if (state.drag && state.drag.moved && state.grid[state.drag.index]) {
-          const s = layout.sellRect, hover = hitTestSell(state.drag.curX, state.drag.curY - (state.drag.touchLift || 0));
+          const s = layout.sellRect, hover = hitTestSell(state.drag.curX, getDragDropY(state.drag, state.drag.curY));
           drawRoundedRect(s.x, s.y, s.w, s.h, 8);
           ctx.fillStyle = hover ? 'rgba(225,29,72,0.95)' : 'rgba(136,19,55,0.85)'; ctx.fill();
           ctx.strokeStyle = hover ? '#fecdd3' : '#fb7185'; ctx.lineWidth = 1.6; ctx.stroke();
@@ -4311,14 +4376,21 @@
         syncMissionBadge();
       }
 
-      // --- Pointer Controls ---
+      // --- Pointer Controls (Desktop + Mobile Touch Hardened) ---
       function getCanvasCoords(ev) {
         const rect = canvas.getBoundingClientRect();
-        return { x: ev.clientX - rect.left, y: ev.clientY - rect.top };
+        const scaleX = rect.width > 0 ? (layout.w / rect.width) : 1;
+        const scaleY = rect.height > 0 ? (layout.h / rect.height) : 1;
+        return {
+          x: (ev.clientX - rect.left) * scaleX,
+          y: (ev.clientY - rect.top) * scaleY
+        };
       }
 
       canvas.addEventListener('pointerdown', (ev) => {
         if (state.paused || state.gameOver) return;
+        if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+        if (state.drag) return; // Ignore second finger while already dragging
         Sound.init();
         const { x, y } = getCanvasCoords(ev);
         const idx = hitTestCell(x, y);
@@ -4326,9 +4398,20 @@
           state.selectedIndex = -1;
           unlockSlot(idx);
         } else if (idx >= 0 && state.grid[idx]) {
-          canvas.setPointerCapture(ev.pointerId);
-          const touchLift = ev.pointerType === 'touch' ? (layout.isMobilePortrait ? 46 : 36) : 0;
-          state.drag = { index: idx, startX: x, startY: y, curX: x, curY: y, touchLift, moved: false };
+          const isTouch = ev.pointerType === 'touch';
+          const touchLift = isTouch ? Math.round(Math.min(22, layout.cellSize * 0.36)) : 0;
+          state.drag = {
+            pointerId: ev.pointerId,
+            isTouch,
+            index: idx,
+            startX: x,
+            startY: y,
+            curX: x,
+            curY: y,
+            touchLift,
+            moved: false
+          };
+          try { canvas.setPointerCapture(ev.pointerId); } catch (_) {}
         } else if (idx >= 0 && state.selectedIndex >= 0) {
           performSlotInteraction(state.selectedIndex, idx);
           state.selectedIndex = -1;
@@ -4339,10 +4422,11 @@
 
       let lastEdgePanTs = 0;
       canvas.addEventListener('pointermove', (ev) => {
-        if (!state.drag || state.paused || state.gameOver) return;
+        if (!state.drag || ev.pointerId !== state.drag.pointerId || state.paused || state.gameOver) return;
         const { x, y } = getCanvasCoords(ev);
         state.drag.curX = x; state.drag.curY = y;
-        if (!state.drag.moved && Math.hypot(x - state.drag.startX, y - state.drag.startY) > 7) {
+        const dragThreshold = state.drag.isTouch ? 14 : 7;
+        if (!state.drag.moved && Math.hypot(x - state.drag.startX, y - state.drag.startY) > dragThreshold) {
           state.drag.moved = true; state.selectedIndex = -1; canvas.classList.add('dragging');
         }
         // Seamless 1-finger edge auto-pan on portrait phones while dragging a turret
@@ -4358,12 +4442,15 @@
         }
       });
 
-      canvas.addEventListener('pointerup', (ev) => {
-        if (!state.drag) return;
-        const { x, y } = getCanvasCoords(ev);
+      function finishPointerDrag(ev, cancelled) {
+        if (!state.drag || ev.pointerId !== state.drag.pointerId) return;
         const d = state.drag;
-        const dropY = y - (d.touchLift || 0);
-        state.drag = null; canvas.classList.remove('dragging');
+        state.drag = null;
+        canvas.classList.remove('dragging');
+        try { if (canvas.hasPointerCapture && canvas.hasPointerCapture(ev.pointerId)) canvas.releasePointerCapture(ev.pointerId); } catch (_) {}
+        if (cancelled) return;
+        const { x, y } = getCanvasCoords(ev);
+        const dropY = getDragDropY(d, y);
         if (d.moved) {
           if (hitTestSell(x, dropY)) { sellUnit(d.index); haptic('light'); }
           else {
@@ -4375,14 +4462,15 @@
             state.selectedIndex = d.index;
           } else if (state.selectedIndex === d.index) {
             state.selectedIndex = -1;
-            } else {
+          } else {
             performSlotInteraction(state.selectedIndex, d.index);
             state.selectedIndex = -1;
-            }
+          }
         }
-      });
+      }
 
-      canvas.addEventListener('pointercancel', () => { state.drag = null; canvas.classList.remove('dragging'); });
+      canvas.addEventListener('pointerup', (ev) => finishPointerDrag(ev, false));
+      canvas.addEventListener('pointercancel', (ev) => finishPointerDrag(ev, true));
 
       // --- Buttons & Keyboard ---
       btnPanLeft.addEventListener('click', () => {
@@ -4435,6 +4523,7 @@
         arenasList.addEventListener('click', (ev) => {
           const selBtn = ev.target.closest('[data-select-arena]');
           if (selBtn) {
+            if (isArenaChangeLocked()) return;
             const key = selBtn.getAttribute('data-select-arena');
             if (THEMES[key] && isArenaUnlocked(key)) {
               Sound.init();
@@ -4489,157 +4578,8 @@
       btnRestartMenu.addEventListener('click', () => resetGame(true));
       btnRestartGo.addEventListener('click', () => resetGame(true));
 
-      // --- Cloud Save Manual Button & Online Leaderboard Modal ---
-      const modalLeaderboard = document.getElementById('modal-leaderboard');
-      const btnLeaderboard = document.getElementById('btn-leaderboard');
-      const btnGoLeaderboard = document.getElementById('btn-go-leaderboard');
-      const btnCloseLeaderboard = document.getElementById('btn-close-leaderboard');
-      const btnVkFriendsLb = document.getElementById('btn-vk-friends-lb');
+      // --- Cloud Save Manual Button ---
       const btnCloudSave = document.getElementById('btn-cloud-save');
-      const lbRows = document.getElementById('lb-rows');
-      const lbUserName = document.getElementById('lb-user-name');
-      const lbUserSub = document.getElementById('lb-user-sub');
-      const lbUserRank = document.getElementById('lb-user-rank');
-      const lbUserAvatar = document.getElementById('lb-user-avatar');
-      const lbUserAvatarFallback = document.getElementById('lb-user-avatar-fallback');
-      const lbSourceNote = document.getElementById('lb-source-note');
-      let lbReturnTarget = 'menu';
-
-      function escapeHtml(str) {
-        return String(str).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-      }
-
-      function renderLeaderboard() {
-        if (!lbRows) return;
-        const myId = getRealPlayerId();
-        const myBest = Math.max(state ? state.bestWave : 1, loadBestWave());
-        const myMaxTier = Math.max(state ? state.maxTier : 1, missionProgress.maxTier || 1);
-        const myName = cloudState.vkUser
-          ? (`${cloudState.vkUser.first_name || ''} ${cloudState.vkUser.last_name || ''}`.trim() || 'Вы')
-          : 'Вы';
-
-        if (lbUserName) lbUserName.textContent = myName;
-        if (lbUserSub) lbUserSub.textContent = `Рекорд: Волна ${myBest} • Макс. турель: Ур. ${myMaxTier}`;
-        if (cloudState.vkUser && cloudState.vkUser.photo_100 && lbUserAvatar && lbUserAvatarFallback) {
-          lbUserAvatar.src = cloudState.vkUser.photo_100;
-          lbUserAvatar.classList.remove('hidden');
-          lbUserAvatarFallback.classList.add('hidden');
-        }
-
-        // Только реальные игроки (никаких ботов и вымышленных записей)
-        const baseList = Array.isArray(cloudState.globalRows)
-          ? cloudState.globalRows.map((r) => ({ ...r, isMe: r.id === myId }))
-          : [];
-
-        const meIdxExisting = baseList.findIndex((r) => r.isMe);
-        if (meIdxExisting >= 0) {
-          baseList[meIdxExisting].wave = Math.max(baseList[meIdxExisting].wave, myBest);
-          baseList[meIdxExisting].maxTier = Math.max(baseList[meIdxExisting].maxTier || 1, myMaxTier);
-          baseList[meIdxExisting].name = myName;
-        } else {
-          baseList.push({ id: myId, name: myName, wave: myBest, maxTier: myMaxTier, isMe: true });
-        }
-
-        baseList.sort((a, b) => (b.wave - a.wave) || (b.maxTier - a.maxTier) || (b.isMe ? 1 : -1));
-
-        const myIdx = baseList.findIndex((r) => r.isMe);
-        if (lbUserRank) lbUserRank.textContent = myIdx >= 0 ? `#${myIdx + 1}` : '#—';
-
-        if (lbSourceNote) {
-          if (LEADERBOARD_API_URL) {
-            lbSourceNote.textContent = cloudState.apiLoading
-              ? 'Загрузка реальных игроков…'
-              : `Глобальный онлайн-рейтинг • Игроков: ${baseList.length}`;
-          } else if (isVkRuntime()) {
-            lbSourceNote.textContent = 'Нажмите кнопку выше, чтобы открыть реальный рейтинг друзей ВКонтакте';
-          } else {
-            lbSourceNote.textContent = 'Только реальные игроки • Внутри Игр ВКонтакте доступен рейтинг друзей, а для общего веб-рейтинга подключите LEADERBOARD_API_URL';
-          }
-        }
-
-        const top = baseList.slice(0, 20);
-        lbRows.innerHTML = top.map((row, idx) => {
-          const rank = idx + 1;
-          const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : `#${rank}`;
-          const rowCls = row.isMe
-            ? 'bg-amber-500/20 border-amber-400/55 shadow-[0_0_16px_rgba(251,191,36,0.18)]'
-            : 'bg-white/[0.04] border-white/10';
-          return `<div class="rounded-xl border px-3 py-2 flex items-center justify-between gap-2 ${rowCls}">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <span class="w-7 text-center text-xs font-black ${rank <= 3 ? 'text-base' : 'text-stone-400'} tabular-nums shrink-0">${medal}</span>
-              <div class="min-w-0 text-left">
-                <div class="text-xs sm:text-sm font-bold ${row.isMe ? 'text-amber-200' : 'text-stone-100'} truncate">${escapeHtml(row.name)}</div>
-                <div class="text-[10px] text-stone-400">Макс. турель: Ур. ${row.maxTier || 1}</div>
-              </div>
-            </div>
-            <div class="text-right shrink-0">
-              <div class="text-xs sm:text-sm font-black ${row.isMe ? 'text-amber-300' : 'text-emerald-300'} tabular-nums">Волна ${row.wave}</div>
-            </div>
-          </div>`;
-        }).join('');
-      }
-
-      function fetchExternalLeaderboard() {
-        if (!LEADERBOARD_API_URL || cloudState.apiLoading) return;
-        cloudState.apiLoading = true;
-        renderLeaderboard();
-        fetch(LEADERBOARD_API_URL)
-          .then((r) => r.ok ? r.json() : null)
-          .then((data) => {
-            const rawList = Array.isArray(data)
-              ? data
-              : (data && typeof data === 'object' ? Object.values(data) : []);
-            cloudState.globalRows = rawList
-              .filter((x) => x && typeof x === 'object' && Number(x.wave) > 0)
-              .map((x) => ({
-                id: String(x.id || ''),
-                name: String(x.name || 'Игрок'),
-                wave: Number(x.wave) || 1,
-                maxTier: Number(x.maxTier) || 1
-              }));
-          })
-          .catch(() => {})
-          .finally(() => {
-            cloudState.apiLoading = false;
-            renderLeaderboard();
-          });
-      }
-      function openLeaderboard(from) {
-        lbReturnTarget = from || 'menu';
-        if (state && !state.gameOver) state.paused = true;
-        modalMenu.classList.add('hidden');
-        if (from === 'gameover') modalGameOver.classList.add('hidden');
-        renderLeaderboard();
-        fetchExternalLeaderboard();
-        if (modalLeaderboard) modalLeaderboard.classList.remove('hidden');
-      }
-
-      function closeLeaderboard() {
-        if (modalLeaderboard) modalLeaderboard.classList.add('hidden');
-        if (lbReturnTarget === 'start' || startMenuActive) {
-          const sm = document.getElementById('screen-start-menu');
-          if (sm) sm.classList.remove('hidden');
-          return;
-        }
-        if (lbReturnTarget === 'gameover' && state && state.gameOver) {
-          modalGameOver.classList.remove('hidden');
-        } else if (lbReturnTarget === 'menu' && state && !state.gameOver) {
-          modalMenu.classList.remove('hidden');
-        } else if (state && !state.gameOver) {
-          state.paused = false;
-          lastTime = performance.now();
-        }
-      }
-
-      if (btnLeaderboard) btnLeaderboard.addEventListener('click', () => openLeaderboard('menu'));
-      if (btnGoLeaderboard) btnGoLeaderboard.addEventListener('click', () => openLeaderboard('gameover'));
-      if (btnCloseLeaderboard) btnCloseLeaderboard.addEventListener('click', closeLeaderboard);
-      const btnEvoCryo = document.getElementById('btn-evo-cryo');
-      const btnEvoOverdrive = document.getElementById('btn-evo-overdrive');
-      const btnEvoOrbital = document.getElementById('btn-evo-orbital');
-      if (btnEvoCryo) btnEvoCryo.addEventListener('click', () => selectUltBranch('cryo'));
-      if (btnEvoOverdrive) btnEvoOverdrive.addEventListener('click', () => selectUltBranch('overdrive'));
-      if (btnEvoOrbital) btnEvoOrbital.addEventListener('click', () => selectUltBranch('orbital'));
       if (btnCloudSave) {
         btnCloudSave.addEventListener('click', () => {
           saveRunProgress(true);
@@ -4648,18 +4588,12 @@
           setTimeout(() => updateCloudStatusUI(), 2200);
         });
       }
-      if (btnVkFriendsLb) {
-        btnVkFriendsLb.addEventListener('click', () => {
-          const score = Math.max(state ? state.bestWave : 1, loadBestWave());
-          if (window.vkBridge && typeof window.vkBridge.send === 'function' && isVkRuntime()) {
-            window.vkBridge.send('VKWebAppShowLeaderBoardBox', { user_result: score }).catch(() => {
-              if (lbSourceNote) lbSourceNote.textContent = 'Рейтинг друзей откроется после публикации в каталоге Игр ВКонтакте';
-            });
-          } else if (lbSourceNote) {
-            lbSourceNote.textContent = 'Откройте игру внутри ВКонтакте, чтобы увидеть онлайн-рейтинг друзей';
-          }
-        });
-      }
+      const btnEvoCryo = document.getElementById('btn-evo-cryo');
+      const btnEvoOverdrive = document.getElementById('btn-evo-overdrive');
+      const btnEvoOrbital = document.getElementById('btn-evo-orbital');
+      if (btnEvoCryo) btnEvoCryo.addEventListener('click', () => selectUltBranch('cryo'));
+      if (btnEvoOverdrive) btnEvoOverdrive.addEventListener('click', () => selectUltBranch('overdrive'));
+      if (btnEvoOrbital) btnEvoOrbital.addEventListener('click', () => selectUltBranch('orbital'));
 
       btnSound.addEventListener('click', () => { Sound.init(); Sound.muted = !Sound.muted; renderMenuThemes(); });
 
@@ -4931,7 +4865,7 @@
           if (th) {
             arenaUnlocks[key] = true;
             saveArenaUnlocks();
-            setTheme(key);
+            if (!isArenaChangeLocked()) setTheme(key);
             Sound.waveClear();
             state.adBusy = false;
             renderArenasList();
@@ -4973,10 +4907,10 @@
           }
           state.empFlash = 0.5;
           modalGameOver.classList.add('hidden');
-          spawnFloatText(layout.w / 2, layout.wallY - 22, '+3 HP • В бой!', '#fb7185', 16);
+          spawnFloatText(layout.w / 2, layout.wallY - 22, '+3 ОЗ • В бой!', '#fb7185', 16);
         } else {
           state.hp = Math.min(state.maxHp, state.hp + 2);
-          spawnFloatText(layout.w / 2, layout.wallY - 22, '+2 HP!', '#fb7185', 16);
+          spawnFloatText(layout.w / 2, layout.wallY - 22, '+2 ОЗ!', '#fb7185', 16);
         }
         spawnParticles(layout.w / 2, layout.wallY, '#f43f5e', 22, 160);
         Sound.waveClear();
@@ -5072,7 +5006,6 @@
             window.vkBridge.send('VKWebAppGetUserInfo').then((u) => {
               if (u && u.id) {
                 cloudState.vkUser = u;
-                if (modalLeaderboard && !modalLeaderboard.classList.contains('hidden')) renderLeaderboard();
               }
             }).catch(() => {});
             window.vkBridge.send('VKWebAppStorageGet', { keys: ['best_wave_hc', 'missions_v1', 'skins_v1', 'arenas_v1', 'theme_v1', 'run_v1'] }).then((res) => {
@@ -5122,7 +5055,7 @@
               if (tEntry && tEntry.value && THEMES[tEntry.value] && isArenaUnlocked(tEntry.value)) {
                 try { localStorage.setItem('md_theme_v1', tEntry.value); } catch (e) {}
                 if (state && state.wave <= 1 && state.buyCount === 0) {
-                  setTheme(tEntry.value);
+                  setTheme(tEntry.value, true);
                 }
               }
               const rEntry = res.keys.find((k) => k.key === 'run_v1');
@@ -5168,20 +5101,20 @@
       }
 
       const ARENA_ORDER = ['bastion', 'desert', 'winter', 'summer', 'cyber', 'sakura', 'newyear', 'volcano', 'space'];
+      selectedMenuTheme = (function () { try { const t = localStorage.getItem('md_theme_v1'); return (t && THEMES[t]) ? t : 'bastion'; } catch (e) { return 'bastion'; } })();
 
       function cycleStartMenuArena(dir) {
         if (!state) return;
         const unlockedKeys = ARENA_ORDER.filter((k) => isArenaUnlocked(k));
         if (unlockedKeys.length <= 1) return;
-        const curIdx = Math.max(0, unlockedKeys.indexOf(state.theme));
+        const curKey = (hasActiveSavedRun() && selectedMenuTheme && THEMES[selectedMenuTheme]) ? selectedMenuTheme : state.theme;
+        const curIdx = Math.max(0, unlockedKeys.indexOf(curKey));
         const nextKey = unlockedKeys[(curIdx + dir + unlockedKeys.length) % unlockedKeys.length];
         setTheme(nextKey);
         refreshStartMenuUI();
       }
 
       function refreshStartMenuUI() {
-        const bestEl = document.getElementById('start-best-wave');
-        const countEl = document.getElementById('start-arenas-count');
         const arenaEl = document.getElementById('start-arena-name');
         const tierEl = document.getElementById('start-arena-tier');
         const perkEl = document.getElementById('start-arena-perk');
@@ -5190,15 +5123,17 @@
         const playTxt = document.getElementById('btn-start-play-text');
         const newRunBtn = document.getElementById('btn-start-newrun');
         const soundLbl = document.getElementById('start-sound-label');
-        const cloudNote = document.getElementById('start-cloud-note');
 
-        const unlockedCount = ARENA_ORDER.filter((k) => isArenaUnlocked(k)).length;
-        const th = (state && THEMES[state.theme]) ? THEMES[state.theme] : THEMES.bastion;
-
-        if (bestEl && state) bestEl.textContent = `Волна ${Math.max(state.bestWave, loadBestWave())}`;
-        if (countEl) countEl.textContent = `${unlockedCount} / ${ARENA_ORDER.length}`;
+        const menuThemeKey = (hasActiveSavedRun() && selectedMenuTheme && THEMES[selectedMenuTheme])
+          ? selectedMenuTheme
+          : (state && THEMES[state.theme] ? state.theme : 'bastion');
+        const th = THEMES[menuThemeKey] || THEMES.bastion;
         if (arenaEl) arenaEl.textContent = th.name;
-        if (tierEl) tierEl.textContent = th.tierName || 'Базовая';
+        const rarDef = ARENA_RARITIES[th.rarity] || ARENA_RARITIES.common;
+        if (tierEl) {
+          tierEl.textContent = rarDef.name;
+          tierEl.className = 'text-[10px] font-black px-2 py-0.5 rounded-full border ' + rarDef.badgeCls;
+        }
         if (perkEl) perkEl.textContent = `★ ${th.perk}`;
         if (chalEl) {
           if (th.challenge) { chalEl.textContent = `▲ ${th.challenge}`; chalEl.classList.remove('hidden'); }
@@ -5208,16 +5143,33 @@
           swatchEl.style.background = th.preview;
           swatchEl.style.boxShadow = `0 0 14px ${th.wallGlow}66`;
         }
-        const canContinue = hasActiveSavedRun();
-        if (playTxt) playTxt.textContent = canContinue ? `Продолжить (Волна ${state.wave})` : 'Начать игру';
-        if (newRunBtn) newRunBtn.classList.toggle('hidden', !canContinue);
-        if (soundLbl) soundLbl.textContent = Sound.muted ? '🔇 Звук: Выкл' : '🔊 Звук: Вкл';
-        if (cloudNote) {
-          const inVk = isVkRuntime();
-          cloudNote.innerHTML = inVk
-            ? '<span class="inline-block w-2 h-2 rounded-full bg-sky-400 shadow-[0_0_6px_#38bdf8]"></span><span>Облако ВКонтакте подключено</span>'
-            : '<span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span><span>Автосохранение активно</span>';
+        const diffDef = DIFFICULTIES[selectedDifficulty] || DIFFICULTIES.normal;
+        const diffDescEl = document.getElementById('start-diff-desc');
+        if (diffDescEl) diffDescEl.textContent = diffDef.desc;
+        for (const k of ['normal', 'hard', 'nightmare']) {
+          const btn = document.getElementById(`btn-diff-${k}`);
+          if (!btn) continue;
+          const active = selectedDifficulty === k;
+          const activeStyles = k === 'nightmare'
+            ? 'bg-rose-500/25 border-rose-400/75 text-rose-100 shadow-[0_0_12px_rgba(244,63,94,0.28)]'
+            : (k === 'hard'
+              ? 'bg-amber-500/25 border-amber-400/75 text-amber-100 shadow-[0_0_12px_rgba(251,191,36,0.25)]'
+              : 'bg-emerald-500/25 border-emerald-400/75 text-emerald-100 shadow-[0_0_12px_rgba(52,211,153,0.25)]');
+          btn.className = 'btn-tap py-2 px-1.5 rounded-xl text-xs font-extrabold border transition flex items-center justify-center gap-1 ' + (active
+            ? activeStyles
+            : 'bg-white/[0.04] border-white/10 text-stone-400 hover:text-stone-200 hover:bg-white/[0.08]');
         }
+
+        const canContinue = hasActiveSavedRun();
+        const runDiff = (state && state.difficulty && DIFFICULTIES[state.difficulty]) ? DIFFICULTIES[state.difficulty].name : diffDef.name;
+        if (playTxt) playTxt.textContent = canContinue ? `Продолжить (Волна ${state.wave} • ${runDiff})` : `Начать игру (${diffDef.name})`;
+        if (newRunBtn) {
+          newRunBtn.classList.toggle('hidden', !canContinue);
+          if (canContinue) {
+            newRunBtn.textContent = `⚔ Начать новый забег (${th.name} • ${diffDef.name})`;
+          }
+        }
+        if (soundLbl) soundLbl.textContent = Sound.muted ? '🔇 Звук: Выкл' : '🔊 Звук: Вкл';
       }
 
       function openStartMenu() {
@@ -5230,7 +5182,6 @@
         modalGameOver.classList.add('hidden');
         modalMissions.classList.add('hidden');
         modalHelp.classList.add('hidden');
-        if (modalLeaderboard) modalLeaderboard.classList.add('hidden');
         refreshStartMenuUI();
         const sm = document.getElementById('screen-start-menu');
         if (sm) sm.classList.remove('hidden');
@@ -5243,8 +5194,8 @@
         startMenuActive = false;
         const sm = document.getElementById('screen-start-menu');
         if (sm) sm.classList.add('hidden');
-        if (forceNew) {
-          resetGame(true);
+        if (forceNew || !hasActiveSavedRun()) {
+          resetGame(forceNew);
         } else {
           if (state) state.paused = false;
           lastTime = performance.now();
@@ -5255,7 +5206,6 @@
       const btnStartPlay = document.getElementById('btn-start-play');
       const btnStartNewRun = document.getElementById('btn-start-newrun');
       const btnStartArenas = document.getElementById('btn-start-arenas');
-      const btnStartLeaderboard = document.getElementById('btn-start-leaderboard');
       const btnStartHelp = document.getElementById('btn-start-help');
       const btnStartSound = document.getElementById('btn-start-sound');
       const btnMainMenu = document.getElementById('btn-main-menu');
@@ -5266,11 +5216,6 @@
         const sm = document.getElementById('screen-start-menu');
         if (sm) sm.classList.add('hidden');
         openMissions('arenas');
-      });
-      if (btnStartLeaderboard) btnStartLeaderboard.addEventListener('click', () => {
-        const sm = document.getElementById('screen-start-menu');
-        if (sm) sm.classList.add('hidden');
-        openLeaderboard('start');
       });
       if (btnStartHelp) btnStartHelp.addEventListener('click', () => {
         const sm = document.getElementById('screen-start-menu');
@@ -5284,10 +5229,25 @@
         refreshStartMenuUI();
       });
       if (btnMainMenu) btnMainMenu.addEventListener('click', openStartMenu);
+      const btnGoMainMenu = document.getElementById('btn-go-mainmenu');
+      if (btnGoMainMenu) btnGoMainMenu.addEventListener('click', () => {
+        Sound.init();
+        clearSavedRun();
+        resetGame(true);
+        openStartMenu();
+      });
       const btnStartArenaPrev = document.getElementById('btn-start-arena-prev');
       const btnStartArenaNext = document.getElementById('btn-start-arena-next');
       if (btnStartArenaPrev) btnStartArenaPrev.addEventListener('click', () => cycleStartMenuArena(-1));
       if (btnStartArenaNext) btnStartArenaNext.addEventListener('click', () => cycleStartMenuArena(1));
+      for (const dk of ['normal', 'hard', 'nightmare']) {
+        const dbtn = document.getElementById(`btn-diff-${dk}`);
+        if (dbtn) dbtn.addEventListener('click', () => {
+          selectedDifficulty = dk;
+          try { localStorage.setItem('md_diff_v1', dk); } catch (e) {}
+          refreshStartMenuUI();
+        });
+      }
 
       function runSplashLoader(onDone) {
         const loader = document.getElementById('screen-loader');
