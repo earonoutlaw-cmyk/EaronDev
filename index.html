@@ -37,15 +37,18 @@
     }
     html, body {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
+      right: 0;
       margin: 0;
       padding: 0;
       width: 100%;
-      height: 100%;
       height: 100dvh;
+      height: var(--app-h, 100dvh);
       overflow: hidden;
       overscroll-behavior: none;
-      touch-action: manipulation;
+      overscroll-behavior-y: none;
+      touch-action: none;
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background: #0c0b0a;
       color: #f5f0e8;
@@ -169,7 +172,7 @@
     }
   </style>
 </head>
-<body class="flex flex-col h-[100dvh] w-screen overflow-hidden">
+<body class="flex flex-col w-full overflow-hidden" style="height: var(--app-h, 100dvh);">
 
   <!-- Full HD Edge-to-Edge Canvas Arena with Frameless Top HUD -->
   <main class="relative flex-1 min-h-0 w-full overflow-hidden bg-stone-950">
@@ -179,7 +182,7 @@
     <header class="pointer-events-none absolute top-0 inset-x-0 z-10 px-2.5 pt-1.5 pb-2.5 sm:px-6 sm:pt-2.5 lg:px-8 safe-top"
       style="background: linear-gradient(180deg, rgba(10, 9, 8, 0.46) 0%, rgba(10, 9, 8, 0.14) 68%, rgba(10, 9, 8, 0) 100%);">
       <div class="w-full max-w-[1920px] mx-auto flex items-center justify-between gap-3">
-        <div class="pointer-events-auto flex items-center gap-2 sm:gap-5 text-[11px] sm:text-sm font-bold whitespace-nowrap min-w-0" style="text-shadow: 0 1px 4px rgba(0,0,0,0.9);">
+        <div class="pointer-events-auto flex items-center gap-1.5 sm:gap-5 text-[11px] sm:text-sm font-bold whitespace-nowrap min-w-0" style="text-shadow: 0 1px 4px rgba(0,0,0,0.9);">
           <div class="flex items-center gap-1">
             <span class="text-stone-400 font-semibold hidden sm:inline">Волна</span>
             <span class="text-stone-400 font-semibold sm:hidden">В.</span>
@@ -203,7 +206,7 @@
           </div>
         </div>
 
-        <div class="pointer-events-auto flex items-center gap-2 sm:gap-4 shrink-0" style="filter: drop-shadow(0 1px 4px rgba(0,0,0,0.85));">
+        <div class="pointer-events-auto flex items-center gap-1.5 sm:gap-4 shrink-0" style="filter: drop-shadow(0 1px 4px rgba(0,0,0,0.85));">
           <button id="btn-speed" type="button" title="Скорость боя"
             class="btn-tap text-sky-300 hover:text-sky-200 font-extrabold text-xs sm:text-sm px-1.5 py-1 tabular-nums">
             1x
@@ -224,7 +227,7 @@
               <span id="gear-badge" class="hidden -top-0.5 -right-0.5 absolute min-w-[15px] h-[15px] px-1 rounded-full bg-amber-400 text-stone-950 text-[9px] font-black flex items-center justify-center leading-none">1</span>
             </button>
             <button id="btn-fullscreen" type="button" title="Полный экран" aria-label="Полный экран"
-              class="absolute top-full mt-2 left-1/2 -translate-x-1/2 btn-tap text-stone-200 hover:text-amber-300 p-1 transition-colors">
+              class="absolute top-full mt-2 left-1/2 -translate-x-1/2 btn-tap text-stone-200 hover:text-amber-300 p-1.5 sm:p-1 rounded-full bg-black/40 sm:bg-transparent border border-white/15 sm:border-0 backdrop-blur-sm sm:backdrop-blur-none transition-colors">
               <svg id="icon-fullscreen" class="w-5 h-5 sm:w-[21px] sm:h-[21px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
             </button>
           </div>
@@ -1596,7 +1599,7 @@
           : (layout.isMobileLandscape ? 5 : Math.max(6, Math.min(14, availW * 0.015)));
         const maxCellW = (availW - gap * (gridColsVisual - 1)) / gridColsVisual;
         const maxCellH = (gridAreaH - gap * (gridRowsVisual - 1) - (layout.isMobileLandscape ? 8 : 14)) / gridRowsVisual;
-        const minCell = layout.isMobilePortrait ? 40 : (layout.isMobileLandscape ? 32 : 44);
+        const minCell = layout.isMobilePortrait ? (layout.h < 620 ? 34 : 40) : (layout.isMobileLandscape ? 32 : 44);
         const cell = Math.max(minCell, Math.min(108, Math.floor(Math.min(maxCellW, maxCellH))));
 
         const totalGridW = cell * gridColsVisual + gap * (gridColsVisual - 1);
@@ -1880,7 +1883,10 @@
 
       // --- Effects ---
       function spawnParticles(x, y, color, count = 10, speed = 130) {
-        for (let i = 0; i < count; i++) {
+        const maxParts = layout.isMobilePortrait ? 85 : 180;
+        if (state.particles.length >= maxParts) return;
+        const n = Math.min(count, maxParts - state.particles.length);
+        for (let i = 0; i < n; i++) {
           const a = Math.random() * Math.PI * 2, sp = speed * (0.35 + Math.random() * 0.85);
           state.particles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 0.32 + Math.random() * 0.3, maxLife: 0.62, size: 2 + Math.random() * 3.4, color });
         }
@@ -3738,15 +3744,44 @@
         }
       });
 
-      window.addEventListener('resize', resizeCanvas);
-      window.addEventListener('orientationchange', () => { resizeCanvas(); setTimeout(resizeCanvas, 180); });
-      window.addEventListener('pageshow', resizeCanvas);
-      if (window.visualViewport) window.visualViewport.addEventListener('resize', resizeCanvas);
+      function syncViewportHeight() {
+        const vh = (window.visualViewport && window.visualViewport.height) ? Math.round(window.visualViewport.height) : window.innerHeight;
+        document.documentElement.style.setProperty('--app-h', vh + 'px');
+        if (window.scrollY !== 0 || window.scrollX !== 0) window.scrollTo(0, 0);
+        resizeCanvas();
+      }
+      syncViewportHeight();
+      window.addEventListener('resize', syncViewportHeight);
+      window.addEventListener('orientationchange', () => { syncViewportHeight(); setTimeout(syncViewportHeight, 200); setTimeout(syncViewportHeight, 450); });
+      window.addEventListener('pageshow', syncViewportHeight);
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', syncViewportHeight);
+        window.visualViewport.addEventListener('scroll', () => { if (window.scrollY !== 0) window.scrollTo(0, 0); });
+      }
+      // Prevent accidental mobile browser pull-to-refresh & page rubber-band scroll while keeping modals scrollable
+      document.addEventListener('touchmove', (e) => {
+        if (!e.target.closest('.modal-scroll')) e.preventDefault();
+      }, { passive: false });
       canvas.addEventListener('contextmenu', (e) => e.preventDefault());
       document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
-      document.addEventListener('touchstart', () => { Sound.init(); }, { once: true, passive: true });
+
+      // Mobile browser Screen Wake Lock so screen stays awake during waves
+      let wakeLockSentinel = null;
+      async function requestWakeLock() {
+        try {
+          if ('wakeLock' in navigator && !document.hidden) {
+            wakeLockSentinel = await navigator.wakeLock.request('screen');
+          }
+        } catch (e) {}
+      }
+      document.addEventListener('touchstart', () => { Sound.init(); requestWakeLock(); }, { once: true, passive: true });
       document.addEventListener('visibilitychange', () => {
-        if (document.hidden && state && !state.gameOver && !state.paused) openMenu();
+        if (document.hidden) {
+          if (state && !state.gameOver && !state.paused) openMenu();
+        } else {
+          syncViewportHeight();
+          requestWakeLock();
+        }
       });
 
       // --- VK Bridge & Rewarded Ads (+HP) ---
