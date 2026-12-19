@@ -2176,7 +2176,7 @@
         const base = 24 + state.buyCount * 8.5 + Math.pow(state.buyCount, 1.32) * 1.65;
         return Math.max(10, Math.floor(base * (getActiveTheme().buyCostMult || 1)));
       }
-      function getSpawnTier() { return 1 + Math.floor((state.wave - 1) / 5) + getPerkRank("spawn_tier"); }
+      function getSpawnTier() { return 1 + Math.floor((state.wave - 1) / 5); }
       function getSlotDamageBonusPct(idx) {
         const col = idx % GRID_COLS;
         const dist = Math.abs(col - 4);
@@ -2289,14 +2289,14 @@
 
       // --- Roguelike Boss Perks (Wave 20, 25, 30...) ---
       const ROGUELIKE_PERKS = [
-        { id: 'merge_ult',    icon: '⚡', title: 'Слияние → Ульта',    color: 'sky',     max: 3, desc: (lvl) => `Каждое слияние заряжает ульту на +${(lvl + 1) * 20}%` },
-        { id: 'chain_hit',    icon: '🌩️', title: 'Цепная молния',      color: 'cyan',    max: 3, desc: (lvl) => `Каждое 5-е попадание бьёт молнией по ${2 + lvl} целям (${65 + lvl * 15}% урона)` },
-        { id: 'wall_regen',   icon: '🛡️', title: 'Ремонт стены',       color: 'emerald', max: 3, desc: (lvl) => `Стена восстанавливает +1 ОЗ каждые ${Math.max(2, 4 - lvl)} волны` },
-        { id: 'spawn_tier',   icon: '⬆️', title: 'Продвинутый найм',   color: 'amber',   max: 3, desc: (lvl) => `Новый боец спавнится сразу на +${lvl + 1} ур. выше` },
-        { id: 'boss_slayer',  icon: '🎯', title: 'Охотник на боссов',  color: 'rose',    max: 4, desc: (lvl) => `+${(lvl + 1) * 25}% урона по всем боссам` },
-        { id: 'crit_caliber', icon: '💥', title: 'Критический калибр', color: 'orange',  max: 4, desc: (lvl) => `${15 + lvl * 10}% шанс нанести ×2 критический урон` },
-        { id: 'gold_bounty',  icon: '🪙', title: 'Золотой трофей',     color: 'yellow',  max: 4, desc: (lvl) => `+${(lvl + 1) * 20}% монет с уничтоженных роботов` },
-        { id: 'cryo_rounds',  icon: '❄️', title: 'Крио-патроны',       color: 'indigo',  max: 3, desc: (lvl) => `Выстрелы замедляют врагов на ${18 + lvl * 10}% (1.5с)` }
+        { id: 'merge_ult',    icon: '⚡', title: 'Слияние → Ульта',    color: 'sky',     max: 3, desc: (lvl) => `Слияние ускоряет заряд ульты на +${(lvl + 1) * 8}%` },
+        { id: 'chain_hit',    icon: '🌩️', title: 'Цепная молния',      color: 'cyan',    max: 3, desc: (lvl) => `Каждое 8-е попадание бьёт молнией по ${1 + lvl} целям (${35 + lvl * 10}% урона)` },
+        { id: 'wall_regen',   icon: '🛡️', title: 'Ремонт стены',       color: 'emerald', max: 2, desc: (lvl) => `Стена восстанавливает +1 ОЗ каждые ${6 - lvl} волн` },
+        { id: 'spawn_tier',   icon: '⬆️', title: 'Удачный найм',       color: 'amber',   max: 3, desc: (lvl) => `${15 + lvl * 10}% шанс, что боец выйдет сразу на +1 ур. выше` },
+        { id: 'boss_slayer',  icon: '🎯', title: 'Охотник на боссов',  color: 'rose',    max: 3, desc: (lvl) => `+${(lvl + 1) * 10}% урона по всем боссам` },
+        { id: 'crit_caliber', icon: '💥', title: 'Критический калибр', color: 'orange',  max: 3, desc: (lvl) => `${8 + lvl * 6}% шанс нанести ×1.6 критический урон` },
+        { id: 'gold_bounty',  icon: '🪙', title: 'Золотой трофей',     color: 'yellow',  max: 3, desc: (lvl) => `+${(lvl + 1) * 8}% монет с уничтоженных роботов` },
+        { id: 'cryo_rounds',  icon: '❄️', title: 'Крио-патроны',       color: 'indigo',  max: 3, desc: (lvl) => `Выстрелы замедляют врагов на ${10 + lvl * 6}% (1.0с)` }
       ];
 
       const BOSS_ARCHETYPES = {
@@ -2422,8 +2422,8 @@
         // Smooth 3-stage endless HP curve: crisp early ramp -> fair tactical midgame -> escalating endless
         const baseHp = 66
           * Math.pow(1.285, Math.min(waveNum - 1, 14))
-          * Math.pow(1.205, Math.min(Math.max(0, waveNum - 15), 17))
-          * Math.pow(1.245, Math.max(0, waveNum - 32));
+          * Math.pow(1.215, Math.min(Math.max(0, waveNum - 15), 17))
+          * Math.pow(1.202, Math.max(0, waveNum - 32));
         const shieldP = waveNum >= 3 ? Math.min(0.30, 0.16 + Math.max(0, waveNum - 3) * 0.008) : 0;
         const bruteP = waveNum >= 2 ? Math.min(0.32, 0.20 + Math.max(0, waveNum - 2) * 0.007) : 0;
         const sprintP = waveNum >= 2 ? 0.24 : 0;
@@ -2462,8 +2462,8 @@
           queue.push({
             kind: 'boss',
             bossType: bType,
-            hp: Math.round(baseHp * (13.0 + Math.min(5.5, waveNum * 0.12)) * (isMegaBoss ? 1.30 : 1) * hpArch),
-            shield: Math.round(baseHp * (3.2 + Math.min(2.6, waveNum * 0.05)) * (isMegaBoss ? 1.25 : 1) * shArch),
+            hp: Math.round(baseHp * (12.5 + Math.min(4.5, waveNum * 0.10) + Math.max(0, waveNum - 30) * 0.14) * (isMegaBoss ? 1.28 : 1) * hpArch),
+            shield: Math.round(baseHp * (3.0 + Math.min(2.2, waveNum * 0.045) + Math.max(0, waveNum - 30) * 0.04) * (isMegaBoss ? 1.22 : 1) * shArch),
             speed: (26 + Math.min(12, waveNum * 0.45)) * spdArch,
             reward: Math.floor((65 + waveNum * 22 + Math.pow(waveNum, 1.42) * 3.2) * (isMegaBoss ? 1.5 : 1)),
             radius: isMegaBoss ? 32 : 28,
@@ -2484,7 +2484,7 @@
         state.spawnTimer = 0.45;
         const wallRegenRank = getPerkRank('wall_regen');
         if (wallRegenRank > 0 && waveNum > 1) {
-          const every = Math.max(2, 5 - wallRegenRank);
+          const every = Math.max(4, 7 - wallRegenRank);
           if (waveNum % every === 0 && state.hp < state.maxHp) {
             state.hp = Math.min(state.maxHp, state.hp + 1);
             spawnFloatText(layout.w / 2, layout.wallY - 14, '🛡️ Ремонт стены: +1 ОЗ!', '#34d399', 14);
@@ -2884,7 +2884,10 @@
           return;
         }
         const slot = empty[Math.floor(Math.random() * empty.length)];
-        const tier = getSpawnTier();
+        const luckyRank = getPerkRank('spawn_tier');
+        const luckyChance = luckyRank > 0 ? (0.15 + (luckyRank - 1) * 0.10) : 0;
+        const luckyBonus = (luckyChance > 0 && Math.random() < luckyChance) ? 1 : 0;
+        const tier = getSpawnTier() + luckyBonus;
         state.coins -= cost;
         state.buyCount += 1;
         state.grid[slot] = { tier, cd: 0.18, angle: -Math.PI / 2, recoil: 0, pulse: 1, muzzle: 0 };
@@ -2901,8 +2904,8 @@
         updateMissionStat('ults', 1);
         Sound.ult();
         const ultScale = Math.pow(1.285, Math.min(state.wave - 1, 14))
-          * Math.pow(1.205, Math.min(Math.max(0, state.wave - 15), 17))
-          * Math.pow(1.245, Math.max(0, state.wave - 32));
+          * Math.pow(1.215, Math.min(Math.max(0, state.wave - 15), 17))
+          * Math.pow(1.202, Math.max(0, state.wave - 32));
         const baseDmg = Math.round((72 + 54 * ultScale) * getDmgMultiplier());
         const branch = state.ultBranch;
 
@@ -3019,7 +3022,7 @@
           updateMissionStat('maxTier', nextTier, true);
           const mUltRank = getPerkRank('merge_ult');
           if (mUltRank > 0 && state.ultCooldown > 0) {
-            const pct = mUltRank * 0.20;
+            const pct = mUltRank * 0.08;
             state.ultCooldown = Math.max(0, state.ultCooldown - state.ultMaxCooldown * pct);
             updateUltButton();
             spawnFloatText(pos.x, pos.y + 14, `⚡ Ульта +${Math.round(pct * 100)}%`, '#38bdf8', 11.5);
@@ -3055,25 +3058,25 @@
         if (!isChain) {
           const bossRank = getPerkRank('boss_slayer');
           if (bossRank > 0 && enemy.kind === 'boss') {
-            dmg = Math.round(dmg * (1 + bossRank * 0.25));
+            dmg = Math.round(dmg * (1 + bossRank * 0.10));
           }
           const critRank = getPerkRank('crit_caliber');
-          if (critRank > 0 && Math.random() < (0.15 + (critRank - 1) * 0.10)) {
-            dmg = Math.round(dmg * 2);
+          if (critRank > 0 && Math.random() < (0.08 + (critRank - 1) * 0.06)) {
+            dmg = Math.round(dmg * 1.6);
             spawnFloatText(enemy.x, enemy.y - enemy.radius - 8, `💥 ${fmtNum(dmg)}`, '#fb923c', 12);
           }
           const cryoRank = getPerkRank('cryo_rounds');
           if (cryoRank > 0) {
-            enemy.slowTimer = Math.max(enemy.slowTimer, 1.5);
-            enemy.slowFactor = Math.max(enemy.slowFactor, Math.min(0.50, 0.18 + (cryoRank - 1) * 0.10));
+            enemy.slowTimer = Math.max(enemy.slowTimer, 1.0);
+            enemy.slowFactor = Math.max(enemy.slowFactor, Math.min(0.25, 0.10 + (cryoRank - 1) * 0.06));
           }
           const chainRank = getPerkRank('chain_hit');
           if (chainRank > 0) {
             state.hitCounter = (state.hitCounter || 0) + 1;
-            if (state.hitCounter >= 5) {
+            if (state.hitCounter >= 8) {
               state.hitCounter = 0;
-              const maxTargets = 1 + chainRank;
-              const chainDmg = Math.round(dmg * (0.65 + (chainRank - 1) * 0.15));
+              const maxTargets = chainRank;
+              const chainDmg = Math.round(dmg * (0.35 + (chainRank - 1) * 0.10));
               const others = state.enemies
                 .filter((o) => !o.dead && o !== enemy && Math.hypot(o.x - enemy.x, o.y - enemy.y) <= 170)
                 .sort((a, b) => Math.hypot(a.x - enemy.x, a.y - enemy.y) - Math.hypot(b.x - enemy.x, b.y - enemy.y))
@@ -3112,7 +3115,7 @@
           state.streak += 1;
           state.streakTimer = 2.4;
           const streakBonus = state.streak >= 9 ? 1.25 : (state.streak >= 4 ? 1.15 : 1.0);
-          const goldMult = 1 + getPerkRank('gold_bounty') * 0.20;
+          const goldMult = 1 + getPerkRank('gold_bounty') * 0.08;
           const reward = Math.max(1, Math.round(enemy.reward * streakBonus * (getActiveTheme().coinMult || 1) * goldMult));
           state.coins += reward;
           state.kills += 1;
