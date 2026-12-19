@@ -178,6 +178,109 @@
   <main class="relative flex-1 min-h-0 w-full overflow-hidden bg-stone-950">
     <canvas id="game-canvas"></canvas>
 
+    <!-- Splash Loading Screen -->
+    <div id="screen-loader" class="absolute inset-0 z-40 flex flex-col items-center justify-center p-6 transition-opacity duration-500"
+      style="background: radial-gradient(circle at 50% 38%, #1f1b16 0%, #0c0b0a 72%);">
+      <div class="relative mb-5">
+        <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-amber-500/25 via-amber-400/10 to-stone-900 border border-amber-400/50 flex items-center justify-center shadow-[0_0_40px_rgba(251,191,36,0.28)]">
+          <svg class="w-11 h-11 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+      </div>
+      <div class="text-[11px] font-black uppercase tracking-[0.28em] text-amber-400/90 mb-1">Бастион Обороны</div>
+      <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white mb-5 text-center">СЛИЯНИЕ СТАЛИ</h1>
+      <div class="w-56 sm:w-64 h-2 rounded-full bg-white/10 border border-white/10 overflow-hidden mb-2.5">
+        <div id="loader-bar" class="h-full rounded-full bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-300 transition-all duration-150" style="width: 12%;"></div>
+      </div>
+      <div id="loader-label" class="text-xs font-semibold text-stone-400 tabular-nums">Загрузка арсенала… 12%</div>
+    </div>
+
+    <!-- Pre-Game Main Menu (Large, 100% Russian, with Quick Arena Switcher) -->
+    <div id="screen-start-menu" class="hidden absolute inset-0 z-30 flex items-center justify-center p-3 sm:p-6 bg-black/52 backdrop-blur-[6px]">
+      <div class="steel-panel rounded-3xl p-6 sm:p-8 max-w-[460px] sm:max-w-[520px] w-full max-h-[92dvh] overflow-y-auto modal-scroll text-center relative"
+        style="border-color: rgba(251,191,36,0.38); box-shadow: 0 28px 72px rgba(0,0,0,0.72), inset 0 1px 0 rgba(255,255,255,0.16);">
+        <div class="pointer-events-none absolute -top-16 left-1/2 -translate-x-1/2 w-72 h-28 rounded-full bg-amber-500/22 blur-2xl"></div>
+
+        <div class="relative inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-[11px] font-black uppercase tracking-[0.2em] mb-2.5">
+          ⚔ Оборона и Слияние
+        </div>
+        <h1 class="relative text-3xl sm:text-4xl font-black tracking-tight text-white leading-tight">СЛИЯНИЕ СТАЛИ</h1>
+        <div class="relative text-xs sm:text-sm font-extrabold uppercase tracking-[0.28em] text-stone-400 mb-5">Бастион</div>
+
+        <div class="relative grid grid-cols-2 gap-2.5 mb-4 text-left">
+          <div class="rounded-2xl bg-white/[0.05] border border-white/10 px-4 py-3">
+            <div class="text-[11px] uppercase tracking-wider text-stone-400 font-semibold">Ваш рекорд</div>
+            <div id="start-best-wave" class="text-xl font-black text-emerald-300 tabular-nums">Волна 1</div>
+          </div>
+          <div class="rounded-2xl bg-white/[0.05] border border-white/10 px-4 py-3">
+            <div class="text-[11px] uppercase tracking-wider text-stone-400 font-semibold">Открыто арен</div>
+            <div id="start-arenas-count" class="text-xl font-black text-amber-300 tabular-nums">1 / 9</div>
+          </div>
+        </div>
+
+        <!-- Inline Quick Arena Switcher -->
+        <div class="relative rounded-2xl bg-white/[0.05] border border-white/12 p-3.5 mb-5 text-left">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <div id="start-arena-swatch" class="w-9 h-9 rounded-xl border border-white/25 shrink-0 flex items-center justify-center text-sm font-black text-white shadow-md" style="background:linear-gradient(135deg,#57534e,#d97706);">✦</div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span id="start-arena-name" class="text-sm sm:text-base font-black text-white truncate">Бастион</span>
+                  <span id="start-arena-tier" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-white/10 text-stone-200">Базовая</span>
+                </div>
+                <div id="start-arena-perk" class="text-xs font-semibold text-amber-300 leading-snug">+5% к скорости стрельбы всех турелей</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button id="btn-start-arena-prev" type="button" aria-label="Предыдущая арена"
+                class="btn-tap w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-white font-black text-sm flex items-center justify-center">◀</button>
+              <button id="btn-start-arena-next" type="button" aria-label="Следующая арена"
+                class="btn-tap w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-white font-black text-sm flex items-center justify-center">▶</button>
+            </div>
+          </div>
+          <div id="start-arena-challenge" class="hidden text-[11px] font-semibold text-orange-300/90 mt-1"></div>
+        </div>
+
+        <div class="relative flex flex-col gap-2.5 mb-4">
+          <button id="btn-start-play" type="button"
+            class="btn-tap w-full bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-stone-950 font-black text-lg py-4 rounded-2xl shadow-xl shadow-amber-500/25 flex items-center justify-center gap-2.5">
+            <span>▶</span>
+            <span id="btn-start-play-text">Начать игру</span>
+          </button>
+          <button id="btn-start-newrun" type="button"
+            class="hidden btn-tap w-full rounded-2xl py-3 text-sm font-extrabold text-stone-100 bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 transition">
+            ⚔ Начать новый забег (Волна 1)
+          </button>
+        </div>
+
+        <div class="relative grid grid-cols-2 gap-2.5 mb-4">
+          <button id="btn-start-arenas" type="button"
+            class="btn-tap steel-pill hover:border-amber-400/60 text-stone-100 font-bold text-sm py-3.5 px-3 rounded-2xl flex items-center justify-center gap-2">
+            <span>🗺️</span><span>Арены и миссии</span>
+          </button>
+          <button id="btn-start-leaderboard" type="button"
+            class="btn-tap steel-pill hover:border-amber-400/60 text-stone-100 font-bold text-sm py-3.5 px-3 rounded-2xl flex items-center justify-center gap-2">
+            <span>🏆</span><span>Лидеры</span>
+          </button>
+          <button id="btn-start-help" type="button"
+            class="btn-tap steel-pill hover:border-sky-400/60 text-stone-100 font-bold text-sm py-3.5 px-3 rounded-2xl flex items-center justify-center gap-2">
+            <span>❓</span><span>Помощь</span>
+          </button>
+          <button id="btn-start-sound" type="button"
+            class="btn-tap steel-pill hover:border-amber-400/60 text-stone-100 font-bold text-sm py-3.5 px-3 rounded-2xl flex items-center justify-center gap-2">
+            <span id="start-sound-label">🔊 Звук: Вкл</span>
+          </button>
+        </div>
+
+        <div id="start-cloud-note" class="relative text-xs font-semibold text-stone-400 flex items-center justify-center gap-2">
+          <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>Автосохранение готово</span>
+        </div>
+      </div>
+    </div>
+
     <!-- Frameless Top HUD Overlay: Only Essential Gameplay Info + Gear Menu -->
     <header class="pointer-events-none absolute top-0 inset-x-0 z-10 px-2.5 pt-1.5 pb-2.5 sm:px-6 sm:pt-2.5 lg:px-8 safe-top"
       style="background: linear-gradient(180deg, rgba(10, 9, 8, 0.46) 0%, rgba(10, 9, 8, 0.14) 68%, rgba(10, 9, 8, 0) 100%);">
@@ -289,7 +392,7 @@
     <!-- Ult Active Toast -->
     <div id="ult-banner"
       class="pointer-events-none hidden absolute top-11 left-1/2 -translate-x-1/2 z-10 bg-sky-500/95 border border-sky-200 text-stone-950 text-xs sm:text-sm font-black tracking-wide px-4 py-1 rounded-full shadow-xl uppercase">
-      ⚡ ЭМИ + Овердрайв x2!
+      ⚡ ЭМИ + Ускорение ×2!
     </div>
 
     <!-- VK Play Style Missions Modal -->
@@ -314,7 +417,7 @@
           <button id="tab-missions-arenas" type="button"
             class="btn-tap py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-stone-400 hover:text-stone-200 border border-transparent flex items-center justify-center gap-1">
             <span>Арены</span>
-            <span class="bg-fuchsia-400 text-stone-950 text-[9px] font-black px-1.5 py-0.5 rounded-full leading-none">New</span>
+            <span class="bg-fuchsia-400 text-stone-950 text-[9px] font-black px-1.5 py-0.5 rounded-full leading-none">Новое</span>
           </button>
         </div>
         <p id="missions-subtitle" class="text-xs text-stone-400 mb-2.5">Награды в монетах приходят автоматически сразу после выполнения</p>
@@ -400,6 +503,10 @@
             class="w-full btn-tap steel-pill hover:border-amber-400/60 text-stone-100 font-bold text-xs py-2.5 rounded-xl">
             🔊 Звук: Вкл
           </button>
+          <button id="btn-main-menu" type="button"
+            class="w-full btn-tap steel-pill hover:border-amber-400/60 text-stone-100 font-bold text-xs py-2.5 rounded-xl">
+            🏠 Главное меню
+          </button>
           <button id="btn-restart-menu" type="button"
             class="btn-tap w-full rounded-xl py-2 text-xs font-bold text-rose-300/90 hover:text-rose-200 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-400/25 transition">
             Начать заново
@@ -438,7 +545,7 @@
         <div class="relative flex flex-col gap-2">
           <button id="btn-ad-revive" type="button"
             class="btn-tap w-full bg-gradient-to-r from-rose-500 to-orange-500 hover:from-rose-400 hover:to-orange-400 text-white font-black py-3 rounded-xl shadow-lg shadow-rose-500/25 flex items-center justify-center gap-2 text-sm">
-            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg><span>Возродиться (+3 HP)</span>
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg><span>Возродиться (+3 ОЗ)</span>
           </button>
           <button id="btn-go-leaderboard" type="button"
             class="btn-tap w-full rounded-xl py-2.5 text-sm font-bold text-amber-200 bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/35 transition flex items-center justify-center gap-1.5">
@@ -455,9 +562,9 @@
     <!-- VK Rewarded Ad Fallback Modal (for browser preview outside VK) -->
     <div id="modal-vk-ad" class="hidden absolute inset-0 z-30 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
       <div class="steel-panel rounded-2xl p-6 max-w-xs w-full text-center">
-        <div class="text-xs uppercase tracking-widest text-sky-400 font-bold mb-1">VK Реклама</div>
+        <div class="text-xs uppercase tracking-widest text-sky-400 font-bold mb-1">Реклама ВКонтакте</div>
         <h3 class="text-lg font-extrabold text-stone-100 mb-2">Получение награды…</h3>
-        <p class="text-xs text-stone-400 mb-4">В приложении ВКонтакте здесь откроется видеореклама <code class="text-stone-300">VKWebAppShowNativeAds</code>.</p>
+        <p class="text-xs text-stone-400 mb-4">В приложении ВКонтакте здесь откроется видеореклама <code class="text-stone-300">Просмотр рекламы ВКонтакте</code>.</p>
         <div class="text-2xl font-black text-amber-300 tabular-nums" id="vk-ad-timer">3с</div>
       </div>
     </div>
@@ -580,8 +687,8 @@
             <li><strong class="text-emerald-300">1. Покупай и объединяй (12 уровней):</strong> нажимай «+ Боец» и перетаскивай одинаковые турели друг на друга — от Стрелка с критами и Плазмы до Валькирии, Гравитона, Гелиоса и Омеги. Волны и улучшения бесконечны: любые две одинаковые турели объединяются без потолка (13+, 14+, 15+...), а каждые 5 волн стартовый уровень новых бойцов растёт автоматически.</li>
             <li><strong class="text-amber-300">2. Боковые ячейки (+5% / +10% / +15% к урону):</strong> выкупай закрытые фланги за монеты — ближние слоты дают +5%, средние +10%, крайние +15% к урону всех турелей навсегда.</li>
             <li><strong class="text-sky-300">3. Ульта и бинды (ПК):</strong> «Ульта» наносит ЭМИ-урон по всему полю, замедляет врагов и ускоряет стрельбу в 2 раза. На ПК клавиши под кнопками (по умолчанию Пробел и E) можно переназначить кликом.</li>
-            <li><strong class="text-fuchsia-300">4. Миссии, скины и арены (иконка кубка):</strong> боевые миссии автоматически присылают монеты, а 9 стилей арены дают реальные бонусы в бою (урон, скорость стрельбы, замедление врагов, +1 HP или скидку на бойцов).</li>
-            <li><strong class="text-rose-300">5. Прочность стены:</strong> цвет полоски стены меняется от зелёного к жёлтому, оранжевому и красному по мере потери HP. При нехватке здоровья можно восстановить +2 HP (или +3 HP при поражении) за рекламу VK.</li>
+            <li><strong class="text-fuchsia-300">4. Миссии, скины и арены (иконка кубка):</strong> боевые миссии автоматически присылают монеты, а 9 стилей арены дают реальные бонусы в бою (урон, скорость стрельбы, замедление врагов, +1 ОЗ или скидку на бойцов).</li>
+            <li><strong class="text-rose-300">5. Прочность стены:</strong> цвет полоски стены меняется от зелёного к жёлтому, оранжевому и красному по мере потери прочности. При нехватке здоровья можно восстановить +2 ОЗ (или +3 ОЗ при поражении) за рекламу ВКонтакте.</li>
           </ul>
         </div>
 
@@ -662,26 +769,30 @@
       }
 
       const THEMES = {
-        bastion: { name: 'Бастион',     tex: 'bastion', tint: 'rgba(16, 13, 10, 0.14)', vignette: 'rgba(8, 6, 5, 0.68)',    wallGlow: '#f59e0b', deckBorder: 'rgba(214, 178, 124, 0.62)', cellBg: 'rgba(18, 16, 14, 0.30)', cellBorder: 'rgba(214, 186, 148, 0.42)', weather: null,
-          perk: '+5% к скорости стрельбы всех турелей', desc: 'Классический стальной бастион с усиленным питанием', rateMult: 1.05, preview: 'linear-gradient(135deg,#57534e,#d97706)' },
-        desert:  { name: 'Пустыня',     tex: 'desert',  tint: 'rgba(38, 22, 6, 0.14)',  vignette: 'rgba(24, 14, 4, 0.52)',  wallGlow: '#fbbf24', deckBorder: 'rgba(251, 191, 36, 0.65)',  cellBg: 'rgba(34, 22, 10, 0.28)', cellBorder: 'rgba(251, 191, 36, 0.48)', weather: 'sand',
-          perk: '+10% монет за убийство роботов', desc: 'Песчаные барханы и трофейное золото пустыни', coinMult: 1.10, preview: 'linear-gradient(135deg,#92400e,#fbbf24)' },
-        winter:  { name: 'Зимние горы', tex: 'winter',  tint: 'rgba(10, 28, 48, 0.16)', vignette: 'rgba(6, 18, 34, 0.54)',  wallGlow: '#38bdf8', deckBorder: 'rgba(125, 211, 252, 0.68)', cellBg: 'rgba(10, 24, 42, 0.30)', cellBorder: 'rgba(125, 211, 252, 0.50)', weather: 'snow',
-          perk: 'Враги движутся на 10% медленнее', desc: 'Заснеженный горный перевал замедляет роботов', enemySpeedMult: 0.90, preview: 'linear-gradient(135deg,#0369a1,#bae6fd)' },
-        summer:  { name: 'Лето',        tex: 'summer',  tint: 'rgba(12, 26, 10, 0.12)', vignette: 'rgba(8, 20, 8, 0.50)',   wallGlow: '#84cc16', deckBorder: 'rgba(163, 230, 53, 0.65)',  cellBg: 'rgba(14, 28, 12, 0.28)', cellBorder: 'rgba(163, 230, 53, 0.48)', weather: 'pollen',
-          perk: '+1 к макс. здоровью стены (6/6)', desc: 'Солнечная долина укрепляет оборонительный рубеж', bonusHp: 1, preview: 'linear-gradient(135deg,#3f6212,#a3e635)' },
-        cyber:   { name: 'Кибер',       tex: 'bastion', tint: 'rgba(8, 22, 46, 0.22)',  vignette: 'rgba(4, 10, 22, 0.72)',  wallGlow: '#38bdf8', deckBorder: 'rgba(56, 189, 248, 0.68)',  cellBg: 'rgba(10, 20, 38, 0.32)', cellBorder: 'rgba(56, 189, 248, 0.48)', weather: null,
-          perk: '+8% к скорости стрельбы турелей', desc: 'Неоновый полигон с разогнанной электроникой', rateMult: 1.08, preview: 'linear-gradient(135deg,#0f172a,#38bdf8)' },
-        newyear: { name: 'Новый год',   tex: 'winter',  tint: 'rgba(8, 22, 52, 0.36)',  vignette: 'rgba(4, 12, 28, 0.68)',  wallGlow: '#38bdf8', deckBorder: 'rgba(186, 230, 253, 0.72)', cellBg: 'rgba(10, 24, 48, 0.32)', cellBorder: 'rgba(186, 230, 253, 0.52)', festive: true, weather: 'snow',
-          perk: '+10% к урону + гирлянда и снег', desc: 'Праздничная зимняя арена с боевым усилением', dmgBonusPct: 10, isNew: true, preview: 'linear-gradient(135deg,#1d4ed8,#34d399)' },
-        volcano: { name: 'Вулкан',      tex: 'volcano', tint: 'rgba(36, 10, 4, 0.14)',  vignette: 'rgba(22, 6, 3, 0.56)',   wallGlow: '#f97316', deckBorder: 'rgba(251, 146, 60, 0.72)',  cellBg: 'rgba(30, 10, 6, 0.30)',  cellBorder: 'rgba(251, 146, 60, 0.52)', weather: 'embers',
-          perk: '+15% к урону всех турелей', desc: 'Раскалённая базальтовая крепость в лавовом кратере', dmgBonusPct: 15, unlockStat: 'maxWave', unlockTarget: 4, unlockLabel: 'Дойди до 4 волны', isNew: true, preview: 'linear-gradient(135deg,#7c2d12,#f97316)' },
-        space:   { name: 'Космос',      tex: 'space',   tint: 'rgba(14, 10, 36, 0.14)', vignette: 'rgba(6, 4, 22, 0.58)',   wallGlow: '#c084fc', deckBorder: 'rgba(192, 132, 252, 0.70)', cellBg: 'rgba(14, 10, 34, 0.30)', cellBorder: 'rgba(192, 132, 252, 0.50)', weather: 'stars',
-          perk: 'Ульта заряжается на 25% быстрее', desc: 'Орбитальная платформа над звёздной туманностью', ultCdMult: 0.75, unlockStat: 'merges', unlockTarget: 15, unlockLabel: 'Сделай 15 слияний', isNew: true, preview: 'linear-gradient(135deg,#312e81,#c084fc)' },
-        sakura:  { name: 'Сакура',      tex: 'sakura',  tint: 'rgba(30, 12, 22, 0.12)', vignette: 'rgba(18, 8, 16, 0.52)',  wallGlow: '#f472b6', deckBorder: 'rgba(249, 168, 212, 0.72)', cellBg: 'rgba(28, 12, 22, 0.28)', cellBorder: 'rgba(249, 168, 212, 0.52)', weather: 'petals',
-          perk: 'Покупка бойцов на 12% дешевле', desc: 'Каменный сад храма и лепестки цветущей сакуры', buyCostMult: 0.88, unlockStat: 'kills', unlockTarget: 50, unlockLabel: 'Уничтожь 50 роботов', isNew: true, preview: 'linear-gradient(135deg,#9d174d,#f9a8d4)' }
-      };
+        // Уровень 1 — Базовые арены (изначально открыт только Бастион)
+        bastion: { name: 'Бастион',     tier: 1, tierName: 'Стартовая',   tex: 'bastion', tint: 'rgba(16, 13, 10, 0.14)', vignette: 'rgba(8, 6, 5, 0.68)',    wallGlow: '#f59e0b', deckBorder: 'rgba(214, 178, 124, 0.62)', cellBg: 'rgba(18, 16, 14, 0.30)', cellBorder: 'rgba(214, 186, 148, 0.42)', weather: null,
+          perk: '+5% к скорости стрельбы всех турелей', challenge: '', desc: 'Сбалансированный стальной бастион без штрафов', rateMult: 1.05, preview: 'linear-gradient(135deg,#57534e,#d97706)' },
+        desert:  { name: 'Пустыня',     tier: 1, tierName: 'Базовая',     tex: 'desert',  tint: 'rgba(38, 22, 6, 0.14)',  vignette: 'rgba(24, 14, 4, 0.52)',  wallGlow: '#fbbf24', deckBorder: 'rgba(251, 191, 36, 0.65)',  cellBg: 'rgba(34, 22, 10, 0.28)', cellBorder: 'rgba(251, 191, 36, 0.48)', weather: 'sand',
+          perk: '+15% монет с уничтоженных роботов', challenge: 'Особенность: враги на 5% быстрее', desc: 'Богатые золотом барханы для быстрого разгона экономики', coinMult: 1.15, enemySpeedMult: 1.05, unlockStat: 'maxWave', unlockTarget: 8, unlockLabel: 'Дойди до 8 волны', preview: 'linear-gradient(135deg,#92400e,#fbbf24)' },
+        winter:  { name: 'Зимние горы', tier: 1, tierName: 'Базовая',     tex: 'winter',  tint: 'rgba(10, 28, 48, 0.16)', vignette: 'rgba(6, 18, 34, 0.54)',  wallGlow: '#38bdf8', deckBorder: 'rgba(125, 211, 252, 0.68)', cellBg: 'rgba(10, 24, 42, 0.30)', cellBorder: 'rgba(125, 211, 252, 0.50)', weather: 'snow',
+          perk: 'Враги движутся на 12% медленнее', challenge: 'Особенность: -5% монет с роботов', desc: 'Ледяной перевал даёт больше времени на слияния', enemySpeedMult: 0.88, coinMult: 0.95, unlockStat: 'kills', unlockTarget: 150, unlockLabel: 'Уничтожь 150 роботов', preview: 'linear-gradient(135deg,#0369a1,#bae6fd)' },
 
+        // Уровень 2 — Продвинутые арены
+        summer:  { name: 'Лето',        tier: 2, tierName: 'Продвинутая', tex: 'summer',  tint: 'rgba(12, 26, 10, 0.12)', vignette: 'rgba(8, 20, 8, 0.50)',   wallGlow: '#84cc16', deckBorder: 'rgba(163, 230, 53, 0.65)',  cellBg: 'rgba(14, 28, 12, 0.28)', cellBorder: 'rgba(163, 230, 53, 0.48)', weather: 'pollen',
+          perk: '+2 к макс. прочности стены (7/7 ОЗ)', challenge: '', desc: 'Укреплённая солнечная долина прощает ошибки в обороне', bonusHp: 2, unlockStat: 'maxWave', unlockTarget: 14, unlockLabel: 'Дойди до 14 волны', preview: 'linear-gradient(135deg,#3f6212,#a3e635)' },
+        cyber:   { name: 'Кибер',       tier: 2, tierName: 'Продвинутая', tex: 'bastion', tint: 'rgba(8, 22, 46, 0.22)',  vignette: 'rgba(4, 10, 22, 0.72)',  wallGlow: '#38bdf8', deckBorder: 'rgba(56, 189, 248, 0.68)',  cellBg: 'rgba(10, 20, 38, 0.32)', cellBorder: 'rgba(56, 189, 248, 0.48)', weather: null,
+          perk: '+10% скорострельность • -10% откат ульты', challenge: '', desc: 'Неоновый полигон с разогнанной боевой электроникой', rateMult: 1.10, ultCdMult: 0.90, unlockStat: 'merges', unlockTarget: 80, unlockLabel: 'Сделай 80 слияний', preview: 'linear-gradient(135deg,#0f172a,#38bdf8)' },
+        sakura:  { name: 'Сакура',      tier: 2, tierName: 'Продвинутая', tex: 'sakura',  tint: 'rgba(30, 12, 22, 0.12)', vignette: 'rgba(18, 8, 16, 0.52)',  wallGlow: '#f472b6', deckBorder: 'rgba(249, 168, 212, 0.72)', cellBg: 'rgba(28, 12, 22, 0.28)', cellBorder: 'rgba(249, 168, 212, 0.52)', weather: 'petals',
+          perk: 'Покупка бойцов на 15% дешевле', challenge: '', desc: 'Храмовый сад ускоряет сборку высоких уровней турелей', buyCostMult: 0.85, unlockStat: 'kills', unlockTarget: 450, unlockLabel: 'Уничтожь 450 роботов', preview: 'linear-gradient(135deg,#9d174d,#f9a8d4)' },
+
+        // Уровень 3 — Элитные арены (для высоких волн и рекордов)
+        newyear: { name: 'Новый год',   tier: 3, tierName: 'Элитная',     tex: 'winter',  tint: 'rgba(8, 22, 52, 0.36)',  vignette: 'rgba(4, 12, 28, 0.68)',  wallGlow: '#38bdf8', deckBorder: 'rgba(186, 230, 253, 0.72)', cellBg: 'rgba(10, 24, 48, 0.32)', cellBorder: 'rgba(186, 230, 253, 0.52)', festive: true, weather: 'snow',
+          perk: '+12% к урону • +10% монет + гирлянда', challenge: '', desc: 'Праздничная зимняя крепость с двойным усилением', dmgBonusPct: 12, coinMult: 1.10, unlockStat: 'bosses', unlockTarget: 10, unlockLabel: 'Победи 10 боссов', preview: 'linear-gradient(135deg,#1d4ed8,#34d399)' },
+        volcano: { name: 'Вулкан',      tier: 3, tierName: 'Элитная',     tex: 'volcano', tint: 'rgba(36, 10, 4, 0.14)',  vignette: 'rgba(22, 6, 3, 0.56)',   wallGlow: '#f97316', deckBorder: 'rgba(251, 146, 60, 0.72)',  cellBg: 'rgba(30, 10, 6, 0.30)',  cellBorder: 'rgba(251, 146, 60, 0.52)', weather: 'embers',
+          perk: '+20% к урону турелей • +15% монет', challenge: 'Особенность: враги на 8% быстрее', desc: 'Лавовый кратер с максимальной огневой мощью и риском', dmgBonusPct: 20, coinMult: 1.15, enemySpeedMult: 1.08, unlockStat: 'maxWave', unlockTarget: 25, unlockLabel: 'Дойди до 25 волны', preview: 'linear-gradient(135deg,#7c2d12,#f97316)' },
+        space:   { name: 'Космос',      tier: 3, tierName: 'Элитная',     tex: 'space',   tint: 'rgba(14, 10, 36, 0.14)', vignette: 'rgba(6, 4, 22, 0.58)',   wallGlow: '#c084fc', deckBorder: 'rgba(192, 132, 252, 0.70)', cellBg: 'rgba(14, 10, 34, 0.30)', cellBorder: 'rgba(192, 132, 252, 0.50)', weather: 'stars',
+          perk: 'Ульта быстрее на 30% • +10% к урону', challenge: '', desc: 'Орбитальная станция для покорения бесконечных волн', ultCdMult: 0.70, dmgBonusPct: 10, unlockStat: 'maxWave', unlockTarget: 35, unlockLabel: 'Дойди до 35 волны', preview: 'linear-gradient(135deg,#312e81,#c084fc)' }
+      };
       const SNOWFLAKES = Array.from({ length: 48 }, (_, i) => ({
         xSeed: ((i * 73 + 19) % 100) / 100,
         ySeed: ((i * 41 + 7) % 100) / 100,
@@ -1585,7 +1696,7 @@
         const textEl = document.getElementById('cloud-status-text');
         if (!modeEl || !textEl) return;
         const inVk = isVkRuntime();
-        modeEl.textContent = inVk ? 'Облако VK' : 'Локальное сохранение';
+        modeEl.textContent = inVk ? 'Облако ВКонтакте' : 'Локальное сохранение';
         if (dot) {
           dot.className = 'inline-block w-1.5 h-1.5 rounded-full ' + (inVk ? 'bg-sky-400 shadow-[0_0_6px_#38bdf8]' : 'bg-emerald-400');
         }
@@ -1594,7 +1705,7 @@
         } else if (cloudState.lastSavedAt) {
           textEl.textContent = `Сохранено в ${formatClock(cloudState.lastSavedAt)}`;
         } else {
-          textEl.textContent = inVk ? 'Синхронизация с VK активна' : 'Автосохранение в браузере';
+          textEl.textContent = inVk ? 'Синхронизация с ВКонтакте активна' : 'Автосохранение в браузере';
         }
       }
 
@@ -1704,27 +1815,40 @@
         } catch (e) { return null; }
       }
 
+      function getRealPlayerId() {
+        if (cloudState.vkUser && cloudState.vkUser.id) return `vk_${cloudState.vkUser.id}`;
+        try {
+          let id = localStorage.getItem('md_uid_v1');
+          if (!id) {
+            id = 'web_' + Math.random().toString(36).slice(2, 10);
+            localStorage.setItem('md_uid_v1', id);
+          }
+          return id;
+        } catch (e) { return 'web_local'; }
+      }
+
       function submitExternalLeaderboardScore(bestWave) {
         if (!LEADERBOARD_API_URL) return;
         try {
           const playerName = cloudState.vkUser
             ? `${cloudState.vkUser.first_name || ''} ${cloudState.vkUser.last_name || ''}`.trim()
-            : 'Командир';
-          const playerId = cloudState.vkUser ? `vk_${cloudState.vkUser.id}` : (localStorage.getItem('md_uid_v1') || (() => {
-            const id = 'web_' + Math.random().toString(36).slice(2, 10);
-            try { localStorage.setItem('md_uid_v1', id); } catch (e) {}
-            return id;
-          })());
-          fetch(LEADERBOARD_API_URL, {
-            method: 'POST',
+            : 'Игрок';
+          const playerId = getRealPlayerId();
+          const payload = {
+            id: playerId,
+            name: playerName || 'Игрок',
+            wave: bestWave,
+            maxTier: Math.max(state ? state.maxTier : 1, missionProgress.maxTier || 1),
+            ts: Date.now()
+          };
+          const isFirebase = LEADERBOARD_API_URL.endsWith('.json');
+          const targetUrl = isFirebase
+            ? LEADERBOARD_API_URL.replace(/\.json$/, `/${encodeURIComponent(playerId)}.json`)
+            : LEADERBOARD_API_URL;
+          fetch(targetUrl, {
+            method: isFirebase ? 'PUT' : 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              id: playerId,
-              name: playerName || 'Командир',
-              wave: bestWave,
-              maxTier: Math.max(state ? state.maxTier : 1, missionProgress.maxTier || 1),
-              ts: Date.now()
-            })
+            body: JSON.stringify(payload)
           }).catch(() => {});
         } catch (e) {}
       }
@@ -2167,7 +2291,7 @@
       const ROGUELIKE_PERKS = [
         { id: 'merge_ult',    icon: '⚡', title: 'Слияние → Ульта',    color: 'sky',     max: 3, desc: (lvl) => `Каждое слияние заряжает ульту на +${(lvl + 1) * 20}%` },
         { id: 'chain_hit',    icon: '🌩️', title: 'Цепная молния',      color: 'cyan',    max: 3, desc: (lvl) => `Каждое 5-е попадание бьёт молнией по ${2 + lvl} целям (${65 + lvl * 15}% урона)` },
-        { id: 'wall_regen',   icon: '🛡️', title: 'Ремонт стены',       color: 'emerald', max: 3, desc: (lvl) => `Стена восстанавливает +1 HP каждые ${Math.max(2, 4 - lvl)} волны` },
+        { id: 'wall_regen',   icon: '🛡️', title: 'Ремонт стены',       color: 'emerald', max: 3, desc: (lvl) => `Стена восстанавливает +1 ОЗ каждые ${Math.max(2, 4 - lvl)} волны` },
         { id: 'spawn_tier',   icon: '⬆️', title: 'Продвинутый найм',   color: 'amber',   max: 3, desc: (lvl) => `Новый боец спавнится сразу на +${lvl + 1} ур. выше` },
         { id: 'boss_slayer',  icon: '🎯', title: 'Охотник на боссов',  color: 'rose',    max: 4, desc: (lvl) => `+${(lvl + 1) * 25}% урона по всем боссам` },
         { id: 'crit_caliber', icon: '💥', title: 'Критический калибр', color: 'orange',  max: 4, desc: (lvl) => `${15 + lvl * 10}% шанс нанести ×2 критический урон` },
@@ -2179,14 +2303,17 @@
         aegis:   { name: 'Эгида-Титан', ability: 'Реген щита',    color: '#38bdf8', aura: 'rgba(56,189,248,0.72)' },
         phantom: { name: 'Фантом',      ability: 'Телепорт',      color: '#c084fc', aura: 'rgba(192,132,252,0.72)' },
         brood:   { name: 'Матка-Рой',   ability: 'Призыв дронов', color: '#4ade80', aura: 'rgba(74,222,128,0.70)' },
-        berserk: { name: 'Берсерк',     ability: 'Ярость <50% HP',color: '#fb923c', aura: 'rgba(249,115,22,0.76)' }
+        berserk: { name: 'Берсерк',     ability: 'Ярость <50% ОЗ',color: '#fb923c', aura: 'rgba(249,115,22,0.76)' }
       };
       const BOSS_ARCHETYPE_KEYS = ['aegis', 'phantom', 'brood', 'berserk'];
 
       function getBossArchetypeForWave(waveNum) {
         if (waveNum < 20) return null;
-        const idx = Math.floor((waveNum - 20) / 3) % BOSS_ARCHETYPE_KEYS.length;
-        return BOSS_ARCHETYPE_KEYS[idx];
+        let idx = 0;
+        for (let k = 20; k < waveNum; k++) {
+          if (k % 3 === 0 || k % 5 === 0) idx++;
+        }
+        return BOSS_ARCHETYPE_KEYS[idx % BOSS_ARCHETYPE_KEYS.length];
       }
 
       function getPerkRank(id) {
@@ -2292,8 +2419,11 @@
         const queue = [];
         const isBoss = (waveNum % 3 === 0) || (waveNum >= 20 && waveNum % 5 === 0);
         const count = Math.min(48, 8 + Math.floor(waveNum * 2.1));
-        const lateMult = 1 + Math.max(0, waveNum - 24) * 0.03;
-        const baseHp = 66 * Math.pow(1.305, waveNum - 1) * lateMult;
+        // Smooth 3-stage endless HP curve: crisp early ramp -> fair tactical midgame -> escalating endless
+        const baseHp = 66
+          * Math.pow(1.285, Math.min(waveNum - 1, 14))
+          * Math.pow(1.205, Math.min(Math.max(0, waveNum - 15), 17))
+          * Math.pow(1.245, Math.max(0, waveNum - 32));
         const shieldP = waveNum >= 3 ? Math.min(0.30, 0.16 + Math.max(0, waveNum - 3) * 0.008) : 0;
         const bruteP = waveNum >= 2 ? Math.min(0.32, 0.20 + Math.max(0, waveNum - 2) * 0.007) : 0;
         const sprintP = waveNum >= 2 ? 0.24 : 0;
@@ -2326,16 +2456,16 @@
         if (isBoss) {
           const isMegaBoss = waveNum % 15 === 0;
           const bType = getBossArchetypeForWave(waveNum);
-          const hpArch = bType === 'berserk' ? 1.15 : (bType === 'phantom' ? 0.88 : (bType === 'aegis' ? 0.90 : 1.0));
-          const shArch = bType === 'aegis' ? 1.65 : (bType === 'berserk' ? 0.75 : 1.0);
-          const spdArch = bType === 'phantom' ? 1.12 : (bType === 'aegis' ? 0.92 : 1.0);
+          const hpArch = bType === 'berserk' ? 1.12 : (bType === 'phantom' ? 0.86 : (bType === 'aegis' ? 0.88 : 1.0));
+          const shArch = bType === 'aegis' ? 1.55 : (bType === 'berserk' ? 0.75 : 1.0);
+          const spdArch = bType === 'phantom' ? 0.96 : (bType === 'aegis' ? 0.90 : 1.0);
           queue.push({
             kind: 'boss',
             bossType: bType,
-            hp: Math.round(baseHp * (13.5 + Math.min(6.5, waveNum * 0.15)) * (isMegaBoss ? 1.35 : 1) * hpArch),
-            shield: Math.round(baseHp * (3.5 + Math.min(3.0, waveNum * 0.06)) * (isMegaBoss ? 1.3 : 1) * shArch),
-            speed: (28 + Math.min(20, waveNum * 0.65)) * spdArch,
-            reward: Math.floor((60 + waveNum * 18 + Math.pow(waveNum, 1.35) * 2.5) * (isMegaBoss ? 1.5 : 1)),
+            hp: Math.round(baseHp * (13.0 + Math.min(5.5, waveNum * 0.12)) * (isMegaBoss ? 1.30 : 1) * hpArch),
+            shield: Math.round(baseHp * (3.2 + Math.min(2.6, waveNum * 0.05)) * (isMegaBoss ? 1.25 : 1) * shArch),
+            speed: (26 + Math.min(12, waveNum * 0.45)) * spdArch,
+            reward: Math.floor((65 + waveNum * 22 + Math.pow(waveNum, 1.42) * 3.2) * (isMegaBoss ? 1.5 : 1)),
             radius: isMegaBoss ? 32 : 28,
             delay: 1.1
           });
@@ -2357,7 +2487,7 @@
           const every = Math.max(2, 5 - wallRegenRank);
           if (waveNum % every === 0 && state.hp < state.maxHp) {
             state.hp = Math.min(state.maxHp, state.hp + 1);
-            spawnFloatText(layout.w / 2, layout.wallY - 14, '🛡️ Ремонт стены: +1 HP!', '#34d399', 14);
+            spawnFloatText(layout.w / 2, layout.wallY - 14, '🛡️ Ремонт стены: +1 ОЗ!', '#34d399', 14);
           }
         }
         const isBossWave = (waveNum % 3 === 0) || (waveNum >= 20 && waveNum % 5 === 0);
@@ -2566,51 +2696,63 @@
 
       function renderArenasList() {
         if (!arenasList || !state) return;
-        const keys = ['bastion', 'desert', 'winter', 'summer', 'cyber', 'newyear', 'volcano', 'space', 'sakura'];
-        arenasList.innerHTML = keys.map((key) => {
-          const th = THEMES[key];
-          const unlocked = isArenaUnlocked(key);
-          const active = state.theme === key;
-          const cur = th.unlockStat ? Math.min(th.unlockTarget, missionProgress[th.unlockStat] || 0) : 1;
-          const pct = th.unlockStat ? Math.round((cur / th.unlockTarget) * 100) : 100;
-          let btnHtml = '';
-          if (active) {
-            btnHtml = `<span class="shrink-0 text-[11px] font-extrabold text-emerald-300 bg-emerald-500/15 border border-emerald-400/35 px-2.5 py-1.5 rounded-lg">Активна</span>`;
-          } else if (unlocked) {
-            btnHtml = `<button type="button" data-select-arena="${key}" class="btn-tap shrink-0 bg-sky-400 hover:bg-sky-300 text-stone-950 font-black text-xs px-3 py-1.5 rounded-lg">Выбрать</button>`;
-          } else {
-            btnHtml = `<button type="button" data-watch-arena-ad="${key}" class="btn-tap shrink-0 bg-amber-400 hover:bg-amber-300 text-stone-950 font-black text-[11px] px-2.5 py-1.5 rounded-lg flex items-center gap-1"><svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg><span>Реклама</span></button>`;
-          }
-          const cardCls = active
-            ? 'bg-fuchsia-500/10 border-fuchsia-400/45'
-            : (unlocked ? 'bg-white/[0.04] border-white/15' : 'bg-white/[0.02] border-white/10');
-          const newBadge = th.isNew ? `<span class="bg-emerald-400 text-stone-950 text-[9px] font-black px-1.5 py-0.5 rounded-full leading-none">New</span>` : '';
-          const progHtml = (!unlocked && th.unlockStat)
-            ? `<div class="mt-1.5 flex items-center gap-2">
-                 <div class="flex-1 h-1.5 rounded-full bg-white/10 overflow-hidden">
-                   <div class="h-full rounded-full bg-amber-400" style="width:${pct}%"></div>
-                 </div>
-                 <span class="text-[10px] font-semibold text-stone-400 tabular-nums">${th.unlockLabel} (${cur}/${th.unlockTarget})</span>
-               </div>`
-            : '';
-          return `<div class="rounded-xl border ${cardCls} px-3 py-2.5 flex items-center gap-3">
-            <div class="shrink-0 w-10 h-10 rounded-xl border border-white/20 flex items-center justify-center shadow-md" style="background:${th.preview}; box-shadow:0 0 12px ${th.wallGlow}55;">
-              <span class="text-xs font-black text-white drop-shadow">${unlocked ? '✦' : '🔒'}</span>
-            </div>
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-1.5">
-                <span class="text-xs sm:text-sm font-bold text-stone-100 truncate">${th.name}</span>
-                ${newBadge}
+        const groups = [
+          { tier: 1, title: 'Уровень 1 • Базовые арены', badgeCls: 'bg-stone-500/30 text-stone-200 border-stone-400/30', keys: ['bastion', 'desert', 'winter'] },
+          { tier: 2, title: 'Уровень 2 • Продвинутые арены', badgeCls: 'bg-sky-500/25 text-sky-200 border-sky-400/40', keys: ['summer', 'cyber', 'sakura'] },
+          { tier: 3, title: 'Уровень 3 • Элитные арены', badgeCls: 'bg-amber-500/25 text-amber-200 border-amber-400/45', keys: ['newyear', 'volcano', 'space'] }
+        ];
+        arenasList.innerHTML = groups.map((grp) => {
+          const cards = grp.keys.map((key) => {
+            const th = THEMES[key];
+            const unlocked = isArenaUnlocked(key);
+            const active = state.theme === key;
+            const cur = th.unlockStat ? Math.min(th.unlockTarget, missionProgress[th.unlockStat] || 0) : 1;
+            const pct = th.unlockStat ? Math.round((cur / th.unlockTarget) * 100) : 100;
+            let btnHtml = '';
+            if (active) {
+              btnHtml = `<span class="shrink-0 text-[11px] font-extrabold text-emerald-300 bg-emerald-500/15 border border-emerald-400/35 px-2.5 py-1.5 rounded-lg">Активна</span>`;
+            } else if (unlocked) {
+              btnHtml = `<button type="button" data-select-arena="${key}" class="btn-tap shrink-0 bg-sky-400 hover:bg-sky-300 text-stone-950 font-black text-xs px-3 py-1.5 rounded-lg">Выбрать</button>`;
+            } else {
+              btnHtml = `<button type="button" data-watch-arena-ad="${key}" class="btn-tap shrink-0 bg-amber-400 hover:bg-amber-300 text-stone-950 font-black text-[11px] px-2.5 py-1.5 rounded-lg flex items-center gap-1"><svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg><span>Реклама</span></button>`;
+            }
+            const cardCls = active
+              ? 'bg-amber-500/12 border-amber-400/50 shadow-[0_0_14px_rgba(251,191,36,0.14)]'
+              : (unlocked ? 'bg-white/[0.05] border-white/15' : 'bg-white/[0.02] border-white/10 opacity-90');
+            const challengeHtml = th.challenge
+              ? `<div class="text-[10px] font-semibold text-orange-300/90 leading-snug">▲ ${th.challenge}</div>`
+              : '';
+            const progHtml = (!unlocked && th.unlockStat)
+              ? `<div class="mt-1.5 flex items-center gap-2">
+                   <div class="flex-1 h-1.5 rounded-full bg-white/10 overflow-hidden">
+                     <div class="h-full rounded-full bg-amber-400" style="width:${pct}%"></div>
+                   </div>
+                   <span class="text-[10px] font-semibold text-stone-400 tabular-nums">${th.unlockLabel} (${cur}/${th.unlockTarget})</span>
+                 </div>`
+              : '';
+            return `<div class="rounded-xl border ${cardCls} px-3 py-2.5 flex items-center gap-3">
+              <div class="shrink-0 w-11 h-11 rounded-xl border border-white/25 flex items-center justify-center shadow-md" style="background:${th.preview}; box-shadow:0 0 12px ${th.wallGlow}55;">
+                <span class="text-sm font-black text-white drop-shadow">${unlocked ? '✦' : '🔒'}</span>
               </div>
-              <div class="text-[11px] font-semibold text-amber-300 leading-snug">★ ${th.perk}</div>
-              <div class="text-[10px] text-stone-400 leading-snug">${th.desc}</div>
-              ${progHtml}
-            </div>
-            ${btnHtml}
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-xs sm:text-sm font-extrabold text-stone-100 truncate">${th.name}</span>
+                  <span class="text-[9px] font-black px-1.5 py-0.5 rounded-full border ${grp.badgeCls}">${th.tierName}</span>
+                </div>
+                <div class="text-[11px] font-semibold text-emerald-300 leading-snug mt-0.5">★ ${th.perk}</div>
+                ${challengeHtml}
+                <div class="text-[10px] text-stone-400 leading-snug">${th.desc}</div>
+                ${progHtml}
+              </div>
+              ${btnHtml}
+            </div>`;
+          }).join('');
+          return `<div class="mb-2.5">
+            <div class="text-[10px] font-black uppercase tracking-wider text-stone-400 px-1 mb-1.5">${grp.title}</div>
+            <div class="flex flex-col gap-2">${cards}</div>
           </div>`;
         }).join('');
       }
-
       function renderSkinsList() {
         if (!skinsList) return;
         skinsList.innerHTML = TURRET_SKINS.map((sk) => {
@@ -2661,8 +2803,16 @@
         syncUI();
       }
 
+      let startMenuActive = true;
+
       function closeMissions() {
         modalMissions.classList.add('hidden');
+        if (startMenuActive) {
+          refreshStartMenuUI();
+          const sm = document.getElementById('screen-start-menu');
+          if (sm) sm.classList.remove('hidden');
+          return;
+        }
         if (state && !state.gameOver && modalMenu.classList.contains('hidden') && modalHelp.classList.contains('hidden')) {
           state.paused = false;
           lastTime = performance.now();
@@ -2750,7 +2900,10 @@
         Sound.init();
         updateMissionStat('ults', 1);
         Sound.ult();
-        const baseDmg = Math.round((72 + 54 * Math.pow(1.30, state.wave - 1)) * getDmgMultiplier());
+        const ultScale = Math.pow(1.285, Math.min(state.wave - 1, 14))
+          * Math.pow(1.205, Math.min(Math.max(0, state.wave - 15), 17))
+          * Math.pow(1.245, Math.max(0, state.wave - 32));
+        const baseDmg = Math.round((72 + 54 * ultScale) * getDmgMultiplier());
         const branch = state.ultBranch;
 
         if (branch === 'cryo') {
@@ -2811,8 +2964,9 @@
           state.scorchMarks.push({ x: tx, y: ty, radius: 52, life: 4.5, maxLife: 4.5 });
           spawnParticles(tx, ty, '#f43f5e', 24, 210);
           spawnParticles(tx, ty, '#fde047', 16, 160);
-          const directDmg = Math.round(baseDmg * 5.5);
-          const splashDmg = Math.round(baseDmg * 2.2);
+          const targetPctDmg = target ? Math.round(target.maxHp * 0.28) : 0;
+          const directDmg = Math.max(Math.round(baseDmg * 6.5), targetPctDmg);
+          const splashDmg = Math.round(baseDmg * 2.4);
           for (let i = state.enemies.length - 1; i >= 0; i--) {
             const e = state.enemies[i];
             if (e === target) {
@@ -2828,7 +2982,7 @@
           state.ultFlashColor = '56,189,248';
           state.empFlash = 0.6;
           state.shake = 10;
-          ultBanner.textContent = '⚡ ЭМИ + Овердрайв x2!';
+          ultBanner.textContent = '⚡ ЭМИ + Ускорение ×2!';
           ultBanner.classList.remove('hidden');
           for (let i = state.enemies.length - 1; i >= 0; i--) {
             const e = state.enemies[i];
@@ -2836,7 +2990,7 @@
             e.slowFactor = Math.max(e.slowFactor, 0.58);
             damageEnemy(e, baseDmg, '#38bdf8');
           }
-          spawnFloatText(layout.w / 2, layout.wallY * 0.45, '⚡ ЭМИ + x2!', '#38bdf8', 18);
+          spawnFloatText(layout.w / 2, layout.wallY * 0.45, '⚡ ЭМИ + ×2!', '#38bdf8', 18);
         }
         syncUI();
       }
@@ -3149,7 +3303,7 @@
           state.waveDelay += step;
           if (state.waveDelay >= 1.15) {
             state.waveDelay = 0;
-            const bonus = 20 + state.wave * 9 + Math.floor(Math.pow(state.wave, 1.35) * 1.2);
+            const bonus = 22 + state.wave * 11 + Math.floor(Math.pow(state.wave, 1.42) * 1.6);
             state.coins += bonus;
             spawnFloatText(layout.w / 2, layout.wallY * 0.45, `Волна ${state.wave} пройдена! +${bonus}`, '#34d399', 15, true);
             Sound.waveClear();
@@ -3184,7 +3338,7 @@
               if (e.abilityCd <= 0 && !frozen) {
                 e.abilityCd = 5.5;
                 if (e.maxShield > 0 && e.shield < e.maxShield) {
-                  const addSh = Math.round(e.maxShield * 0.28);
+                  const addSh = Math.round(e.maxShield * 0.22);
                   e.shield = Math.min(e.maxShield, e.shield + addSh);
                   spawnParticles(e.x, e.y, '#38bdf8', 14, 120);
                   spawnFloatText(e.x, e.y - e.radius - 10, `🛡️ +${fmtNum(addSh)}`, '#38bdf8', 12);
@@ -3192,11 +3346,11 @@
               }
             } else if (e.bossType === 'phantom') {
               e.abilityCd -= step;
-              if (e.abilityCd <= 0 && !frozen) {
-                e.abilityCd = 5.2;
+              if (e.abilityCd <= 0 && !frozen && e.y < layout.wallY - 105) {
+                e.abilityCd = 6.0;
                 const oldY = e.y;
-                const jump = Math.min(95, Math.max(36, (layout.wallY - e.y) * 0.17));
-                e.y = Math.min(layout.wallY - 64, e.y + jump);
+                const jump = Math.min(78, Math.max(32, (layout.wallY - e.y) * 0.14));
+                e.y = Math.min(layout.wallY - 95, e.y + jump);
                 e.x = Math.max(36, Math.min(layout.w - 36, e.x + (Math.random() - 0.5) * 80));
                 state.beams.push({ x1: e.x, y1: oldY, x2: e.x, y2: e.y, color: '#c084fc', width: 8, life: 0.28, jagged: true });
                 spawnParticles(e.x, e.y, '#c084fc', 16, 140);
@@ -3210,7 +3364,7 @@
                 spawnFloatText(e.x, e.y - e.radius - 10, '🔥 ЯРОСТЬ!', '#fb923c', 14);
               }
               if (e.enraged && !frozen) {
-                e.hp = Math.min(e.maxHp, e.hp + e.maxHp * 0.016 * step);
+                e.hp = Math.min(e.maxHp, e.hp + e.maxHp * 0.012 * step);
               }
             }
             if (!e.bossType || e.bossType === 'brood') {
@@ -4110,7 +4264,7 @@
         if (state.ultTimer > 0) {
           if (state.ultBranch === 'cryo') labelText = `❄️·${Math.ceil(state.ultTimer)}с`;
           else if (state.ultBranch === 'orbital') labelText = `☄️·${Math.ceil(state.ultTimer)}с`;
-          else labelText = `x2·${Math.ceil(state.ultTimer)}с`;
+          else labelText = `×2·${Math.ceil(state.ultTimer)}с`;
         } else if (state.ultCooldown <= 0) {
           labelText = bInfo ? bInfo.short : 'Ульта';
           isReady = true;
@@ -4348,29 +4502,18 @@
       const lbSourceNote = document.getElementById('lb-source-note');
       let lbReturnTarget = 'menu';
 
-      const SEASON_BENCHMARKS = [
-        { id: 'b1', name: 'Алексей «Титан»', wave: 42, maxTier: 14 },
-        { id: 'b2', name: 'Мария К.', wave: 34, maxTier: 13 },
-        { id: 'b3', name: 'Дмитрий В.', wave: 27, maxTier: 12 },
-        { id: 'b4', name: 'Стальной Волк', wave: 21, maxTier: 10 },
-        { id: 'b5', name: 'Елена С.', wave: 16, maxTier: 9 },
-        { id: 'b6', name: 'КиберСтраж', wave: 12, maxTier: 8 },
-        { id: 'b7', name: 'Артём Н.', wave: 9, maxTier: 7 },
-        { id: 'b8', name: 'Нова-7', wave: 6, maxTier: 5 },
-        { id: 'b9', name: 'Рекрут Бастиона', wave: 3, maxTier: 3 }
-      ];
-
       function escapeHtml(str) {
         return String(str).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
       }
 
       function renderLeaderboard() {
         if (!lbRows) return;
+        const myId = getRealPlayerId();
         const myBest = Math.max(state ? state.bestWave : 1, loadBestWave());
         const myMaxTier = Math.max(state ? state.maxTier : 1, missionProgress.maxTier || 1);
         const myName = cloudState.vkUser
           ? (`${cloudState.vkUser.first_name || ''} ${cloudState.vkUser.last_name || ''}`.trim() || 'Вы')
-          : 'Вы (Командир)';
+          : 'Вы';
 
         if (lbUserName) lbUserName.textContent = myName;
         if (lbUserSub) lbUserSub.textContent = `Рекорд: Волна ${myBest} • Макс. турель: Ур. ${myMaxTier}`;
@@ -4380,30 +4523,38 @@
           lbUserAvatarFallback.classList.add('hidden');
         }
 
-        const baseList = Array.isArray(cloudState.globalRows) && cloudState.globalRows.length
-          ? cloudState.globalRows.map((r) => ({ ...r, isMe: !!r.isMe }))
-          : SEASON_BENCHMARKS.map((r) => ({ ...r, isMe: false }));
+        // Только реальные игроки (никаких ботов и вымышленных записей)
+        const baseList = Array.isArray(cloudState.globalRows)
+          ? cloudState.globalRows.map((r) => ({ ...r, isMe: r.id === myId }))
+          : [];
 
-        const hasMe = baseList.some((r) => r.isMe);
-        if (!hasMe) {
-          baseList.push({ id: 'me', name: myName, wave: myBest, maxTier: myMaxTier, isMe: true });
+        const meIdxExisting = baseList.findIndex((r) => r.isMe);
+        if (meIdxExisting >= 0) {
+          baseList[meIdxExisting].wave = Math.max(baseList[meIdxExisting].wave, myBest);
+          baseList[meIdxExisting].maxTier = Math.max(baseList[meIdxExisting].maxTier || 1, myMaxTier);
+          baseList[meIdxExisting].name = myName;
+        } else {
+          baseList.push({ id: myId, name: myName, wave: myBest, maxTier: myMaxTier, isMe: true });
         }
+
         baseList.sort((a, b) => (b.wave - a.wave) || (b.maxTier - a.maxTier) || (b.isMe ? 1 : -1));
 
         const myIdx = baseList.findIndex((r) => r.isMe);
         if (lbUserRank) lbUserRank.textContent = myIdx >= 0 ? `#${myIdx + 1}` : '#—';
 
         if (lbSourceNote) {
-          if (LEADERBOARD_API_URL && cloudState.globalRows) {
-            lbSourceNote.textContent = 'Глобальный онлайн-рейтинг • Обновляется автоматически';
+          if (LEADERBOARD_API_URL) {
+            lbSourceNote.textContent = cloudState.apiLoading
+              ? 'Загрузка реальных игроков…'
+              : `Глобальный онлайн-рейтинг • Игроков: ${baseList.length}`;
           } else if (isVkRuntime()) {
-            lbSourceNote.textContent = 'Нажмите кнопку выше для онлайн-рейтинга друзей ВКонтакте';
+            lbSourceNote.textContent = 'Нажмите кнопку выше, чтобы открыть реальный рейтинг друзей ВКонтакте';
           } else {
-            lbSourceNote.textContent = 'Сезонная таблица • Онлайн-рейтинг друзей работает внутри VK Игр';
+            lbSourceNote.textContent = 'Только реальные игроки • Внутри Игр ВКонтакте доступен рейтинг друзей, а для общего веб-рейтинга подключите LEADERBOARD_API_URL';
           }
         }
 
-        const top = baseList.slice(0, 12);
+        const top = baseList.slice(0, 20);
         lbRows.innerHTML = top.map((row, idx) => {
           const rank = idx + 1;
           const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : `#${rank}`;
@@ -4428,24 +4579,28 @@
       function fetchExternalLeaderboard() {
         if (!LEADERBOARD_API_URL || cloudState.apiLoading) return;
         cloudState.apiLoading = true;
+        renderLeaderboard();
         fetch(LEADERBOARD_API_URL)
           .then((r) => r.ok ? r.json() : null)
           .then((data) => {
-            if (Array.isArray(data)) {
-              cloudState.globalRows = data.map((x) => ({
+            const rawList = Array.isArray(data)
+              ? data
+              : (data && typeof data === 'object' ? Object.values(data) : []);
+            cloudState.globalRows = rawList
+              .filter((x) => x && typeof x === 'object' && Number(x.wave) > 0)
+              .map((x) => ({
                 id: String(x.id || ''),
                 name: String(x.name || 'Игрок'),
                 wave: Number(x.wave) || 1,
-                maxTier: Number(x.maxTier) || 1,
-                isMe: false
+                maxTier: Number(x.maxTier) || 1
               }));
-              renderLeaderboard();
-            }
           })
           .catch(() => {})
-          .finally(() => { cloudState.apiLoading = false; });
+          .finally(() => {
+            cloudState.apiLoading = false;
+            renderLeaderboard();
+          });
       }
-
       function openLeaderboard(from) {
         lbReturnTarget = from || 'menu';
         if (state && !state.gameOver) state.paused = true;
@@ -4458,6 +4613,11 @@
 
       function closeLeaderboard() {
         if (modalLeaderboard) modalLeaderboard.classList.add('hidden');
+        if (lbReturnTarget === 'start' || startMenuActive) {
+          const sm = document.getElementById('screen-start-menu');
+          if (sm) sm.classList.remove('hidden');
+          return;
+        }
         if (lbReturnTarget === 'gameover' && state && state.gameOver) {
           modalGameOver.classList.remove('hidden');
         } else if (lbReturnTarget === 'menu' && state && !state.gameOver) {
@@ -4481,7 +4641,7 @@
         btnCloudSave.addEventListener('click', () => {
           saveRunProgress(true);
           if (state) saveBestWave(state.bestWave);
-          updateCloudStatusUI(isVkRuntime() ? '✓ Сохранено в облако VK' : '✓ Сохранено локально');
+          updateCloudStatusUI(isVkRuntime() ? '✓ Сохранено в облако ВКонтакте' : '✓ Сохранено локально');
           setTimeout(() => updateCloudStatusUI(), 2200);
         });
       }
@@ -4490,7 +4650,7 @@
           const score = Math.max(state ? state.bestWave : 1, loadBestWave());
           if (window.vkBridge && typeof window.vkBridge.send === 'function' && isVkRuntime()) {
             window.vkBridge.send('VKWebAppShowLeaderBoardBox', { user_result: score }).catch(() => {
-              if (lbSourceNote) lbSourceNote.textContent = 'Рейтинг друзей VK откроется после публикации в каталоге VK Игр';
+              if (lbSourceNote) lbSourceNote.textContent = 'Рейтинг друзей откроется после публикации в каталоге Игр ВКонтакте';
             });
           } else if (lbSourceNote) {
             lbSourceNote.textContent = 'Откройте игру внутри ВКонтакте, чтобы увидеть онлайн-рейтинг друзей';
@@ -4604,6 +4764,12 @@
 
       function closeHelp() {
         modalHelp.classList.add('hidden');
+        if (startMenuActive) {
+          helpOpenedFromMenu = false;
+          const sm = document.getElementById('screen-start-menu');
+          if (sm) sm.classList.remove('hidden');
+          return;
+        }
         if (helpOpenedFromMenu) {
           helpOpenedFromMenu = false;
           openMenu();
@@ -4848,7 +5014,7 @@
           && typeof window.vkBridge.isEmbedded === 'function' && window.vkBridge.isEmbedded();
 
         if (canUseVk) {
-          window.vkBridge.send('VKWebAppShowNativeAds', { ad_format: 'reward' })
+          window.vkBridge.send('Просмотр рекламы ВКонтакте', { ad_format: 'reward' })
             .then((res) => {
               if (res && res.result) {
                 grantAdLifeReward(mode);
@@ -4969,7 +5135,9 @@
                     if (applyRunSnapshot(cloudRun)) {
                       try { localStorage.setItem('md_run_v1', rEntry.value); } catch (e) {}
                       startWave(state.wave);
-                      updateCloudStatusUI('☁ Загружено из облака VK');
+                      if (startMenuActive) state.paused = true;
+                      updateCloudStatusUI('☁ Загружено из облака ВКонтакте');
+                      refreshStartMenuUI();
                     }
                   }
                 } catch (e) {}
@@ -4991,6 +5159,164 @@
         rafId = requestAnimationFrame(loop);
       }
 
+      function hasActiveSavedRun() {
+        if (!state || state.gameOver) return false;
+        return state.wave > 1 || state.buyCount > 0 || state.unlockedCount > 0 || state.maxTier > 1;
+      }
+
+      const ARENA_ORDER = ['bastion', 'desert', 'winter', 'summer', 'cyber', 'sakura', 'newyear', 'volcano', 'space'];
+
+      function cycleStartMenuArena(dir) {
+        if (!state) return;
+        const unlockedKeys = ARENA_ORDER.filter((k) => isArenaUnlocked(k));
+        if (unlockedKeys.length <= 1) return;
+        const curIdx = Math.max(0, unlockedKeys.indexOf(state.theme));
+        const nextKey = unlockedKeys[(curIdx + dir + unlockedKeys.length) % unlockedKeys.length];
+        setTheme(nextKey);
+        refreshStartMenuUI();
+      }
+
+      function refreshStartMenuUI() {
+        const bestEl = document.getElementById('start-best-wave');
+        const countEl = document.getElementById('start-arenas-count');
+        const arenaEl = document.getElementById('start-arena-name');
+        const tierEl = document.getElementById('start-arena-tier');
+        const perkEl = document.getElementById('start-arena-perk');
+        const chalEl = document.getElementById('start-arena-challenge');
+        const swatchEl = document.getElementById('start-arena-swatch');
+        const playTxt = document.getElementById('btn-start-play-text');
+        const newRunBtn = document.getElementById('btn-start-newrun');
+        const soundLbl = document.getElementById('start-sound-label');
+        const cloudNote = document.getElementById('start-cloud-note');
+
+        const unlockedCount = ARENA_ORDER.filter((k) => isArenaUnlocked(k)).length;
+        const th = (state && THEMES[state.theme]) ? THEMES[state.theme] : THEMES.bastion;
+
+        if (bestEl && state) bestEl.textContent = `Волна ${Math.max(state.bestWave, loadBestWave())}`;
+        if (countEl) countEl.textContent = `${unlockedCount} / ${ARENA_ORDER.length}`;
+        if (arenaEl) arenaEl.textContent = th.name;
+        if (tierEl) tierEl.textContent = th.tierName || 'Базовая';
+        if (perkEl) perkEl.textContent = `★ ${th.perk}`;
+        if (chalEl) {
+          if (th.challenge) { chalEl.textContent = `▲ ${th.challenge}`; chalEl.classList.remove('hidden'); }
+          else { chalEl.classList.add('hidden'); }
+        }
+        if (swatchEl) {
+          swatchEl.style.background = th.preview;
+          swatchEl.style.boxShadow = `0 0 14px ${th.wallGlow}66`;
+        }
+        const canContinue = hasActiveSavedRun();
+        if (playTxt) playTxt.textContent = canContinue ? `Продолжить (Волна ${state.wave})` : 'Начать игру';
+        if (newRunBtn) newRunBtn.classList.toggle('hidden', !canContinue);
+        if (soundLbl) soundLbl.textContent = Sound.muted ? '🔇 Звук: Выкл' : '🔊 Звук: Вкл';
+        if (cloudNote) {
+          const inVk = isVkRuntime();
+          cloudNote.innerHTML = inVk
+            ? '<span class="inline-block w-2 h-2 rounded-full bg-sky-400 shadow-[0_0_6px_#38bdf8]"></span><span>Облако ВКонтакте подключено</span>'
+            : '<span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span><span>Автосохранение активно</span>';
+        }
+      }
+
+      function openStartMenu() {
+        startMenuActive = true;
+        if (state && !state.gameOver) {
+          state.paused = true;
+          saveRunProgress(false);
+        }
+        modalMenu.classList.add('hidden');
+        modalGameOver.classList.add('hidden');
+        modalMissions.classList.add('hidden');
+        modalHelp.classList.add('hidden');
+        if (modalLeaderboard) modalLeaderboard.classList.add('hidden');
+        refreshStartMenuUI();
+        const sm = document.getElementById('screen-start-menu');
+        if (sm) sm.classList.remove('hidden');
+        syncUI();
+      }
+
+      function beginGameFromStartMenu(forceNew) {
+        Sound.init();
+        requestWakeLock();
+        startMenuActive = false;
+        const sm = document.getElementById('screen-start-menu');
+        if (sm) sm.classList.add('hidden');
+        if (forceNew) {
+          resetGame(true);
+        } else {
+          if (state) state.paused = false;
+          lastTime = performance.now();
+          syncUI();
+        }
+      }
+
+      const btnStartPlay = document.getElementById('btn-start-play');
+      const btnStartNewRun = document.getElementById('btn-start-newrun');
+      const btnStartArenas = document.getElementById('btn-start-arenas');
+      const btnStartLeaderboard = document.getElementById('btn-start-leaderboard');
+      const btnStartHelp = document.getElementById('btn-start-help');
+      const btnStartSound = document.getElementById('btn-start-sound');
+      const btnMainMenu = document.getElementById('btn-main-menu');
+
+      if (btnStartPlay) btnStartPlay.addEventListener('click', () => beginGameFromStartMenu(false));
+      if (btnStartNewRun) btnStartNewRun.addEventListener('click', () => beginGameFromStartMenu(true));
+      if (btnStartArenas) btnStartArenas.addEventListener('click', () => {
+        const sm = document.getElementById('screen-start-menu');
+        if (sm) sm.classList.add('hidden');
+        openMissions('arenas');
+      });
+      if (btnStartLeaderboard) btnStartLeaderboard.addEventListener('click', () => {
+        const sm = document.getElementById('screen-start-menu');
+        if (sm) sm.classList.add('hidden');
+        openLeaderboard('start');
+      });
+      if (btnStartHelp) btnStartHelp.addEventListener('click', () => {
+        const sm = document.getElementById('screen-start-menu');
+        if (sm) sm.classList.add('hidden');
+        openHelp('turrets', false);
+      });
+      if (btnStartSound) btnStartSound.addEventListener('click', () => {
+        Sound.init();
+        Sound.muted = !Sound.muted;
+        renderMenuThemes();
+        refreshStartMenuUI();
+      });
+      if (btnMainMenu) btnMainMenu.addEventListener('click', openStartMenu);
+      const btnStartArenaPrev = document.getElementById('btn-start-arena-prev');
+      const btnStartArenaNext = document.getElementById('btn-start-arena-next');
+      if (btnStartArenaPrev) btnStartArenaPrev.addEventListener('click', () => cycleStartMenuArena(-1));
+      if (btnStartArenaNext) btnStartArenaNext.addEventListener('click', () => cycleStartMenuArena(1));
+
+      function runSplashLoader(onDone) {
+        const loader = document.getElementById('screen-loader');
+        const bar = document.getElementById('loader-bar');
+        const label = document.getElementById('loader-label');
+        if (!loader) { onDone(); return; }
+        let pct = 15;
+        let finished = false;
+        const finish = () => {
+          if (finished) return;
+          finished = true;
+          if (bar) bar.style.width = '100%';
+          if (label) label.textContent = 'Готово! 100%';
+          setTimeout(() => {
+            loader.classList.add('opacity-0', 'pointer-events-none');
+            onDone();
+            setTimeout(() => loader.classList.add('hidden'), 520);
+          }, 160);
+        };
+        const tick = setInterval(() => {
+          if (finished) { clearInterval(tick); return; }
+          pct = Math.min(96, pct + 18 + Math.floor(Math.random() * 14));
+          if (bar) bar.style.width = pct + '%';
+          if (label) label.textContent = `Загрузка арсенала… ${pct}%`;
+          if (pct >= 96) {
+            clearInterval(tick);
+            finish();
+          }
+        }, 110);
+        setTimeout(() => { clearInterval(tick); finish(); }, 1400);
+      }
+
       window.addEventListener('load', () => {
         loadKeyBinds();
         loadArenaUnlocks();
@@ -5005,10 +5331,19 @@
         } else {
           resetGame(false);
         }
+        // Keep game paused behind the Loading Screen & Pre-Game Main Menu
+        startMenuActive = true;
+        if (state) state.paused = true;
+        refreshStartMenuUI();
         window.addEventListener('pagehide', () => { if (state && !state.gameOver) saveRunProgress(true); });
         resizeCanvas();
         lastTime = performance.now();
         rafId = requestAnimationFrame(loop);
+        runSplashLoader(() => {
+          refreshStartMenuUI();
+          const sm = document.getElementById('screen-start-menu');
+          if (sm) sm.classList.remove('hidden');
+        });
       });
     })();
   </script>
